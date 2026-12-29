@@ -15,18 +15,30 @@ A vibrating solid loses energy because heat flows between its compressed and str
 - `paper/thermoelastic_damping_five_laws_v1.pdf`: the paper (v1, 32 pages).
 - `paper/thermoelastic_damping_five_laws_v1.tex`: its LaTeX source.
 - `paper/fig1_3d_amplification_and_feps3.pdf, paper/fig2_law3_3d_semicircle_and_delta8.pdf, paper/fig3_gw_mirror_law2_and_law4_kapitza.pdf, paper/fig4_candler_3d_slotted_and_law5.pdf`: the figures.
+- `lean/`: partial Lean 4 formalization of Lemma 2.2 and Theorems 3.1, 4.1, 5.1, 6.1, and 7.1 (see `lean/README.md`).
+- `LICENSE`: license terms for the Lean formalization.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 verification
+
+Lean 4 source: https://github.com/david44hello/paper_thermoelastic_damping_five_laws/tree/main/lean
+
+This repository includes a **partial** Lean 4 (`v4.37.1`) formalization covering 26 compared declarations for Lemma 2.2 and Theorems 3.1, 4.1, 5.1, 6.1, and 7.1 (Laws 1–5) of version 1 of the paper, with no `sorry` placeholders and no custom axioms (only Lean's three standard logical axioms). Of the 26 declarations, 16 are proved directly from Mathlib (9 self-contained analytical/algebraic results and 7 abstract-operator / spectral-measure results) and 10 are proved conditionally on explicit named typed hypotheses encoding both cited PDE/spectral/isoperimetric results from the literature and unformalized 3D Sobolev PDE steps of this paper's own proof. Specific sub-part PDE/sharpness arguments and Section 8 numerical illustrations are not formalized; see [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the complete item-by-item breakdown.
+
+All 26 compared declarations are checked independently by Lean 4, `nanoda`, and `lake comparator` against `lean/RegistryChallenge.lean` (`lake build ThermoelasticDamping RegistrySolution && lake env lean PrintAxioms.lean` and `lake --no-cache comparator --config=comparator.json` from `lean/`).
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean formalization (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [LICENSE](LICENSE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 14:41:52 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982185** (`2026-12-29 14:53:56 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_thermoelastic_damping_five_laws/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_thermoelastic_damping_five_laws/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 14:41:52 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982185** (`2026-12-29 14:53:56 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_thermoelastic_damping_five_laws/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_thermoelastic_damping_five_laws/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (23 files in `lean/`) | RFC 3161 (DigiCert): `2026-12-29 18:33:28 UTC` (verified) | Bitcoin (OpenTimestamps): submitted `2026-12-29 18:33 UTC` (pending confirmation)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

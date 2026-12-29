@@ -1,0 +1,35 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+public import ThermoelasticDamping.Paper.Statements
+public import ThermoelasticDamping.Witnesses
+
+#print axioms ThermoelasticDamping.Paper.lem_schur_material_ceiling
+#print axioms ThermoelasticDamping.Paper.lem_schur_elim
+#print axioms ThermoelasticDamping.Paper.lem_schur_coercivity_and_spectral
+#print axioms ThermoelasticDamping.Paper.thm_law1_ceiling
+#print axioms ThermoelasticDamping.Paper.thm_law1_sum_rules_fixed
+#print axioms ThermoelasticDamping.Paper.thm_law1_sum_rules_coupled
+#print axioms ThermoelasticDamping.Paper.thm_law1_invisibility
+#print axioms ThermoelasticDamping.Paper.thm_law1_aniso_free_and_obstruction
+#print axioms ThermoelasticDamping.Paper.thm_law1_aniso_clamped_and_cubic
+#print axioms ThermoelasticDamping.Paper.thm_law1_cubic_sos
+#print axioms ThermoelasticDamping.Paper.thm_law1_isotropic
+#print axioms ThermoelasticDamping.Paper.thm_law2_pointwise_young
+#print axioms ThermoelasticDamping.Paper.thm_law2A
+#print axioms ThermoelasticDamping.Paper.thm_law2B
+#print axioms ThermoelasticDamping.Paper.thm_law3_modes
+#print axioms ThermoelasticDamping.Paper.thm_law3_free_vs_driven
+#print axioms ThermoelasticDamping.Paper.thm_law3_delta8_sharpness
+#print axioms ThermoelasticDamping.Paper.thm_law4_finite_limit_iff
+#print axioms ThermoelasticDamping.Paper.thm_law4_coercive_and_bl_1d
+#print axioms ThermoelasticDamping.Paper.thm_law4_ideal_contact
+#print axioms ThermoelasticDamping.Paper.thm_law4_kapitza
+#print axioms ThermoelasticDamping.Paper.thm_law5_matrix_loewner
+#print axioms ThermoelasticDamping.Paper.thm_law5_matrix_logdet
+#print axioms ThermoelasticDamping.Paper.thm_law5_coherence_cancellation
+#print axioms ThermoelasticDamping.Paper.thm_law5_spectral_gap
+#print axioms ThermoelasticDamping.Paper.thm_law5_isoperimetric
+
+#print axioms ThermoelasticDamping.Witnesses.unitElasticityTensor_nontrivial
+#print axioms ThermoelasticDamping.Witnesses.singleModeCoupledSystem_nontrivial

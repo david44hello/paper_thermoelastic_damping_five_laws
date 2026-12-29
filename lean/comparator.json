@@ -1,0 +1,38 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "ThermoelasticDamping.Paper.lem_schur_material_ceiling",
+    "ThermoelasticDamping.Paper.lem_schur_elim",
+    "ThermoelasticDamping.Paper.lem_schur_coercivity_and_spectral",
+    "ThermoelasticDamping.Paper.thm_law1_ceiling",
+    "ThermoelasticDamping.Paper.thm_law1_sum_rules_fixed",
+    "ThermoelasticDamping.Paper.thm_law1_sum_rules_coupled",
+    "ThermoelasticDamping.Paper.thm_law1_invisibility",
+    "ThermoelasticDamping.Paper.thm_law1_aniso_free_and_obstruction",
+    "ThermoelasticDamping.Paper.thm_law1_aniso_clamped_and_cubic",
+    "ThermoelasticDamping.Paper.thm_law1_cubic_sos",
+    "ThermoelasticDamping.Paper.thm_law1_isotropic",
+    "ThermoelasticDamping.Paper.thm_law2_pointwise_young",
+    "ThermoelasticDamping.Paper.thm_law2A",
+    "ThermoelasticDamping.Paper.thm_law2B",
+    "ThermoelasticDamping.Paper.thm_law3_modes",
+    "ThermoelasticDamping.Paper.thm_law3_free_vs_driven",
+    "ThermoelasticDamping.Paper.thm_law3_delta8_sharpness",
+    "ThermoelasticDamping.Paper.thm_law4_finite_limit_iff",
+    "ThermoelasticDamping.Paper.thm_law4_coercive_and_bl_1d",
+    "ThermoelasticDamping.Paper.thm_law4_ideal_contact",
+    "ThermoelasticDamping.Paper.thm_law4_kapitza",
+    "ThermoelasticDamping.Paper.thm_law5_matrix_loewner",
+    "ThermoelasticDamping.Paper.thm_law5_matrix_logdet",
+    "ThermoelasticDamping.Paper.thm_law5_coherence_cancellation",
+    "ThermoelasticDamping.Paper.thm_law5_spectral_gap",
+    "ThermoelasticDamping.Paper.thm_law5_isoperimetric"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
