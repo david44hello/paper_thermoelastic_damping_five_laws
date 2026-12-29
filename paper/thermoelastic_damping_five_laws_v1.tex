@@ -1,0 +1,1199 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1,OT1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+\setlist[itemize]{itemsep=2pt,topsep=3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={Five Exact 3D Laws Break Zener's (1937) Thin-Body Barrier in Thermoelastic Damping},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Standing Assumptions}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openquestion}{Open Question}[section]
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\jump}[1]{[\![#1]\!]}
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\DeclareMathOperator{\Ker}{ker}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\divop}{div}
+
+\title[Five laws of three-dimensional thermoelastic damping]{Five Exact 3D Laws Break Zener's (1937) Thin-Body Barrier in Thermoelastic Damping}
+\author{Dave Goel}
+\subjclass[2020]{Primary 74F05; Secondary 35P15, 47A56, 80A19}
+\keywords{thermoelastic damping, linear thermoelasticity, thermal noise, gravitational-wave mirrors, quality factor, Kapitza resistance, variational bounds, sum rules, operator pencils, spectral enclosures}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize\fontencoding{T1}\selectfont $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25757606}{December 29, 2026, 14:40 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/XJBCH.PHFXR}{mathpreprints.org/XJBCH.PHFXR}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+A vibrating solid loses energy because heat flows between its compressed and stretched parts. This thermoelastic damping limits small mechanical resonators and adds noise to gravitational-wave detectors. Since Zener (1937) and Biot (1956), exact results mostly needed weak coupling or thin bodies. We prove five laws for the full linear equations in three dimensions, at any coupling strength, for bounded Lipschitz bodies made of several anisotropic materials with thermal contact resistance; some parts need further assumptions. (1)~At prescribed displacement, the loss tangent has a closed-form ceiling, and a logarithmic integral of the loss over all frequencies does not change with the conductivity or with contact resistances that stay finite. In a connected homogeneous isotropic body that is free and has no inner insulating barriers, the relaxation strength can reach $3/(1-2\nu)$ times Zener's one-dimensional value, with Poisson ratio $\nu$ ($5.36$ times for polycrystalline silicon). With the whole surface clamped and nonzero thermal expansion, the limit is strictly smaller. (2)~The dissipated power and the quasistatic thermoelastic noise of a mirror have variational upper and lower bounds without a gap. (3)~Every oscillating mode lies in an explicit region of the complex plane. If the ratio of the heat capacities at constant stress and strain has its maximum below nine, scaling the conductivity cannot make such a mode overdamped, and nine is sharp. (4)~At a real prescribed displacement, we determine exactly when the power stays bounded at high frequency, and its leading coefficient if perfect contacts or an isothermal surface make it grow like the square root of frequency. (5)~Several modes obey matrix sum rules. With uniform coefficients and perfect contacts, the diameter of a convex insulated body, or the volume of a body with isothermal surface, limits the damping at low frequency.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright\fontencoding{T1}\selectfont Public chronology (UTC; \href{https://mathpreprints.org/XJBCH.PHFXR}{mathpreprints.org/XJBCH.PHFXR} and \href{https://github.com/david44hello/paper_thermoelastic_damping_five_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 14:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25757606}{doi:10.5281/zenodo.25757606} (latest \href{https://doi.org/10.5281/zenodo.25757605}{25757605}) \textperiodcentered{} \href{https://github.com/david44hello/paper_thermoelastic_damping_five_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_thermoelastic_damping_five_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+When a solid vibrates, its strain changes its temperature a little: compressed parts typically warm up, and stretched parts cool down. The heat that then flows from the warm parts to the cool ones is energy that the vibration loses. This \emph{thermoelastic damping} (TED) comes from the material and the shape of the body itself. It limits the quality factor $Q$ of micro- and nanomechanical resonators such as timing oscillators, gyroscopes and force sensors~\cite{Zener1937,Zener1938,LifshitzRoukes2000,Candler2006,Yasumura2000,Tao2014,Siskins2020,BermejilloSeco2025}. By the fluctuation--dissipation theorem (FDT)~\cite{CallenWelton1951,Kubo1966}, the same heat flow makes the surface of a mirror fluctuate. This noise matters in the optical coatings and test masses of interferometric gravitational-wave (GW) detectors~\cite{Levin1998,Braginsky1999,LiuThorne2000,BraginskyVyatchanin2003,Fejer2004,Evans2008,SomiyaYamamoto2009,Zhou2023}.
+
+Zener~\cite{Zener1937,Zener1938} computed the damping of a thin reed, and Biot~\cite{Biot1956} gave the equations of the continuum their variational form. Since then, exact results have mostly needed weak coupling between strain and temperature, or a thin beam or plate~\cite{LifshitzRoukes2000,NorrisPhotiadis2005}. This paper asks: \emph{what can be said exactly about a three-dimensional body of any shape, made of any combination of linear materials, at any strength of the coupling?}
+
+\begin{table}[!t]
+\centering
+\caption{What was known, and what this paper proves.}
+\label{tab:known}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{7.0cm}@{}}
+\toprule
+ & \textbf{Known before} & \textbf{Proved here} \\
+\midrule
+\textbf{Law 1:} ceilings, sum rules & The peak loss $\Delta/(2\sqrt{1+\Delta})$ of a single relaxation process~\cite{NowickBerry1972}; the gain--phase integral of scalar viscoelasticity~\cite{BooijThoone1982}; bounds on the loss through volume change~\cite{LakesKatz1979}; the Fourier form of the energy of elastic misfit~\cite{Fratzl1999} & The ceiling and the sum rules for three-dimensional bodies with any number of relaxation processes; the total quasistatic thermoelastic noise of a mirror, integrated over all frequencies, does not depend on the conductivity or on a finite contact resistance; the sharp relaxation strength of connected homogeneous bodies with up to $21$ elastic constants, clamped or free without insulating barriers inside \\
+\textbf{Law 2:} two-sided bounds & Variational principles for complex moduli and for waves in lossy media~\cite{CherkaevGibiansky1994,Milton2002,MiltonSeppecher2009,MiltonWillis2010,Milton2017}; bounds for steady conduction with contact resistance~\cite{LiptonVernescu1996,Lipton1998} & Upper and lower bounds without a gap for the thermoelastic loss at every frequency, both at prescribed displacement and, in the quasistatic approximation, at prescribed force \\
+\textbf{Law 3:} modes & The threshold $\Delta=8$ for one degree of freedom~\cite{Adhikari2005,Adhikari2008}; critical boundaries for several degrees of freedom~\cite{Lazaro2022}; spectral enclosures for Gurtin--Pipkin integro-differential equations~\cite{Engstrom2021} & An explicit region for every oscillating mode of every body, set by its $\omega_0$ and $\Delta$ alone, whatever the thermal spectrum; no overdamping of such modes for $\Delta_{\mathrm{mat}}<8$, and a three-dimensional body that shows that $8$ is sharp \\
+\textbf{Law 4:} high frequency & One-dimensional estimates for coatings~\cite{Fejer2004,Zhou2023}; laminates with imperfect contact~\cite{BishopKinra1997}; short-time transmission heat-content asymptotics~\cite{GilkeyKirsten2003,BardosGrebenkov2016} & The exact criterion for bounded dissipated power at prescribed displacement; the coefficient of the $\omega^{1/2}$ law for curved interfaces between anisotropic materials; the crossover frequency of a planar contact resistance \\
+\textbf{Law 5:} several modes, size & Matrix-valued Herglotz and Stieltjes functions~\cite{GesztesyTsekanovskii2000,CassierMilton2017}; the eigenvalue inequalities of Payne--Weinberger~\cite{PayneWeinberger1960,Bebendorf2003} and Faber--Krahn~\cite{Krahn1925,Henrot2006} & Matrix sum rules for the loss of several modes and for mirror noise in several channels; for uniform coefficients and perfect inner contacts, ceilings for the damping at low frequency from the diameter of a convex insulated body or the volume of a body with isothermal surface \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The five laws in plain words}\label{sec:plain}
+The body is bounded and consists of finitely many parts with Lipschitz boundaries. Its elasticity, thermal stress and thermal conductivity may be anisotropic and may vary from point to point. Its surface may be held at a fixed temperature, exchange heat with the surroundings, or be insulated. Inside, two parts may touch in perfect thermal contact, through a finite contact resistance $R_K$ (Kapitza resistance), or through an insulating barrier.
+
+One number measures the coupling at a point: $c_\sigma/c_\eps-1$, where $c_\sigma$ and $c_\eps$ are the heat capacities at constant stress and at constant strain. Its largest value in the body is $\Delta_{\mathrm{mat}}$; it is below $0.05$ for every real material for which Section~\ref{sec:numerics} gives it. For a displacement field $\mathbf{u}$, the \emph{relaxation strength} $\Delta_{\mathrm{diss}}(\mathbf{u})\le\Delta_{\mathrm{mat}}$ is the relative increase of the stiffness from slow motion, in which the heat has time to flow, to fast motion, in which it has not.
+
+We keep three quantities apart: the loss tangent $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})$ of a prescribed harmonic displacement; the inverse quality factor $Q_{\mathrm{eig}}^{-1}=2\gamma/\omega_r$ of a mode that decays freely like $e^{-\gamma t}$ while it oscillates with frequency $\omega_r$; and the thermoelastic noise $S_x^{\mathrm{TE}}(f)$ of a mirror surface under a given force profile. For the noise we use the quasistatic approximation, which neglects the inertia of the body.
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em]
+  \item \textbf{Ceilings and sum rules (Theorem~\ref{thm:law1}).} For every displacement field with nonzero strain and every frequency,
+  \[
+    Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\le\frac{\Delta_{\mathrm{diss}}(\mathbf{u})}{2\sqrt{1+\Delta_{\mathrm{diss}}(\mathbf{u})}},\qquad
+    \frac{2}{\pi}\int_0^\infty\arctan\bigl(Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\bigr)\frac{\dd\omega}{\omega}=\ln\bigl(1+\Delta_{\mathrm{diss}}(\mathbf{u})\bigr).
+  \]
+  The right sides do not contain the conductivity. Whoever changes the conductivity or a finite contact resistance, without creating or removing insulating barriers, moves the damping of $\mathbf{u}$ to other frequencies, but does not remove it. In the same sense, the quasistatic thermoelastic noise of a mirror under a fixed force profile keeps its integral over all frequencies. The theorem also says which displacements have no damping at all, and how large $\Delta_{\mathrm{diss}}$ can be in a connected homogeneous body. If the body moves freely and has no insulating barriers inside, an explicit quadratic displacement reaches $\Delta_{\mathrm{mat}}$. In an isotropic solid with Poisson ratio $\nu$ this is $\frac{3}{1-2\nu}$ times the value $\Delta_E$ of Zener's one-dimensional theory, or $5.36\,\Delta_E$ for polycrystalline silicon ($\nu=0.22$). If the whole surface is clamped, the sharp bound is only $\frac{1+\nu}{(1-\nu)(1-2\nu)}\Delta_E$, or $2.79\,\Delta_E$, which is strictly smaller whenever the thermal expansion is not zero. In anisotropic solids the bound for clamped bodies is smaller than $\Delta_{\mathrm{mat}}$, except for thermal expansion tensors of the special form $\frac12(\mathbf{v}\otimes\mathbf{k}+\mathbf{k}\otimes\mathbf{v})$.
+
+  \item \textbf{Two-sided bounds (Theorem~\ref{thm:law2}).} For a real displacement field, the dissipated power is the minimum of one quadratic functional and the maximum of another. Every admissible pair of a trial temperature and a trial heat flux therefore gives a rigorous bound, and the best upper bound equals the best lower bound. The same holds for the fully coupled quasistatic response to a given force, which determines the mirror noise; there a trial displacement in mechanical equilibrium joins the trial fields. No weak-coupling approximation is made.
+
+  \item \textbf{Modes (Theorem~\ref{thm:law3}).} Let $s=-\gamma+i\omega_r$ with $\omega_r\neq0$ be the complex frequency of an oscillating mode, let $\Delta$ be its relaxation strength, and let $\omega_0$ be the frequency that its shape would have with the stiffness of slow motion. Then
+  \[
+    4\gamma^2\omega_0^2\le\bigl(|s|^2-\omega_0^2\bigr)\bigl((1+\Delta)\omega_0^2-|s|^2\bigr).
+  \]
+  It follows that $\gamma\le\frac14\Delta\,\omega_0$. For $0<\Delta<8$ there is also a ceiling for $Q_{\mathrm{eig}}^{-1}$, and it is strictly larger than the ceiling of Law~1, so the two kinds of loss must not be confused when the coupling is strong. If $\Delta_{\mathrm{mat}}<8$, that is, if the largest value of $c_\sigma/c_\eps$ is below $9$, no oscillating mode can become overdamped when the conductivity is multiplied by a constant. Adhikari~\cite{Adhikari2005,Adhikari2008} found the threshold $8$ for a system with one degree of freedom. Here it holds for every body, and an explicit cube shows that it is sharp.
+
+  \item \textbf{High frequency (Theorem~\ref{thm:law4}).} Prescribe a real displacement, and let $\theta_{\mathrm{ad}}$ be the temperature that it would produce if no heat could flow. The dissipated power stays bounded as $\omega\to\infty$ exactly when $\theta_{\mathrm{ad}}$ is itself an admissible temperature: its gradient is square-integrable in every part, it vanishes where the surface is held at a fixed temperature, and it does not jump across a perfect contact. The loss tangent is then $O(\omega^{-1})$. If $\theta_{\mathrm{ad}}$ does jump across a perfect contact, and the interfaces and the fields are regular enough, the power grows like $\omega^{1/2}$ and the loss tangent falls only like $\omega^{-1/2}$. The coefficient weights the square of the jump with $e_1e_2/(e_1+e_2)$, where $e_1$ and $e_2$ are the thermal effusivities of the two sides in the direction normal to the interface. A part of the surface that is held at a fixed temperature, and on which $\theta_{\mathrm{ad}}$ does not vanish, adds a term of the same order. A finite contact resistance at every interface where $\theta_{\mathrm{ad}}$ jumps restores the faster decay, provided that the other two conditions hold. In a coating of finite thickness it can also raise the loss at some frequencies; Remark~\ref{rem:law4_coupled} gives examples.
+
+  \item \textbf{Several modes, and the size of the body (Theorem~\ref{thm:law5}).} For several displacement fields, the sum rules hold for matrices that need not commute, with the logarithm of a ratio of determinants on the right side. For mirror noise that is read out in several channels, the theorem says when some combination of the channels is free of thermoelastic noise at all frequencies. At low frequency the loss tangent is at most $(\omega/\lambda_+)\Delta_{\mathrm{diss}}(\mathbf{u})$, where $\lambda_+$ is the smallest positive relaxation rate of the temperature. If the conductivity and the heat capacity are uniform and all inner contacts are perfect, $\lambda_+$ has a lower bound in terms of the diameter if the body is convex and insulated, and in terms of the volume if the whole surface is held at a fixed temperature, whatever the shape.
+\end{enumerate}
+Table~\ref{tab:known} compares this with earlier work. Two limits should be said at once. The laws belong to linear thermoelasticity with Fourier's law around a uniform temperature. And they concern only the thermoelastic part of the mirror noise: thermorefractive noise, which comes from the same temperature fluctuations, can cancel it in part~\cite{Evans2008}. Section~\ref{sec:scope} says more about both.
+
+\subsection{Three obstacles}\label{sec:obstacles}
+Three features of the three-dimensional problem stand in the way of the usual methods.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{The problem is not self-adjoint.} When the temperature is eliminated, an operator pencil remains whose stiffness depends on the frequency. In isotropic media the coupling vanishes for all shear motions without change of volume. Undamped shear modes can therefore exist beside damped modes~\cite{LebeauZuazua1999}, and the standard enclosures by numerical ranges or for strongly damped wave equations do not apply.
+  \item \emph{The energy at a complex frequency is indefinite.} At positive frequency the heat flux is not free of divergence, and the elastic part of the material has no loss. The known variational principles for lossy media~\cite{CherkaevGibiansky1994,Milton2002,MiltonSeppecher2009,MiltonWillis2010} therefore cannot be inverted directly. One has to impose mechanical equilibrium on the trial fields~\cite{Milton2017} and to include the energy of the temperature jumps at interfaces with a Kapitza resistance~\cite{SwartzPohl1989,LiptonVernescu1996,Lipton1998}.
+  \item \emph{Many modes mix.} Heat flow couples an elastic mode in general to infinitely many thermal modes, and the coupling matrices need not commute. A contact resistance shifts the thermal relaxation times and can raise or lower the damping near its peak.
+\end{enumerate}
+
+\subsection{Idea of the proofs}\label{sec:idea}
+One formula carries all five laws. At a complex frequency $s$ we solve the heat equation for the temperature. What remains of the elastic problem is the stiffness operator (Lemma~\ref{lem:schur})
+\[
+  \mathcal{L}_{\mathrm{eff}}(s)=\mathcal{K}_{0^+}+\mathcal{B}^*\frac{s}{s+\mathcal{T}_\kappa}(I-P_0)\mathcal{B}.
+\]
+Here $\mathcal{K}_{0^+}$ is the stiffness of slow motion, $\mathcal{B}$ maps a displacement to the scaled heating by its strain, $\mathcal{T}_\kappa\ge0$ is the heat operator with all its boundary and interface conditions, and $P_0$ projects onto the temperatures that cannot relax, because they are constant on thermally isolated parts of the body. This extends the modal formulation of Norris and Photiadis~\cite{NorrisPhotiadis2005} to any coupling strength and to interfaces at which the temperature jumps. For a fixed displacement field, the spectral theorem gives
+\[
+  \inner{\mathbf{u}}{\mathcal{L}_{\mathrm{eff}}(s)\mathbf{u}}=\inner{\mathbf{u}}{\mathcal{K}_{0^+}\mathbf{u}}+\int\frac{s}{s+\lambda}\dd\mu_{\mathbf{u}}(\lambda),
+\]
+a superposition of simple relaxation processes with rates $\lambda>0$ and a positive measure $\mu_{\mathbf{u}}$.
+
+\emph{Law~1.} At $s=i\omega$ the ceiling is the inequality between the arithmetic and the geometric mean, applied for each $\lambda$. The sum rule is Cauchy's theorem for the logarithm of the function above, whose real part is positive in the right half-plane. In a homogeneous free body, a strain field that is a linear function times the thermal expansion tensor comes from an explicit displacement and gives equality in the Cauchy--Schwarz inequality at every point. For a clamped body, the Fourier transform reduces the question to one direction at a time.
+
+\emph{Law~2.} We pair the real part of the temperature with the imaginary part of the heat flux, and the other way round. The indefinite terms then cancel, and Young's inequality gives an upper and a lower bound that meet at the solution.
+
+\emph{Law~3.} For a fixed $s$, the points $s/(s+\lambda)$ with $\lambda\ge0$ lie on an arc of a circle, so every average of them lies in the disk. The equation of the mode expresses this average by $s$, $\omega_0$ and $\Delta$, and the condition that it lies in the disk is the inequality of Law~3.
+
+\emph{Law~4.} The dissipated power is $\frac12\int\frac{\omega^2\lambda}{\omega^2+\lambda^2}\dd\mu_{\mathbf{u}}(\lambda)$. It increases to $\frac12\int\lambda\dd\mu_{\mathbf{u}}(\lambda)$, which is finite exactly when $\theta_{\mathrm{ad}}$ is admissible. If $\theta_{\mathrm{ad}}$ fails to be admissible only because it jumps at a perfect contact or does not vanish on an isothermal surface, and the data are regular, we compare the solution with an explicit boundary layer of thickness of order $\omega^{-1/2}$ there. A coercive estimate controls the error, and an estimate of the volume near the edges of the interfaces shows that the edges do not change the leading term.
+
+\emph{Law~5.} The argument for the sum rules is repeated for matrices, with $\log\det$ in place of the logarithm. The ceiling at low frequency follows from $\frac{\omega\lambda}{\omega^2+\lambda^2}\le\frac{\omega}{\lambda_+}$ and the classical eigenvalue inequalities.
+
+Section~\ref{sec:setup} contains the assumptions and the reduction, and Sections~\ref{sec:law1} to~\ref{sec:law5} prove the five laws. The proofs do not use a computer. Section~\ref{sec:numerics} compares the laws with finite-element computations and with published data, and Section~\ref{sec:scope} states the limits of the theory and four open questions.
+
+\section{Mathematical Formulation and Exact Schur--Stieltjes Reduction}\label{sec:setup}
+
+Table~\ref{tab:symbols} lists the main symbols in words. The exact definitions follow in this section and in the theorems.
+
+\begin{table}[!ht]
+\centering
+\caption{The main symbols in words.}
+\label{tab:symbols}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{12.0cm}@{}}
+\toprule
+$T_0$, $\rho$ & uniform reference temperature; mass density \\
+$c_\eps$, $c_\sigma$ & heat capacities per volume at constant strain and at constant stress \\
+$\mathbb{C}_{\mathrm{iso}}$, $\boldsymbol{\beta}$, $\boldsymbol{\alpha}$ & isothermal elasticity tensor; thermal stress tensor; thermal expansion tensor $\boldsymbol{\alpha}=\mathbb{C}_{\mathrm{iso}}^{-1}:\boldsymbol{\beta}$ \\
+$E$, $\nu$, $\alpha_L$ & Young's modulus, Poisson ratio and linear thermal expansion coefficient ($\boldsymbol{\alpha}=\alpha_L\mathbf{I}$) of an isotropic solid \\
+$\mathbf{K}$, $h$ & thermal conductivity tensor; heat transfer coefficient at the surface \\
+$R_K$, $G_K=R_K^{-1}$ & resistance and conductance of a thermal contact (Kapitza) \\
+$\mathcal{K}_{\mathrm{iso}}$, $\mathcal{K}_{0^+}$, $\mathcal{K}_{\mathrm{ad}}$ & stiffness at constant temperature, in the limit of slow motion, and without any heat flow (adiabatic) \\
+$\mathcal{B}$, $\mathcal{T}_\kappa$, $\lambda_+$ & scaled heating by strain; heat operator; smallest positive eigenvalue of $\mathcal{T}_\kappa$ \\
+$P_0$ & projection onto the kernel of $\mathcal{T}_\kappa$, that is, onto temperatures that are constant on thermally isolated parts \\
+$\Delta_{\mathrm{mat}}$, $\Delta_{\mathrm{diss}}(\mathbf{u})$, $\Delta_E$ & largest value of $c_\sigma/c_\eps-1$; relaxation strength of $\mathbf{u}$; Zener's one-dimensional value $E\alpha_L^2T_0/c_\eps$ \\
+$Q_{\mathrm{TED}}^{-1}$, $Q_{\mathrm{eig},n}^{-1}$ & loss tangent at prescribed displacement; inverse quality factor of a freely decaying mode \\
+$W_{\mathrm{diss}}$, $W_{\mathrm{diss}}^{\mathrm{full}}$ & time-averaged dissipated power at prescribed displacement, and at prescribed force with the inertia neglected \\
+$S_x^{\mathrm{TE}}$, $F_0$, $k_B$ & one-sided power spectral density of the thermoelastic displacement noise; amplitude of the reference force; Boltzmann constant \\
+$\theta_{\mathrm{ad}}$, $e_1$, $e_2$ & temperature without heat flow; thermal effusivities normal to an interface \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{assumption}[Domain, Interfaces, Materials, and Function Spaces]\label{assump:standing}
+Let $\Omega \subset \R^3$ be a nonempty bounded open set with Lipschitz boundary $\partial\Omega$, partitioned up to a set of Lebesgue measure zero into finitely many pairwise-disjoint \emph{connected} bounded Lipschitz subdomains $\{\Omega_r\}_{r=1}^R$. Let the internal interface $\Gamma_{\mathrm{int}} := \bigcup_{1\le r < r'\le R}(\partial\Omega_r \cap \partial\Omega_{r'})\cap\Omega$ be a finite union of Lipschitz surface patches equipped with unit normal $\mathbf{n}_{12}$ pointing from side~$1$ to side~$2$ and jump $\jump{\psi}_{\Gamma_{\mathrm{int}}} := \psi|_1 - \psi|_2$.
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{Mechanical boundary:} $\partial\Omega = \overline{\Gamma_u}\cup\overline{\Gamma_\sigma}$ with disjoint relatively open subsets satisfying $\mathcal{H}^2(\partial\Omega\setminus(\Gamma_u\cup\Gamma_\sigma))=0$, where $\mathcal{H}^2$ is the surface measure ($\mathbf{u}=\mathbf{0}$ on $\Gamma_u$, prescribed traction on $\Gamma_\sigma$). On each connected component $\Omega^{(m)}$ of $\Omega$, either $\mathcal{H}^2(\partial\Omega^{(m)}\cap\Gamma_u) > 0$ or $\partial\Omega^{(m)}\cap\Gamma_u = \emptyset$; let $\mathcal{R}(\Omega) := \bigoplus_{\text{free }m}\{\mathbf{a}+\mathbf{b}\times\mathbf{x}\}$ denote the finite-dimensional rigid-body subspace. (More generally, Lemma~\ref{lem:schur}, Theorem~\ref{thm:law1}(1)--(3), Theorems~\ref{thm:law2}--\ref{thm:law4}, and Theorem~\ref{thm:law5}(1,2a) extend verbatim to any closed, complex-conjugation-invariant ($V_u=\overline{V_u}$) mechanical subspace $V_u\subset H^1(\Omega;\C^3)$---such as partial-component roller supports $\mathbf{u}\cdot\mathbf{n}=0$ on a boundary face---whose rigid-motion kernel $\mathcal{R}(V_u):=\{\mathbf{r}\in V_u : \eps(\mathbf{r})\equiv\mathbf{0}\}$ satisfies Korn coercivity on the mass-orthogonal complement $V_u^\perp$; the sharpness attainments of Theorem~\ref{thm:law1}(4) specifically require the full free space $H^1(\Omega;\C^3)$ or full clamped space $H_0^1(\Omega;\C^3)$.)
+  \item \emph{Thermal boundary and interfaces:} $\Gamma_D,\Gamma_R,\Gamma_N\subset\partial\Omega$ are pairwise-disjoint $\mathcal{H}^2$-measurable subsets with $\mathcal{H}^2(\partial\Omega\setminus(\Gamma_D\cup\Gamma_R\cup\Gamma_N))=0$: isothermal Dirichlet $\theta=0$ on $\Gamma_D$; passive Robin $-\mathbf{K}\nabla\theta\cdot\mathbf{n} = h\theta$ on $\Gamma_R$ with $h\in L^\infty(\Gamma_R)$, $h\ge h_{\min}>0$ $\mathcal{H}^2$-a.e.; thermally insulated Neumann $-\mathbf{K}\nabla\theta\cdot\mathbf{n}=0$ on $\Gamma_N$. Internally, $\Gamma_{\mathrm{int}} = \Gamma_{\mathrm{int}}^{\mathrm{id}}\sqcup \Gamma_{\mathrm{int}}^K\sqcup \Gamma_{\mathrm{int}}^0$ (pairwise-disjoint $\mathcal{H}^2$-measurable subsets covering $\Gamma_{\mathrm{int}}$ up to $\mathcal{H}^2$-null sets): ideal thermal contact $\jump{\theta}=0$ on $\Gamma_{\mathrm{int}}^{\mathrm{id}}$ ($R_K=0$); finite Kapitza conductance $G_K = R_K^{-1}\in L^\infty(\Gamma_{\mathrm{int}}^K)$ with $G_K \ge G_{\min}>0$ $\mathcal{H}^2$-a.e.\ ($-\mathbf{K}_1\nabla\theta_1\cdot\mathbf{n}_{12} = -\mathbf{K}_2\nabla\theta_2\cdot\mathbf{n}_{12} = G_K\jump{\theta}$); insulated internal thermal barriers $\Gamma_{\mathrm{int}}^0$ ($G_K=0$).
+  \item \emph{Uniformly elliptic material fields:} Constant reference temperature $T_0 > 0$; $\rho, c_\eps \in L^\infty(\Omega)$ with $0 < \rho_{\min} \le \rho(x) \le \rho_{\max} < \infty$ and $0 < c_{\min} \le c_\eps(x) \le c_{\max} < \infty$ a.e.; isothermal elasticity tensor $\mathbb{C}_{\mathrm{iso}}\in L^\infty(\Omega;\Sym^2(\Sym(\R^{3\times 3})))$ satisfying $\alpha_C|\mathbf{E}|_F^2 \le \mathbf{E}:\mathbb{C}_{\mathrm{iso}}(x):\mathbf{E} \le \beta_C|\mathbf{E}|_F^2$ for all symmetric $\mathbf{E}\in\R^{3\times 3}$ and a.e.\ $x\in\Omega$; symmetric thermal-stress tensor $\boldsymbol{\beta}\in L^\infty(\Omega;\Sym(\R^{3\times 3}))$ with thermal expansion $\boldsymbol{\alpha} := \mathbb{C}_{\mathrm{iso}}^{-1}:\boldsymbol{\beta}$ and constant-stress heat capacity $c_\sigma(x) := c_\eps(x) + T_0\,\boldsymbol{\beta}(x):\mathbb{C}_{\mathrm{iso}}(x)^{-1}:\boldsymbol{\beta}(x)$; symmetric thermal conductivity $\mathbf{K}\in L^\infty(\Omega;\Sym(\R^{3\times 3}))$ with $\kappa_{\min}|\boldsymbol{\xi}|^2 \le \boldsymbol{\xi}\cdot\mathbf{K}(x)\boldsymbol{\xi} \le \kappa_{\max}|\boldsymbol{\xi}|^2$ for all $\boldsymbol{\xi}\in\R^3$ and a.e.\ $x\in\Omega$.
+  \item \emph{Function spaces and conventions:} All complex inner products $\inner{\cdot}{\cdot}$ are antilinear in the first slot and linear in the second; time-harmonic fields carry $e^{+st}$ ($s=i\omega$ for $\omega>0$; $s=-\gamma+i\omega_r$ for eigenmodes). Define
+  \begin{align*}
+    V_u &:= \{\mathbf{u}\in H^1(\Omega;\C^3) : \mathbf{u}|_{\Gamma_u}=\mathbf{0}\},\\
+    V_u^\perp &:= \Bigl\{\mathbf{u}\in V_u : \int_\Omega \rho\,\overline{\mathbf{r}}\cdot\mathbf{u}\dd x = 0\ \forall \mathbf{r}\in\mathcal{R}(\Omega)\Bigr\},\\
+    V_\theta &:= \bigl\{\theta\in H^1(\Omega\setminus\Gamma_{\mathrm{int}};\C) : \theta|_{\Gamma_D}=0,\ \jump{\theta}_{\Gamma_{\mathrm{int}}^{\mathrm{id}}}=0\bigr\},\qquad
+    H^1(\Omega\setminus\Gamma_{\mathrm{int}}) := \prod_{r=1}^R H^1(\Omega_r),
+  \end{align*}
+  with real subspaces $V_u^{\R}, V_u^{\R,\perp}, V_\theta^{\R}$. For the complementary principles of Section~\ref{sec:law2}, define the broken divergence $(\divop_b\mathbf{q})|_{\Omega_r}:=\divop(\mathbf{q}|_{\Omega_r})\in L^2(\Omega;\R)$ on $\prod_{r=1}^R H(\divop;\Omega_r;\R^3)$~\cite[Ch.~I, \S 2]{GiraultRaviart1986} and the variational heat-flux space
+  \begin{multline*}
+    W_q := \biggl\{(\mathbf{q},g_R,g_K)\in \Bigl(\prod_{r=1}^R H(\divop;\Omega_r;\R^3)\Bigr)\times L^2(\Gamma_R,h^{-1}\dd S)\times L^2(\Gamma_{\mathrm{int}}^K,R_K\dd S) :\\
+    \sum_{r=1}^R\int_{\Omega_r}\bigl(\chi\,\divop\mathbf{q} + \nabla\chi\cdot\mathbf{q}\bigr)\dd x = \int_{\Gamma_R}\chi g_R\dd S + \int_{\Gamma_{\mathrm{int}}^K}\jump{\chi}g_K\dd S\quad \forall \chi\in V_\theta^{\R}\biggr\},
+  \end{multline*}
+  which variationally encodes normal-flux continuity across $\Gamma_{\mathrm{int}}^{\mathrm{id}}$, insulating boundary/barrier conditions on $\Gamma_N\cup\Gamma_{\mathrm{int}}^0$, and weighted boundary/interfacial normal fluxes $(g_R,g_K)$ on $\Gamma_R\cup\Gamma_{\mathrm{int}}^K$ without requiring pointwise normal traces on arbitrary measurable subsets. Let $\{\mathcal{C}_a\}_{a=1}^{M_{\mathrm{th}}}$ be the connected components of the subdomain connectivity graph with vertices $\{\Omega_r\}_{r=1}^R$ and edges given by positive-$\mathcal{H}^2$-measure patches in $\Gamma_{\mathrm{int}}^{\mathrm{id}}\cup\Gamma_{\mathrm{int}}^K$, and identify each component $\mathcal{C}_a$ with the open spatial union $\Omega_{\mathrm{th}}^{(a)} := \bigcup_{r\in\mathcal{C}_a}\Omega_r$; a component $\Omega_{\mathrm{th}}^{(a)}$ is \emph{thermally isolated} if $\mathcal{H}^2(\partial\Omega_{\mathrm{th}}^{(a)}\cap(\Gamma_D\cup\Gamma_R))=0$.
+\end{enumerate}
+\end{assumption}
+
+\begin{lemma}[Exact 3D Schur--Stieltjes Reduction]\label{lem:schur}
+Under Standing Assumptions~\ref{assump:standing}, define on $V_u$ the mass and isothermal stiffness forms $\inner{\mathbf{v}}{\mathcal{M}\mathbf{u}} := \int_\Omega \rho\,\overline{\mathbf{v}}\cdot\mathbf{u}\dd x$ and $\inner{\mathbf{v}}{\mathcal{K}_{\mathrm{iso}}\mathbf{u}} := \int_\Omega \overline{\eps(\mathbf{v})}:\mathbb{C}_{\mathrm{iso}}:\eps(\mathbf{u})\dd x$ ($\eps(\mathbf{u})=\frac{1}{2}(\nabla\mathbf{u}+\nabla\mathbf{u}^T)$), the unscaled coupling map $(B\mathbf{u})(x):=\boldsymbol{\beta}(x):\eps(\mathbf{u})(x)$ with adjoint $\inner{\mathbf{v}}{B^*\theta}:=\int_\Omega\overline{(\boldsymbol{\beta}:\eps(\mathbf{v}))}\,\theta\dd x$, the rescaled coupling map $(\mathcal{B}\mathbf{u})(x) := \sqrt{T_0/c_\eps(x)}\,(B\mathbf{u})(x)$, and the rescaled thermal form on $\mathcal{D}(\mathfrak{a}_\kappa) := M_c(V_\theta)\subset L^2(\Omega;\C)$ (where $(M_c\theta)(x) := \sqrt{c_\eps(x)/T_0}\,\theta(x)$):
+\begin{multline*}
+  \mathfrak{a}_\kappa(\tilde\phi,\tilde\psi) := \frac{1}{T_0}\!\left(\sum_{r=1}^R\int_{\Omega_r}\nabla\overline{\phi}\cdot\mathbf{K}\nabla\psi\dd x + \int_{\Gamma_R} h\,\overline{\phi}\psi\dd S + \int_{\Gamma_{\mathrm{int}}^K} G_K\jump{\overline{\phi}}\jump{\psi}\dd S\right),\\
+  \phi = M_c^{-1}\tilde\phi,\quad \psi = M_c^{-1}\tilde\psi.
+\end{multline*}
+Then:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{(Bounded coupling and material ceiling)} $\mathcal{B}:V_u\to L^2(\Omega;\C)$ is bounded and satisfies $\|\mathcal{B}\mathbf{u}\|_{L^2}^2 \le \Delta_{\mathrm{mat}}\,\inner{\mathbf{u}}{\mathcal{K}_{\mathrm{iso}}\mathbf{u}}$ for all $\mathbf{u}\in V_u$, where
+  \[
+    \Delta_{\mathrm{mat}} := \esssup_{x\in\Omega}\frac{T_0}{c_\eps(x)}\bigl(\boldsymbol{\beta}(x):\mathbb{C}_{\mathrm{iso}}(x)^{-1}:\boldsymbol{\beta}(x)\bigr) = \esssup_{x\in\Omega}\!\left(\frac{c_\sigma(x)}{c_\eps(x)}-1\right) < \infty.
+  \]
+  \item \emph{(Compact-resolvent thermal generator)} $\mathfrak{a}_\kappa$ is densely defined, closed, symmetric, and nonnegative on $L^2(\Omega;\C)$, generating a unique self-adjoint operator $\mathcal{T}_\kappa \ge 0$ with compact resolvent and discrete spectrum $0 \le \lambda_0 \le \lambda_1 \le \dots \to +\infty$ (counted with multiplicity). Its kernel $\Ker(\mathcal{T}_\kappa)$ is spanned by the orthonormal functions $\psi_a = \sqrt{c_\eps}\,\mathbf{1}_{\Omega_{\mathrm{th}}^{(a)}}/(\int_{\Omega_{\mathrm{th}}^{(a)}} c_\eps\dd x)^{1/2}$ over all thermally isolated components $\Omega_{\mathrm{th}}^{(a)}$ ($\dim\Ker(\mathcal{T}_\kappa)\le R$). Writing $P_0$ for the orthogonal projection onto $\Ker(\mathcal{T}_\kappa)$, the first strictly positive thermal eigenvalue satisfies $\lambda_+ := \min(\sigma(\mathcal{T}_\kappa)\setminus\{0\}) > 0$.
+  \item \emph{(Exact Schur--Stieltjes elimination)} For every $s\in\C\setminus((-\infty,-\lambda_+]\cup\{0\})$ and $\mathbf{f}\in V_u'$, $(\mathbf{u},\theta)\in V_u\times V_\theta$ solves the weak coupled Biot--Fourier--Navier system
+  \begin{align*}
+    s^2\inner{\mathbf{v}}{\mathcal{M}\mathbf{u}} + \inner{\mathbf{v}}{\mathcal{K}_{\mathrm{iso}}\mathbf{u}} - \inner{\mathbf{v}}{B^*\theta} &= \inner{\mathbf{v}}{\mathbf{f}} &&\forall \mathbf{v}\in V_u,\\
+    s\int_\Omega \frac{c_\eps}{T_0}\overline{\psi}\,\theta\dd x + \mathfrak{a}_\kappa(M_c\psi,M_c\theta) + s\int_\Omega \overline{\psi}\,(\boldsymbol{\beta}:\eps(\mathbf{u}))\dd x &= 0 &&\forall \psi\in V_\theta
+  \end{align*}
+  if and only if $M_c\theta = -P_0\mathcal{B}\mathbf{u} - s(s+\mathcal{T}_\kappa)^{-1}(I-P_0)\mathcal{B}\mathbf{u}$ and $(s^2\mathcal{M}+\mathcal{L}_{\mathrm{eff}}(s))\mathbf{u}=\mathbf{f}$ in $V_u'$, where
+  \[
+    \mathcal{L}_{\mathrm{eff}}(s) := \mathcal{K}_{0^+} + \mathcal{B}^*\frac{s}{s+\mathcal{T}_\kappa}(I-P_0)\mathcal{B}, \qquad \mathcal{K}_{0^+} := \mathcal{K}_{\mathrm{iso}} + \mathcal{B}^* P_0\mathcal{B}, \qquad \mathcal{K}_{\mathrm{ad}} := \mathcal{K}_{\mathrm{iso}} + \mathcal{B}^*\mathcal{B}.
+  \]
+  The operator $\mathcal{L}_{\mathrm{eff}}(s)$ extends holomorphically across $s=0$ with $\mathcal{L}_{\mathrm{eff}}(0)=\mathcal{K}_{0^+}$, and at $s=0$ the same equivalence holds subject to the conserved-entropy constraint $P_0(M_c\theta+\mathcal{B}\mathbf{u})=0$, yielding $M_c\theta=-P_0\mathcal{B}\mathbf{u}$ and $\mathcal{K}_{0^+}\mathbf{u}=\mathbf{f}$; moreover, for equilibrated loads $\mathbf{f}\in(V_u^\perp)'$, Korn coercivity uniquely determines $\mathbf{u}\in V_u^\perp$ (modulo rigid motions $\mathcal{R}(\Omega)$ in $V_u$).
+  \item \emph{(Coercivity and spectral measure)} On $V_u^\perp$, $\mathcal{L}_{\mathrm{eff}}(s):V_u^\perp\to(V_u^\perp)'$ is boundedly invertible for every $s\in\C\setminus(-\infty,-\frac{\lambda_+}{1+\Delta_{\mathrm{mat}}}]$ (in particular on an open neighborhood of $\overline{\C}_R := \{\Real s \ge 0\}$). For every $\mathbf{u}\in V_u$, with finite positive Borel measure $d\mu_{\mathbf{u}}(\lambda) := d\inner{(I-P_0)\mathcal{B}\mathbf{u}}{E_{\mathcal{T}_\kappa}(\lambda)(I-P_0)\mathcal{B}\mathbf{u}}$ supported on $[\lambda_+,\infty)$ of total mass $\|(I-P_0)\mathcal{B}\mathbf{u}\|_{L^2}^2 = \inner{\mathbf{u}}{(\mathcal{K}_{\mathrm{ad}}-\mathcal{K}_{0^+})\mathbf{u}}$,
+  \[
+    \inner{\mathbf{u}}{\mathcal{L}_{\mathrm{eff}}(s)\mathbf{u}} = \inner{\mathbf{u}}{\mathcal{K}_{0^+}\mathbf{u}} + \int_{[\lambda_+,\infty)} \frac{s}{s+\lambda}\dd\mu_{\mathbf{u}}(\lambda).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For a.e.\ $x\in\Omega$, applying Cauchy--Schwarz in the $\mathbb{C}_{\mathrm{iso}}(x)$-inner product on $\Sym(\C^{3\times 3})$ to $\boldsymbol{\beta}:\eps(\mathbf{u}) = \inner{\mathbb{C}_{\mathrm{iso}}^{-1}:\boldsymbol{\beta}}{\eps(\mathbf{u})}_{\mathbb{C}_{\mathrm{iso}}}$ gives $|\boldsymbol{\beta}:\eps(\mathbf{u})|^2 \le (\boldsymbol{\beta}:\mathbb{C}_{\mathrm{iso}}^{-1}:\boldsymbol{\beta})(\overline{\eps(\mathbf{u})}:\mathbb{C}_{\mathrm{iso}}:\eps(\mathbf{u}))$. Multiplying by $T_0/c_\eps(x)$, taking the essential supremum, and integrating over $\Omega$ yields Part~1.
+
+(2) Since $c_\eps, c_\eps^{-1}\in L^\infty(\Omega)$, $M_c$ is an isomorphism on $L^2(\Omega;\C)$. Boundedness of Lipschitz traces makes $V_\theta$ a closed subspace of $\prod_{r=1}^R H^1(\Omega_r)$ containing $\prod_{r=1}^R C_c^\infty(\Omega_r)$, hence dense in $L^2(\Omega)$. Uniform ellipticity of $\mathbf{K}$, boundedness of $c_\eps,c_\eps^{-1}$, and nonnegativity of $h,G_K\in L^\infty$ ensure equivalence of $(\mathfrak{a}_\kappa(\tilde\theta,\tilde\theta)+\|\tilde\theta\|_{L^2}^2)^{1/2}$ with the broken $H^1$-norm of $\theta = M_c^{-1}\tilde\theta$, so Kato's First Representation Theorem~\cite[Ch.~VI, Thm.~2.1]{Kato1995} yields a unique self-adjoint $\mathcal{T}_\kappa\ge 0$ with $\mathcal{D}(\mathcal{T}_\kappa^{1/2})=M_c(V_\theta)$. Rellich--Kondrachov compactness on each connected Lipschitz $\Omega_r$~\cite[\S 5.7]{Evans2010} implies compact resolvent and discrete spectrum $0\le\lambda_0\le\lambda_1\le\dots\to+\infty$. Moreover, $\mathfrak{a}_\kappa(\tilde\theta,\tilde\theta)=0$ iff $\nabla\theta=0$ a.e.\ on each $\Omega_r$, $\jump{\theta}=0$ $\mathcal{H}^2$-a.e.\ on $\Gamma_{\mathrm{int}}^{\mathrm{id}}\cup\Gamma_{\mathrm{int}}^K$, and $\theta=0$ $\mathcal{H}^2$-a.e.\ on $\Gamma_D\cup\Gamma_R$, which identifies $\Ker(\mathcal{T}_\kappa)=\mathrm{span}\{\psi_a\}$ over thermally isolated components ($\dim\Ker(\mathcal{T}_\kappa)\le R<\infty$), whence $\lambda_+:=\min(\sigma(\mathcal{T}_\kappa)\setminus\{0\})>0$.
+
+(3) Setting $\tilde\theta = M_c\theta$, $\tilde\psi = M_c\psi$, the weak heat equation reads $\inner{\tilde\psi}{s\tilde\theta}_{L^2}+\mathfrak{a}_\kappa(\tilde\psi,\tilde\theta) = -s\inner{\tilde\psi}{\mathcal{B}\mathbf{u}}_{L^2}$. For $s\in\C\setminus((-\infty,-\lambda_+]\cup\{0\})$, decomposing on $\Ker(\mathcal{T}_\kappa)\oplus\Ker(\mathcal{T}_\kappa)^\perp$ yields uniquely $\tilde\theta = -P_0\mathcal{B}\mathbf{u} - s(s+\mathcal{T}_\kappa)^{-1}(I-P_0)\mathcal{B}\mathbf{u}$. Substituting $\theta = M_c^{-1}\tilde\theta$ into the momentum equation gives $(s^2\mathcal{M}+\mathcal{L}_{\mathrm{eff}}(s))\mathbf{u}=\mathbf{f}$. Because $\sigma(\mathcal{T}_\kappa|_{(I-P_0)L^2})\subset[\lambda_+,\infty)$, the operator $s(s+\mathcal{T}_\kappa)^{-1}(I-P_0)$ extends holomorphically across $s=0$ with value $0$. At $s=0$, the weak heat equation reduces to $\mathfrak{a}_\kappa(\tilde\psi,\tilde\theta)=0$, i.e.\ $\tilde\theta\in\Ker(\mathcal{T}_\kappa)$, and imposing the conserved-entropy condition $P_0(\tilde\theta+\mathcal{B}\mathbf{u})=0$ selects $\tilde\theta=-P_0\mathcal{B}\mathbf{u}$ and $\mathcal{K}_{0^+}\mathbf{u}=\mathbf{f}$ uniquely.
+
+(4) The spectral formula follows from the Spectral Theorem~\cite[Thm.~VIII.6]{ReedSimon1980}. On $V_u^\perp$, Korn's inequality~\cite{Nitsche1981,DuvautLions1976,Ciarlet1988} gives $\inner{\mathbf{u}}{\mathcal{K}_{\mathrm{iso}}\mathbf{u}} \ge c_0\|\mathbf{u}\|_{H^1}^2$ ($c_0>0$). For Lax--Milgram coercivity: if $\Delta_{\mathrm{mat}}=0$, then $\mathcal{B}=0$ and $\mathcal{L}_{\mathrm{eff}}(s)\equiv\mathcal{K}_{\mathrm{iso}}$ is coercive for all $s\in\C$. If $\Delta_{\mathrm{mat}}>0$, cover $\C\setminus(-\infty,-\frac{\lambda_+}{1+\Delta_{\mathrm{mat}}}]$ by three regions: (i) on $\Real s \ge 0$, $\Real\frac{s}{s+\lambda} = \frac{|s|^2+\lambda\Real s}{|s+\lambda|^2}\ge 0$, so $\Real\inner{\mathbf{u}}{\mathcal{L}_{\mathrm{eff}}(s)\mathbf{u}}\ge c_0\|\mathbf{u}\|_{H^1}^2$; (ii) for $s=-\gamma+i\omega$ ($\gamma>0,\omega\neq 0$), $\Real[(1-i\gamma/\omega)\frac{s}{s+\lambda}] = \frac{|s|^2}{|s+\lambda|^2}>0$, giving $\Real[(1-i\gamma/\omega)\inner{\mathbf{u}}{\mathcal{L}_{\mathrm{eff}}(s)\mathbf{u}}]\ge c_0\|\mathbf{u}\|_{H^1}^2$; (iii) for real $s\in(-\frac{\lambda_+}{1+\Delta_{\mathrm{mat}}},0)$, $|\frac{s}{s+\lambda}|\le \frac{|s|}{\lambda_+-|s|}<\Delta_{\mathrm{mat}}^{-1}$ for all $\lambda\ge\lambda_+$, so by Part~1 $\Real\inner{\mathbf{u}}{\mathcal{L}_{\mathrm{eff}}(s)\mathbf{u}} \ge (1-\frac{|s|\Delta_{\mathrm{mat}}}{\lambda_+-|s|})c_0\|\mathbf{u}\|_{H^1}^2$. Lax--Milgram~\cite[\S 6.2]{Evans2010} yields bounded invertibility on $\C\setminus(-\infty,-\frac{\lambda_+}{1+\Delta_{\mathrm{mat}}}]$.
+\end{proof}
+
+\section{Law~1: Finite-Coupling Ceilings, Broadband Sum Rules, Invisibility, and 3D Amplification Dichotomy}\label{sec:law1}
+
+\begin{theorem}[Law~1]\label{thm:law1}
+Under Standing Assumptions~\ref{assump:standing}, for $\mathbf{u}\in V_u$ set $2U_{0^+}(\mathbf{u}) := \inner{\mathbf{u}}{\mathcal{K}_{0^+}\mathbf{u}}$, $\mathcal{K}'(\omega):=\frac{1}{2}(\mathcal{L}_{\mathrm{eff}}(i\omega)+\mathcal{L}_{\mathrm{eff}}(i\omega)^*)$, and $\mathcal{K}''(\omega):=\frac{1}{2i}(\mathcal{L}_{\mathrm{eff}}(i\omega)-\mathcal{L}_{\mathrm{eff}}(i\omega)^*)$ for $\omega>0$, and whenever $U_{0^+}(\mathbf{u})>0$ (i.e.\ $\eps(\mathbf{u})\not\equiv\mathbf{0}$), define
+\[
+  \Delta_{\mathrm{diss}}(\mathbf{u}) := \frac{\|(I-P_0)\mathcal{B}\mathbf{u}\|_{L^2}^2}{2U_{0^+}(\mathbf{u})} \in [0,\Delta_{\mathrm{mat}}], \qquad
+  Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u}) := \frac{\inner{\mathbf{u}}{\mathcal{K}''(\omega)\mathbf{u}}}{\inner{\mathbf{u}}{\mathcal{K}'(\omega)\mathbf{u}}}.
+\]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{(Universal finite-coupling ceiling)} For every $\mathbf{u}\in V_u$ and $\omega>0$,
+  \[
+    \inner{\mathbf{u}}{\mathcal{K}''(\omega)\mathbf{u}} \le \frac{\Delta_{\mathrm{mat}}}{2\sqrt{1+\Delta_{\mathrm{mat}}}}\,\inner{\mathbf{u}}{\mathcal{K}'(\omega)\mathbf{u}},
+  \]
+  and whenever $U_{0^+}(\mathbf{u})>0$,
+  \[
+    Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u}) \le \frac{\Delta_{\mathrm{diss}}(\mathbf{u})}{2\sqrt{1+\Delta_{\mathrm{diss}}(\mathbf{u})}} \le \frac{\Delta_{\mathrm{mat}}}{2\sqrt{1+\Delta_{\mathrm{mat}}}}.
+  \]
+  Equality in the displacement-dependent bound $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\le\frac{\Delta_{\mathrm{diss}}(\mathbf{u})}{2\sqrt{1+\Delta_{\mathrm{diss}}(\mathbf{u})}}$ holds at $\omega>0$ iff either $\Delta_{\mathrm{diss}}(\mathbf{u})=0$ or $(I-P_0)\mathcal{B}\mathbf{u}$ is a single eigenfunction of $\mathcal{T}_\kappa$ with eigenvalue $\lambda_* = \omega\sqrt{1+\Delta_{\mathrm{diss}}(\mathbf{u})}$; equality at the material ceiling $\frac{\Delta_{\mathrm{mat}}}{2\sqrt{1+\Delta_{\mathrm{mat}}}}$ additionally requires $\Delta_{\mathrm{diss}}(\mathbf{u})=\Delta_{\mathrm{mat}}$.
+  \item \emph{(Broadband logarithmic and variance sum rules)}
+  \begin{enumerate}[label=(\alph*),nosep]
+    \item \emph{Fixed-displacement sum rules:} For every $\mathbf{u}\in V_u$ with $U_{0^+}(\mathbf{u})>0$,
+    \begin{align*}
+      \frac{2}{\pi}\int_0^\infty \arctan\bigl(Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\bigr)\frac{\dd\omega}{\omega} &= \ln\bigl(1+\Delta_{\mathrm{diss}}(\mathbf{u})\bigr),\\
+      \frac{2}{\pi}\int_0^\infty \inner{\mathbf{u}}{\mathcal{K}''(\omega)\mathbf{u}}\frac{\dd\omega}{\omega} &= \inner{\mathbf{u}}{(\mathcal{K}_{\mathrm{ad}}-\mathcal{K}_{0^+})\mathbf{u}}.
+    \end{align*}
+    \item \emph{Fully coupled quasistatic compliance and mirror-variance sum rules:} For every nonzero real self-equilibrated force $\mathbf{f}\in(V_u^{\R,\perp})'$ under quasistatic mechanical equilibrium ($\mathcal{M}=0$), let $J_{\mathbf{f}}(s) := \inner{\mathbf{f}}{\mathcal{L}_{\mathrm{eff}}(s)^{-1}\mathbf{f}}$ and $\delta_{\mathbf{f}}(\omega) := -\arg J_{\mathbf{f}}(i\omega)\in[0,\pi/2)$. Then
+    \[
+      \frac{2}{\pi}\int_0^\infty \delta_{\mathbf{f}}(\omega)\frac{\dd\omega}{\omega} = \ln\frac{\inner{\mathbf{f}}{\mathcal{K}_{0^+}^{-1}\mathbf{f}}}{\inner{\mathbf{f}}{\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f}}}.
+    \]
+    Moreover, under equilibrium Levin fluctuation--dissipation~\cite{Levin1998}, $S_x^{\mathrm{TE}}(f) = \frac{2k_B T_0}{\pi^2 f^2}\frac{W_{\mathrm{diss}}^{\mathrm{full}}(2\pi f;\mathbf{f})}{F_0^2}$ with $W_{\mathrm{diss}}^{\mathrm{full}}(\omega;\mathbf{f}) = \frac{1}{2}\omega(-\Imag J_{\mathbf{f}}(i\omega))$ ($F_0>0$),
+    \[
+      \langle\delta x_{\mathrm{TE}}^2\rangle := \int_0^\infty S_x^{\mathrm{TE}}(f)\dd f = \frac{k_B T_0}{F_0^2}\Bigl(\inner{\mathbf{f}}{\mathcal{K}_{0^+}^{-1}\mathbf{f}} - \inner{\mathbf{f}}{\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f}}\Bigr),
+    \]
+    strictly independent of thermal conductivity $\mathbf{K}(x)$ and interfacial Kapitza resistance $R_K$ at fixed load $\mathbf{f}$, material fields, and thermal kernel $P_0$ (fixed thermal connectivity).
+  \end{enumerate}
+  \item \emph{(Zero-TED invisibility)} For $U_{0^+}(\mathbf{u})>0$, $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})=0$ at any single $\omega>0$ iff $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\equiv 0$ for all $\omega>0$, iff $\boldsymbol{\beta}:\eps(\mathbf{u})/c_\eps$ is a.e.\ constant on every thermally isolated component $\Omega_{\mathrm{th}}^{(a)}$ and vanishes a.e.\ on every non-isolated component.
+  \item \emph{(Clamped-vs-free 3D amplification dichotomy---21-constant anisotropic and isotropic)}
+  \begin{enumerate}[label=(\alph*),nosep]
+    \item \emph{General homogeneous 21-constant anisotropic solid:} Let $\boldsymbol{\alpha}:=\mathbb{C}_{\mathrm{iso}}^{-1}:\boldsymbol{\beta}\in\Sym(\R^{3\times 3})$ and define the acoustic Christoffel tensor $\Gamma_{il}(\mathbf{k}) := \sum_{j,k=1}^3 (\mathbb{C}_{\mathrm{iso}})_{ijkl} k_j k_k$ for $|\mathbf{k}|=1$.
+    \begin{itemize}[leftmargin=*,nosep]
+      \item \emph{Free ceiling and conditional attainment ($\Gamma_u=\emptyset$):} Every $\mathbf{u}\in H^1(\Omega;\C^3)$ with $U_{0^+}(\mathbf{u})>0$ obeys $\Delta_{\mathrm{diss}}(\mathbf{u})\le \sup_{\mathbf{v}\in H^1,\,U_{0^+}(\mathbf{v})>0}\Delta_{\mathrm{diss}}(\mathbf{v}) \le \Delta_{\mathrm{mat}}$. Whenever $\boldsymbol{\beta}\neq\mathbf{0}$ and there exists a Cartesian coordinate axis $x_1$ (after translation and rotation) satisfying $\int_{\Omega_{\mathrm{th}}^{(a)}} x_1\dd x = 0$ on every thermally isolated component $\Omega_{\mathrm{th}}^{(a)}$ (in particular on any thermally connected centered insulated body, or any body with no thermally isolated components), $\Delta_{\mathrm{diss}}(\mathbf{u})=\Delta_{\mathrm{mat}}$ is \emph{exactly attained} by the kinematically admissible quadratic displacement $\mathbf{u}_{\mathrm{aniso}}(\mathbf{x})\in H^1(\Omega;\R^3)$,
+      \begin{align*}
+        u_1(\mathbf{x}) &= \tfrac{1}{2}\alpha_{11}x_1^2 - \tfrac{1}{2}\alpha_{22}x_2^2 - \alpha_{23}x_2 x_3 - \tfrac{1}{2}\alpha_{33}x_3^2,\\
+        u_2(\mathbf{x}) &= \alpha_{12}x_1^2 + \alpha_{22}x_1 x_2 + \alpha_{23}x_1 x_3,\qquad
+        u_3(\mathbf{x}) = \alpha_{13}x_1^2 + \alpha_{23}x_1 x_2 + \alpha_{33}x_1 x_3,
+      \end{align*}
+      (where $\alpha_{ij}$ denotes the components of $\boldsymbol{\alpha}$ in this translated and rotated $(x_1,x_2,x_3)$ Cartesian frame), for which $\eps(\mathbf{u}_{\mathrm{aniso}})(\mathbf{x}) = x_1\boldsymbol{\alpha}$ identically. Without componentwise centering, exact attainment of $\Delta_{\mathrm{mat}}$ can be strictly obstructed even on a mechanically connected free body (for example, on an isotropic free cube $(-1,1)^3$ partitioned by its three coordinate planes into eight thermally isolated octants, where no nonzero strain field attains $\Delta_{\mathrm{mat}}$).
+      \item \emph{Clamped ceiling ($\Gamma_u=\partial\Omega$, $\mathbf{u}\in H_0^1(\Omega;\C^3)\setminus\{\mathbf{0}\}$):}
+      \[
+        \Delta_{\mathrm{diss}}(\mathbf{u}) \le \Delta_{\mathrm{clamped}}^{\mathrm{aniso}} := \frac{T_0}{c_\eps}\max_{|\mathbf{k}|=1}\,(\boldsymbol{\beta}\mathbf{k})\cdot\boldsymbol{\Gamma}(\mathbf{k})^{-1}(\boldsymbol{\beta}\mathbf{k}) \le \Delta_{\mathrm{mat}},
+      \]
+      which is sharp (approached by localized high-frequency plane-wave displacements). For $\boldsymbol{\beta}\neq\mathbf{0}$, the clamped-versus-free gap is \emph{strict} ($\Delta_{\mathrm{clamped}}^{\mathrm{aniso}} < \Delta_{\mathrm{mat}}$) if and only if $\boldsymbol{\alpha}$ is not of the symmetrized rank-$\le 2$ form $\frac{1}{2}(\mathbf{v}\otimes\mathbf{k}+\mathbf{k}\otimes\mathbf{v})$ for any $\mathbf{v}\in\R^3$ and any unit vector $\mathbf{k}\in S^2$ (equivalently, $\boldsymbol{\alpha}$ fails to have eigenvalues $(\mu_+,0,\mu_-)$ with $\mu_+\ge 0\ge\mu_-$; in particular, every nonsingular $\boldsymbol{\alpha}$ with $\det\boldsymbol{\alpha}\neq 0$ exhibits a strict gap).
+      \item \emph{Cubic crystals:} For any Born-stable cubic crystal ($C_{11}>|C_{12}|$, $C_{11}+2C_{12}>0$, $C_{44}>0$, in Voigt notation; isotropic $\boldsymbol{\beta}=(C_{11}+2C_{12})\alpha_L\mathbf{I}$) with Zener anisotropy ratio $A := \frac{2C_{44}}{C_{11}-C_{12}} \ge 1$ (e.g.\ $\langle 100\rangle$ silicon, $A=1.564$), the maximum over $|\mathbf{k}|=1$ is attained along $\langle 100\rangle$, giving exact $\Delta_{\mathrm{clamped}}^{\mathrm{cubic}} = \frac{(C_{11}+2C_{12})^2\alpha_L^2 T_0}{c_\eps C_{11}} < \Delta_{\mathrm{mat}}$ whenever $\alpha_L\neq 0$.
+    \end{itemize}
+    \item \emph{Homogeneous isotropic corollary ($E>0$, $\nu\in(-1,\frac{1}{2})$, $\Delta_E := E\alpha_L^2 T_0/c_\eps$):} Mechanically free bodies ($\Gamma_u=\emptyset$) satisfy $\Delta_{\mathrm{diss}}(\mathbf{u}) \le \Delta_{\mathrm{mat}} = \frac{3}{1-2\nu}\Delta_E$, \emph{exactly attained} by the conformal field $\mathbf{u}_{\mathrm{conf}}(\mathbf{x}) = (\frac{1}{2}(x_1^2-x_2^2-x_3^2),\, x_1 x_2,\, x_1 x_3)$ ($\mathbf{u}_{\mathrm{aniso}}=\alpha_L\mathbf{u}_{\mathrm{conf}}$, $\eps(\mathbf{u}_{\mathrm{conf}}) = x_1\mathbf{I}$) whenever $\int_{\Omega_{\mathrm{th}}^{(a)}} x_1\dd x = 0$ on every thermally isolated component $\Omega_{\mathrm{th}}^{(a)}$. By contrast, every nonzero clamped displacement $\mathbf{u}\in H_0^1(\Omega;\C^3)$ obeys
+    \[
+      \Delta_{\mathrm{diss}}(\mathbf{u}) \le \frac{1+\nu}{(1-\nu)(1-2\nu)}\Delta_E = \frac{1+\nu}{3(1-\nu)}\Delta_{\mathrm{mat}},
+    \]
+    which is strictly smaller than $\Delta_{\mathrm{mat}}$ whenever $\alpha_L\neq 0$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $\eps(\mathbf{u})\equiv\mathbf{0}$ both sides vanish; otherwise set $\Delta:=\Delta_{\mathrm{diss}}(\mathbf{u})\le\Delta_{\mathrm{mat}}$. If $\Delta=0$, $\mathcal{K}''(\omega)\mathbf{u}=0$. For $\Delta>0$, let $d\nu(\lambda):=d\mu_{\mathbf{u}}(\lambda)/(2U_{0^+}(\mathbf{u})\Delta)$ (a probability measure on $[\lambda_+,\infty)$). By AM--GM, $(1+\Delta)\omega^2+\lambda^2 \ge 2\sqrt{1+\Delta}\,\omega\lambda \iff \frac{\Delta\omega\lambda}{\omega^2+\lambda^2} \le \frac{\Delta}{2\sqrt{1+\Delta}}(1+\frac{\Delta\omega^2}{\omega^2+\lambda^2})$, with equality iff $\lambda=\omega\sqrt{1+\Delta}$. Integrating against $d\nu$ yields Part~1; strict monotonicity of $x\mapsto\frac{x}{2\sqrt{1+x}}$ gives $\le\frac{\Delta_{\mathrm{mat}}}{2\sqrt{1+\Delta_{\mathrm{mat}}}}$.
+
+(2a) If $\Delta:=\Delta_{\mathrm{diss}}(\mathbf{u})=0$, both sides vanish. Otherwise, set $d\nu(\lambda) := d\mu_{\mathbf{u}}(\lambda)/[2U_{0^+}(\mathbf{u})\Delta]$ on $[\lambda_+,\infty)$ and define
+\[
+  g(s) := \frac{\inner{\mathbf{u}}{\mathcal{L}_{\mathrm{eff}}(s)\mathbf{u}}}{2U_{0^+}(\mathbf{u})} = 1 + \Delta\int_{[\lambda_+,\infty)}\frac{s}{s+\lambda}\dd\nu(\lambda).
+\]
+On $\overline{\C}_R$, $\Real g(s)\ge 1$, so $\ln g(s)$ is holomorphic on a neighborhood of $\overline{\C}_R$ with $|\Imag\ln g|<\frac{\pi}{2}$, $\ln g(s)=O(|s|/\lambda_+)$ near $0$, and $g(s)\to 1+\Delta$ uniformly on $\overline{\C}_R\cap\{|s|=R\}$ as $R\to\infty$ by Dominated Convergence ($|\frac{s}{s+\lambda}|\le 1$). Integrating $\frac{\ln g(s)}{s}$ around the indented right-half-plane semicircle $\mathcal{C}_{\epsilon,R}$ via Cauchy's Integral Theorem~\cite[\S 4.4]{Ahlfors1979} and using $g(-i\omega)=\overline{g(i\omega)}$ gives $i\pi\ln(1+\Delta) - 2i\int_0^\infty\arctan(Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u}))\frac{\dd\omega}{\omega} = 0$. The linear identity follows from Tonelli's theorem using $\frac{2}{\pi}\int_0^\infty\frac{\lambda}{\omega^2+\lambda^2}\dd\omega = 1$.
+
+(2b) For $\mathbf{f}\in(V_u^{\R,\perp})'\setminus\{0\}$, $\mathbf{u}(s):=\mathcal{L}_{\mathrm{eff}}(s)^{-1}\mathbf{f}$ satisfies $\Real J_{\mathbf{f}}(s) = \Real\inner{\mathbf{u}(s)}{\mathcal{L}_{\mathrm{eff}}(s)\mathbf{u}(s)} \ge \inner{\mathbf{u}(s)}{\mathcal{K}_{0^+}\mathbf{u}(s)} > 0$ on $\overline{\C}_R$ and $\Imag J_{\mathbf{f}}(i\omega) = -\inner{\mathbf{u}(i\omega)}{\mathcal{K}''(\omega)\mathbf{u}(i\omega)}\le 0$. With $\mathbf{u}_{\mathrm{ad}}:=\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f}$, the resolvent identity gives
+\[
+  |J_{\mathbf{f}}(s) - J_{\mathbf{f}}(\infty)| = \left|\left\langle\mathcal{B}\mathbf{u}(\bar s), \frac{\mathcal{T}_\kappa}{s+\mathcal{T}_\kappa}(I-P_0)\mathcal{B}\mathbf{u}_{\mathrm{ad}}\right\rangle_{L^2}\right| \le C_{\mathbf{f}}\left\|\frac{\mathcal{T}_\kappa}{s+\mathcal{T}_\kappa}(I-P_0)\mathcal{B}\mathbf{u}_{\mathrm{ad}}\right\|_{L^2} \to 0
+\]
+uniformly on $\overline{\C}_R\cap\{|s|=R\}$ as $R\to\infty$ by Dominated Convergence ($|\frac{\lambda}{s+\lambda}|\le 1$). Integrating $\frac{\ln(J_{\mathbf{f}}(s)/J_{\mathbf{f}}(0))}{s}$ and $\frac{J_{\mathbf{f}}(s)-J_{\mathbf{f}}(\infty)}{s}$ around $\mathcal{C}_{\epsilon,R}$ yields both identities (with nonnegativity of $\delta_{\mathbf{f}}(\omega)$ and $-\Imag J_{\mathbf{f}}(i\omega)$ upgrading the improper contour limits $\epsilon\to 0^+, R\to\infty$ to Lebesgue integrals on $(0,\infty)$ by Monotone Convergence), and substituting $S_x^{\mathrm{TE}}(f) = \frac{2k_B T_0}{\pi F_0^2 f}(-\Imag J_{\mathbf{f}}(i\cdot 2\pi f))$ gives $\langle\delta x_{\mathrm{TE}}^2\rangle$.
+
+(3) Since $\frac{\omega\lambda}{\omega^2+\lambda^2}>0$ strictly on $[\lambda_+,\infty)$ for any $\omega>0$, $\inner{\mathbf{u}}{\mathcal{K}''(\omega)\mathbf{u}}=0$ iff $\|(I-P_0)\mathcal{B}\mathbf{u}\|_{L^2}=0$ iff $\mathcal{B}\mathbf{u}\in\Ker(\mathcal{T}_\kappa)$, characterized in Lemma~\ref{lem:schur}(2).
+
+(4) \emph{Free anisotropic attainment and multi-component obstruction.} Direct differentiation of $\mathbf{u}_{\mathrm{aniso}}(\mathbf{x})$ gives $\eps_{11}=\alpha_{11}x_1$, $\eps_{22}=\alpha_{22}x_1$, $\eps_{33}=\alpha_{33}x_1$, $\eps_{12}=\frac{1}{2}(-\alpha_{22}x_2-\alpha_{23}x_3 + 2\alpha_{12}x_1+\alpha_{22}x_2+\alpha_{23}x_3)=\alpha_{12}x_1$, $\eps_{13}=\alpha_{13}x_1$, and $\eps_{23}=\alpha_{23}x_1$, so $\eps(\mathbf{u}_{\mathrm{aniso}})=x_1\boldsymbol{\alpha}$ identically. When $\boldsymbol{\beta}\neq\mathbf{0}$ (hence $\boldsymbol{\alpha}\neq\mathbf{0}$) and $\int_{\Omega_{\mathrm{th}}^{(a)}} x_1\dd x=0$ on every thermally isolated component $\Omega_{\mathrm{th}}^{(a)}$, homogeneity of $c_\eps$ gives $P_0\mathcal{B}\mathbf{u}_{\mathrm{aniso}}=0$, so $\inner{\mathbf{u}_{\mathrm{aniso}}}{\mathcal{K}_{0^+}\mathbf{u}_{\mathrm{aniso}}} = (\int_\Omega x_1^2\dd x)(\boldsymbol{\beta}:\mathbb{C}_{\mathrm{iso}}^{-1}:\boldsymbol{\beta})>0$ and $\|\mathcal{B}\mathbf{u}_{\mathrm{aniso}}\|_{L^2}^2 = \frac{T_0}{c_\eps}(\int_\Omega x_1^2\dd x)(\boldsymbol{\beta}:\mathbb{C}_{\mathrm{iso}}^{-1}:\boldsymbol{\beta})^2$, attaining $\Delta_{\mathrm{diss}}(\mathbf{u}_{\mathrm{aniso}})=\Delta_{\mathrm{mat}}$. For isotropic $\boldsymbol{\alpha}=\alpha_L\mathbf{I}$, $\mathbf{u}_{\mathrm{aniso}}=\alpha_L\mathbf{u}_{\mathrm{conf}}$. Conversely, for the 8-octant obstruction on the homogeneous isotropic free cube $\Omega=(-1,1)^3$ ($\alpha_L\neq 0$) divided by the three coordinate planes into eight thermally isolated octants, equality $\Delta_{\mathrm{diss}}(\mathbf{u})=\Delta_{\mathrm{mat}}>0$ requires both pointwise Cauchy--Schwarz equality $\eps(\mathbf{u})=p\mathbf{I}$ ($p\in L^2(\Omega;\C)$) and $P_0\mathcal{B}\mathbf{u}=0$. On the connected open set $\Omega$, distributional Saint-Venant compatibility $R_{ij}=\delta_{ij}\Delta p - \partial_i\partial_j p = 0$ (here $\Delta p$ is the Laplacian and $\nabla^2p$ the Hessian matrix of $p$) implies $2\Delta p = 0$ (by taking the trace) and hence $\nabla^2 p = \mathbf{0}$, forcing $p(\mathbf{x})=a+\mathbf{b}\cdot\mathbf{x}$; the eight octant zero-mean constraints $a+\frac{1}{2}(\pm b_1\pm b_2\pm b_3)=0$ then force $a=b_1=b_2=b_3=0$, contradicting $U_{0^+}(\mathbf{u})>0$.
+
+\emph{Clamped Christoffel ceiling, sharpness, and strict-gap criterion.} For clamped $\mathbf{u}\in H_0^1(\Omega;\C^3)\setminus\{\mathbf{0}\}$, extending $\mathbf{u}$ by zero to $\R^3$ and applying Plancherel's theorem with Fourier variable $\boldsymbol{\xi}\in\R^3\setminus\{\mathbf{0}\}$, $\mathbf{k}=\boldsymbol{\xi}/|\boldsymbol{\xi}|$, yields
+\[
+  \inner{\mathbf{u}}{\mathcal{K}_{\mathrm{iso}}\mathbf{u}} = \int_{\R^3} |\boldsymbol{\xi}|^2\,\hat{\mathbf{u}}(\boldsymbol{\xi})^*\boldsymbol{\Gamma}(\mathbf{k})\hat{\mathbf{u}}(\boldsymbol{\xi})\frac{\dd\boldsymbol{\xi}}{(2\pi)^3}, \qquad
+  \|\mathcal{B}\mathbf{u}\|_{L^2}^2 = \frac{T_0}{c_\eps}\int_{\R^3} |\boldsymbol{\xi}|^2\,|(\boldsymbol{\beta}\mathbf{k})\cdot\hat{\mathbf{u}}(\boldsymbol{\xi})|^2\frac{\dd\boldsymbol{\xi}}{(2\pi)^3}.
+\]
+Uniform ellipticity ensures $\boldsymbol{\Gamma}(\mathbf{k})\succ 0$ on $S^2$; pointwise Cauchy--Schwarz,
+\[
+  \bigl|(\boldsymbol{\beta}\mathbf{k})\cdot\hat{\mathbf{u}}(\boldsymbol{\xi})\bigr|^2
+  \le \bigl[(\boldsymbol{\beta}\mathbf{k})^T\boldsymbol{\Gamma}(\mathbf{k})^{-1}(\boldsymbol{\beta}\mathbf{k})\bigr]\bigl(\hat{\mathbf{u}}(\boldsymbol{\xi})^*\boldsymbol{\Gamma}(\mathbf{k})\hat{\mathbf{u}}(\boldsymbol{\xi})\bigr),
+\]
+gives $\Delta_{\mathrm{diss}}(\mathbf{u}) \le \Delta_{\mathrm{clamped}}^{\mathrm{aniso}}$. If $\boldsymbol{\beta}=\mathbf{0}$, then $\Delta_{\mathrm{diss}}(\mathbf{u})=\Delta_{\mathrm{clamped}}^{\mathrm{aniso}}=\Delta_{\mathrm{mat}}=0$ trivially. Assume $\boldsymbol{\beta}\neq\mathbf{0}$; then $\boldsymbol{\beta}\mathbf{k}\neq\mathbf{0}$ for some $\mathbf{k}\in S^2$, so the continuous function $\mathbf{k}\mapsto(\boldsymbol{\beta}\mathbf{k})^T\boldsymbol{\Gamma}(\mathbf{k})^{-1}(\boldsymbol{\beta}\mathbf{k})$ attains a strictly positive maximum at some $\mathbf{k}_*\in S^2$ with $\mathbf{v}_*:=\boldsymbol{\Gamma}(\mathbf{k}_*)^{-1}(\boldsymbol{\beta}\mathbf{k}_*)\neq\mathbf{0}$. Picking $\phi\in C_c^\infty(\Omega;\R)\setminus\{0\}$, the clamped wavepackets $\mathbf{u}_m(\mathbf{x}):=\phi(\mathbf{x})\mathbf{v}_* e^{im\mathbf{k}_*\cdot\mathbf{x}}\in H_0^1(\Omega;\C^3)$ satisfy
+\[
+  \inner{\mathbf{u}_m}{\mathcal{K}_{\mathrm{iso}}\mathbf{u}_m} = m^2\|\phi\|_{L^2}^2\bigl(\mathbf{v}_*^T\boldsymbol{\Gamma}(\mathbf{k}_*)\mathbf{v}_*\bigr)+O(m), \qquad
+  \|\mathcal{B}\mathbf{u}_m\|_{L^2}^2 = m^2\|\phi\|_{L^2}^2\frac{T_0}{c_\eps}\bigl|(\boldsymbol{\beta}\mathbf{k}_*)\cdot\mathbf{v}_*\bigr|^2+O(m),
+\]
+and $P_0\mathcal{B}\mathbf{u}_m=o(m)$ by the Riemann--Lebesgue lemma (so $\|P_0\mathcal{B}\mathbf{u}_m\|_{L^2}^2=o(m^2)$), proving $\Delta_{\mathrm{diss}}(\mathbf{u}_m)\to\Delta_{\mathrm{clamped}}^{\mathrm{aniso}}$ as $m\to\infty$.
+
+For every $\mathbf{k}\in S^2$ with $\mathbf{v}=\boldsymbol{\Gamma}(\mathbf{k})^{-1}(\boldsymbol{\beta}\mathbf{k})$ and $\mathbf{E}:=\frac{1}{2}(\mathbf{v}\otimes\mathbf{k}+\mathbf{k}\otimes\mathbf{v})$,
+\[
+  \mathbf{E}:\mathbb{C}_{\mathrm{iso}}:\mathbf{E}
+  = \mathbf{v}^T\boldsymbol{\Gamma}(\mathbf{k})\mathbf{v}
+  = (\boldsymbol{\beta}\mathbf{k})^T\boldsymbol{\Gamma}(\mathbf{k})^{-1}(\boldsymbol{\beta}\mathbf{k})
+  = \boldsymbol{\beta}:\mathbf{E}
+  = \inner{\boldsymbol{\alpha}}{\mathbf{E}}_{\mathbb{C}_{\mathrm{iso}}}.
+\]
+Applying Cauchy--Schwarz in the $\mathbb{C}_{\mathrm{iso}}$-inner product gives $\inner{\boldsymbol{\alpha}}{\mathbf{E}}_{\mathbb{C}_{\mathrm{iso}}}^2 \le \inner{\boldsymbol{\alpha}}{\boldsymbol{\alpha}}_{\mathbb{C}_{\mathrm{iso}}}\inner{\mathbf{E}}{\mathbf{E}}_{\mathbb{C}_{\mathrm{iso}}}$, hence $\Delta_{\mathrm{clamped}}^{\mathrm{aniso}}\le\Delta_{\mathrm{mat}}$. By compactness of $S^2$, equality $\Delta_{\mathrm{clamped}}^{\mathrm{aniso}}=\Delta_{\mathrm{mat}}$ holds at a maximizer $\mathbf{k}_*\in S^2$ iff Cauchy--Schwarz is an equality for $\mathbf{E}_*=\frac{1}{2}(\mathbf{v}_*\otimes\mathbf{k}_*+\mathbf{k}_*\otimes\mathbf{v}_*)\neq\mathbf{0}$, iff $\boldsymbol{\alpha}=\mathbf{E}_*$ (since $\inner{\boldsymbol{\alpha}}{\mathbf{E}_*}_{\mathbb{C}_{\mathrm{iso}}}=\inner{\mathbf{E}_*}{\mathbf{E}_*}_{\mathbb{C}_{\mathrm{iso}}}$). Conversely, if $\boldsymbol{\alpha}=\frac{1}{2}(\mathbf{v}\otimes\mathbf{k}+\mathbf{k}\otimes\mathbf{v})$ for some $\mathbf{v}\in\R^3\setminus\{\mathbf{0}\},\mathbf{k}\in S^2$, then $\mathbf{w}^T\boldsymbol{\Gamma}(\mathbf{k})\mathbf{v}=\frac{1}{2}(\mathbf{w}\otimes\mathbf{k}+\mathbf{k}\otimes\mathbf{w}):\mathbb{C}_{\mathrm{iso}}:\boldsymbol{\alpha}=\mathbf{w}\cdot(\boldsymbol{\beta}\mathbf{k})$ for all $\mathbf{w}\in\R^3$, so $\mathbf{v}=\boldsymbol{\Gamma}(\mathbf{k})^{-1}(\boldsymbol{\beta}\mathbf{k})$ and $(\boldsymbol{\beta}\mathbf{k})^T\boldsymbol{\Gamma}(\mathbf{k})^{-1}(\boldsymbol{\beta}\mathbf{k})=\boldsymbol{\beta}:\boldsymbol{\alpha}$, giving $\Delta_{\mathrm{clamped}}^{\mathrm{aniso}}=\Delta_{\mathrm{mat}}$. (Note that the 3D sharpness realization in Section~\ref{sec:law3} has $\boldsymbol{\alpha}\propto\mathbf{e}_1\otimes\mathbf{e}_1$ and thus attains $\Delta_{\mathrm{clamped}}^{\mathrm{aniso}}=\Delta_{\mathrm{mat}}$.)
+
+\emph{Cubic and isotropic evaluation.} For any Born-stable cubic crystal ($C_{11}>|C_{12}|$, $C_{11}+2C_{12}>0$, $C_{44}>0$) with Zener ratio $A = \frac{2C_{44}}{C_{11}-C_{12}}\ge 1$, direct expansion gives the exact sum-of-squares identity
+\[
+  \mathbf{v}^T\boldsymbol{\Gamma}(\mathbf{k})\mathbf{v} - C_{11}(\mathbf{v}\cdot\mathbf{k})^2
+  = \frac{C_{11}-C_{12}}{2}\bigl(|\mathbf{v}|^2 - (\mathbf{v}\cdot\mathbf{k})^2\bigr)
+  + \frac{2C_{44}-(C_{11}-C_{12})}{2}\sum_{1\le i<j\le 3}(v_i k_j + v_j k_i)^2 \ge 0
+\]
+for all $\mathbf{v}\in\R^3$ and $\mathbf{k}\in S^2$, proving $\boldsymbol{\Gamma}(\mathbf{k})\succeq C_{11}\mathbf{k}\mathbf{k}^T$; setting $\mathbf{v}=\boldsymbol{\Gamma}(\mathbf{k})^{-1}\mathbf{k}$ gives $\mathbf{k}^T\boldsymbol{\Gamma}(\mathbf{k})^{-1}\mathbf{k}\le C_{11}^{-1}$ with equality at $\mathbf{k}=\mathbf{e}_1$. Multiplying by $\frac{T_0}{c_\eps}(C_{11}+2C_{12})^2\alpha_L^2$ yields $\Delta_{\mathrm{clamped}}^{\mathrm{cubic}}(A\ge 1) = \frac{T_0(C_{11}+2C_{12})^2\alpha_L^2}{c_\eps C_{11}} = \frac{1+\nu_{100}}{(1-\nu_{100})(1-2\nu_{100})}\Delta_{E,100}$, where $\nu_{100}=\frac{C_{12}}{C_{11}+C_{12}}$ and $E_{100}=\frac{(C_{11}-C_{12})(C_{11}+2C_{12})}{C_{11}+C_{12}}$. In the isotropic case ($A=1$, $C_{11}=\lambda_L+2\mu_L=\frac{E(1-\nu)}{(1+\nu)(1-2\nu)}$, $3K=\frac{E}{1-2\nu}$), this reduces to $\frac{1+\nu}{(1-\nu)(1-2\nu)}\Delta_E = \frac{1+\nu}{3(1-\nu)}\Delta_{\mathrm{mat}}$, strictly smaller than $\Delta_{\mathrm{mat}}$ whenever $\alpha_L\neq 0$ (as also follows from $\det(\alpha_L\mathbf{I})=\alpha_L^3\neq 0$).
+\end{proof}
+
+\section{Law~2: Zero-Duality-Gap Complementary Dirichlet--Thomson Variational Principles}\label{sec:law2}
+
+\begin{theorem}[Law~2A and Law~2B]\label{thm:law2}
+Under Standing Assumptions~\ref{assump:standing}, define on $V_\theta^{\R}$ and $W_q$ the real symmetric nonnegative primal and positive-definite dual thermal functionals
+\begin{align*}
+  \mathcal{E}_{\mathrm{primal}}(\psi) &:= \sum_{r=1}^R\int_{\Omega_r}\nabla\psi\cdot\mathbf{K}\nabla\psi\dd x + \int_{\Gamma_R} h\psi^2\dd S + \int_{\Gamma_{\mathrm{int}}^K} G_K\jump{\psi}^2\dd S,\\
+  \mathcal{E}_{\mathrm{dual}}(\mathbf{q},g_R,g_K) &:= \sum_{r=1}^R\int_{\Omega_r}\mathbf{q}\cdot\mathbf{K}^{-1}\mathbf{q}\dd x + \int_{\Gamma_R} h^{-1}g_R^2\dd S + \int_{\Gamma_{\mathrm{int}}^K} R_K g_K^2\dd S.
+\end{align*}
+For every real frequency $\omega > 0$:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{(Law~2A---Fixed-displacement harmonic dissipation)} For any $\mathbf{u}\in V_u^{\R}$, let $s_{\mathbf{u}}:=T_0\,\boldsymbol{\beta}:\eps(\mathbf{u})\in L^2(\Omega;\R)$ and let $W_{\mathrm{diss}}(\omega;\mathbf{u}) := \frac{1}{2}\omega\inner{\mathbf{u}}{\mathcal{K}''(\omega)\mathbf{u}}$ be the exact time-averaged dissipated power of $\hat\theta = \theta_R+i\theta_I\in V_\theta$ solving Lemma~\ref{lem:schur}(3)'s heat equation at $s=i\omega$. Then $T_0 W_{\mathrm{diss}}(\omega;\mathbf{u})$ satisfies the exact saddle-free complementary variational bounds with zero duality gap:
+  \begin{align*}
+    T_0 W_{\mathrm{diss}}(\omega;\mathbf{u})
+    &= \max_{\substack{(\phi,\mathbf{p},f_R,f_K)\in V_\theta^{\R}\times W_q \\ \divop_b\mathbf{p} = -\omega c_\eps\phi}}
+    \left\{\omega\int_\Omega s_{\mathbf{u}}\phi\dd x - \frac{1}{2}\mathcal{E}_{\mathrm{primal}}(\phi) - \frac{1}{2}\mathcal{E}_{\mathrm{dual}}(\mathbf{p},f_R,f_K)\right\}\\
+    &= \min_{\substack{(\psi,\mathbf{q},g_R,g_K)\in V_\theta^{\R}\times W_q \\ \divop_b\mathbf{q} = \omega(c_\eps\psi - s_{\mathbf{u}})}}
+    \left\{\frac{1}{2}\mathcal{E}_{\mathrm{primal}}(\psi) + \frac{1}{2}\mathcal{E}_{\mathrm{dual}}(\mathbf{q},g_R,g_K)\right\},
+  \end{align*}
+  attained uniquely at $(\psi,\mathbf{q},g_R,g_K)=(-\theta_R,\mathbf{q}_I,\allowbreak h\theta_I,G_K\jump{\theta_I})$ and $(\phi,\mathbf{p},f_R,f_K)=(-\theta_I,\mathbf{q}_R,\allowbreak h\theta_R,G_K\jump{\theta_R})$, where $\mathbf{q}_R=-\mathbf{K}\nabla\theta_R$ and $\mathbf{q}_I=-\mathbf{K}\nabla\theta_I$. For complex $\hat{\mathbf{u}}=\mathbf{u}_R+i\mathbf{u}_I\in V_u$, $W_{\mathrm{diss}}(\omega;\hat{\mathbf{u}})=W_{\mathrm{diss}}(\omega;\mathbf{u}_R)+W_{\mathrm{diss}}(\omega;\mathbf{u}_I)$.
+  \item \emph{(Law~2B---Fully coupled force-driven quasistatic / Levin FDT dissipation)} For any real self-equilibrated force $\mathbf{f}\in(V_u^{\R,\perp})'$, let $(\hat{\mathbf{u}},\hat\theta)=(\mathbf{u}_R+i\mathbf{u}_I,\theta_R+i\theta_I)\in V_u^\perp\times V_\theta$ solve Lemma~\ref{lem:schur}(3) at $s=i\omega$, $\mathcal{M}=0$, with exact dissipated power $W_{\mathrm{diss}}^{\mathrm{full}}(\omega;\mathbf{f}) = \frac{1}{2}\omega\inner{\mathbf{f}}{-\mathbf{u}_I}$. Then $T_0 W_{\mathrm{diss}}^{\mathrm{full}}(\omega;\mathbf{f})$ satisfies the exact zero-duality-gap complementary bounds
+  \begin{align*}
+    T_0 W_{\mathrm{diss}}^{\mathrm{full}}(\omega;\mathbf{f})
+    &= \max_{\substack{(\mathbf{u}_2,\phi,\mathbf{p},f_R,f_K)\in V_u^{\R,\perp}\times V_\theta^{\R}\times W_q \\ \mathcal{K}_{\mathrm{iso}}\mathbf{u}_2 - B^*\phi = \mathbf{0} \\ \divop_b\mathbf{p} = -\omega(c_\eps\phi + T_0 B\mathbf{u}_2)}}
+    \!\left\{\omega T_0\inner{\mathbf{f}}{\mathbf{u}_2} - \frac{1}{2}\mathcal{E}_{\mathrm{primal}}(\phi) - \frac{1}{2}\mathcal{E}_{\mathrm{dual}}(\mathbf{p},f_R,f_K)\right\}\\
+    &= \min_{\substack{(\mathbf{u}_1,\psi,\mathbf{q},g_R,g_K)\in V_u^{\R,\perp}\times V_\theta^{\R}\times W_q \\ \mathcal{K}_{\mathrm{iso}}\mathbf{u}_1 + B^*\psi = \mathbf{f} \\ \divop_b\mathbf{q} = \omega(c_\eps\psi - T_0 B\mathbf{u}_1)}}
+    \!\left\{\frac{1}{2}\mathcal{E}_{\mathrm{primal}}(\psi) + \frac{1}{2}\mathcal{E}_{\mathrm{dual}}(\mathbf{q},g_R,g_K)\right\},
+  \end{align*}
+  attained uniquely at $(\mathbf{u}_1,\psi,\mathbf{q},g_R,g_K)=(\mathbf{u}_R,-\theta_R,\mathbf{q}_I,h\theta_I,G_K\jump{\theta_I})$ and $(\mathbf{u}_2,\phi,\mathbf{p},f_R,f_K)=(-\mathbf{u}_I,-\theta_I,\mathbf{q}_R,h\theta_R,G_K\jump{\theta_R})$. In particular, with $\mathbf{u}_{\mathrm{ad}}:=\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f}$, whenever $\theta_{\mathrm{ad}}(\mathbf{u}_{\mathrm{ad}}):=-\frac{T_0}{c_\eps}B(\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f})\in V_\theta^{\R}$, plugging $(\mathbf{u}_{\mathrm{ad}},-\theta_{\mathrm{ad}}(\mathbf{u}_{\mathrm{ad}}),\mathbf{0},0,0)$ gives the exact all-frequency arbitrary-coupling ceiling $W_{\mathrm{diss}}^{\mathrm{full}}(\omega;\mathbf{f}) \le \frac{1}{2T_0}\mathcal{E}_{\mathrm{primal}}(\theta_{\mathrm{ad}}(\mathbf{u}_{\mathrm{ad}}))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \emph{Variational Green--Young inequality.} For any $\chi\in V_\theta^{\R}$ and $(\mathbf{w},w_R,w_K)\in W_q$, the defining identity of $W_q$ reads
+\[
+  -\int_\Omega \chi(\divop_b\mathbf{w})\dd x = \sum_{r=1}^R\int_{\Omega_r}\nabla\chi\cdot\mathbf{w}\dd x - \int_{\Gamma_R}\chi w_R\dd S - \int_{\Gamma_{\mathrm{int}}^K}\jump{\chi} w_K\dd S.
+\]
+Pointwise Young's inequalities in each subdomain ($\frac{1}{2}\mathbf{a}\cdot\mathbf{K}\mathbf{a}+\frac{1}{2}\mathbf{b}\cdot\mathbf{K}^{-1}\mathbf{b}\ge\mathbf{a}\cdot\mathbf{b}$) and on $\Gamma_R,\Gamma_{\mathrm{int}}^K$ ($\frac{1}{2}Ga^2+\frac{1}{2}G^{-1}b^2\ge -ab$) yield
+\begin{equation}\label{eq:green_young}
+  \frac{1}{2}\mathcal{E}_{\mathrm{primal}}(\chi) + \frac{1}{2}\mathcal{E}_{\mathrm{dual}}(\mathbf{w},w_R,w_K) \ge -\int_\Omega \chi(\divop_b\mathbf{w})\dd x \qquad \forall (\chi,\mathbf{w},w_R,w_K)\in V_\theta^{\R}\times W_q,
+\end{equation}
+with equality iff $\mathbf{w}=\mathbf{K}\nabla\chi$ a.e.\ in $\Omega\setminus\Gamma_{\mathrm{int}}$, $w_R=-h\chi$ $\mathcal{H}^2$-a.e.\ on $\Gamma_R$, and $w_K=-G_K\jump{\chi}$ $\mathcal{H}^2$-a.e.\ on $\Gamma_{\mathrm{int}}^K$.
+
+(2) \emph{Law~2A duality, physical-flux membership, and uniqueness.} For any admissible $(\psi,\mathbf{q},g_R,g_K)$ and $(\phi,\mathbf{p},f_R,f_K)$, denote the upper and lower objectives by $\mathcal{U}$ and $\mathcal{L}$. Applying~\eqref{eq:green_young} to $(\psi,\mathbf{p},f_R,f_K)$ and $(\phi,\mathbf{q},g_R,g_K)$ yields
+\begin{align*}
+  \mathcal{U} - \mathcal{L}
+  &\ge -\int_\Omega\psi(\divop_b\mathbf{p})\dd x - \int_\Omega\phi(\divop_b\mathbf{q})\dd x - \omega\int_\Omega s_{\mathbf{u}}\phi\dd x\\
+  &= \omega\int_\Omega\bigl(c_\eps\psi\phi - \phi(c_\eps\psi-s_{\mathbf{u}}) - s_{\mathbf{u}}\phi\bigr)\dd x = 0.
+\end{align*}
+To verify physical-flux membership directly from the weak heat equation of Lemma~\ref{lem:schur}(3), set $\mathbf{q}_R=-\mathbf{K}\nabla\theta_R$, $\mathbf{q}_I=-\mathbf{K}\nabla\theta_I$, $g_{R,R}=h\theta_R$, $g_{R,I}=h\theta_I\in L^2(\Gamma_R,h^{-1}\dd S)$, and $g_{K,R}=G_K\jump{\theta_R}$, $g_{K,I}=G_K\jump{\theta_I}\in L^2(\Gamma_{\mathrm{int}}^K,R_K\dd S)$. Separating real and imaginary parts of the weak heat equation against any $\chi\in V_\theta^{\R}$ gives
+\begin{align*}
+  \sum_{r=1}^R\int_{\Omega_r}\bigl(\chi(\omega c_\eps\theta_I) + \nabla\chi\cdot\mathbf{q}_R\bigr)\dd x &= \int_{\Gamma_R}\chi g_{R,R}\dd S + \int_{\Gamma_{\mathrm{int}}^K}\jump{\chi} g_{K,R}\dd S,\\
+  \sum_{r=1}^R\int_{\Omega_r}\bigl(\chi(-\omega(c_\eps\theta_R+s_{\mathbf{u}})) + \nabla\chi\cdot\mathbf{q}_I\bigr)\dd x &= \int_{\Gamma_R}\chi g_{R,I}\dd S + \int_{\Gamma_{\mathrm{int}}^K}\jump{\chi} g_{K,I}\dd S.
+\end{align*}
+Testing with $\chi\in C_c^\infty(\Omega_r;\R)\subset V_\theta^{\R}$ proves $\divop(\mathbf{q}_R|_{\Omega_r})=\omega c_\eps\theta_I$ and $\divop(\mathbf{q}_I|_{\Omega_r})=-\omega(c_\eps\theta_R+s_{\mathbf{u}})$ in $L^2(\Omega_r)$, establishing $(\mathbf{q}_R,g_{R,R},g_{K,R})\in W_q$ and $(\mathbf{q}_I,g_{R,I},g_{K,I})\in W_q$. Thus $(\psi_*,\mathbf{q}_*,g_{R,*},g_{K,*})=(-\theta_R,\mathbf{q}_I,g_{R,I},g_{K,I})$ and $(\phi_*,\mathbf{p}_*,f_{R,*},f_{K,*})=(-\theta_I,\mathbf{q}_R,g_{R,R},g_{K,R})$ are admissible and attain equality in both applications of~\eqref{eq:green_young} with value $\frac{1}{2}(\mathcal{E}_{\mathrm{primal}}(\theta_R)+\mathcal{E}_{\mathrm{primal}}(\theta_I)) = T_0 W_{\mathrm{diss}}(\omega;\mathbf{u})$. Any other minimizer $(\psi,\mathbf{q},g_R,g_K)$ forces equality against $(\phi_*,\mathbf{p}_*,f_{R,*},f_{K,*})$, hence $(\mathbf{q},g_R,g_K)=(\mathbf{q}_*,g_{R,*},g_{K,*})$ and $\mathcal{E}_{\mathrm{primal}}(\psi-\psi_*)=0$ (i.e.\ $M_c(\psi-\psi_*)\in\Ker(\mathcal{T}_\kappa)$); the divergence constraint then pins $\omega c_\eps(\psi-\psi_*)=\divop_b(\mathbf{q}-\mathbf{q}_*)=0$ a.e., so $\psi=\psi_*$ (and analogously for the maximizer). For complex $\hat{\mathbf{u}}=\mathbf{u}_R+i\mathbf{u}_I$, reality and symmetry of $\mathcal{K}''(\omega)$ cancel the cross terms identically.
+
+(3) \emph{Law~2B fully coupled duality and uniqueness.} For any admissible $(\mathbf{u}_1,\psi,\mathbf{q},g_R,g_K)$ and $(\mathbf{u}_2,\phi,\mathbf{p},f_R,f_K)$, applying~\eqref{eq:green_young} to the pairs $(\psi,\mathbf{p},f_R,f_K)$ and $(\phi,\mathbf{q},g_R,g_K)$ gives
+\begin{align*}
+  \mathcal{U} - \mathcal{L}_{\mathrm{full}}
+  &\ge -\int_\Omega\psi(\divop_b\mathbf{p})\dd x - \int_\Omega\phi(\divop_b\mathbf{q})\dd x - \omega T_0\inner{\mathbf{f}}{\mathbf{u}_2}\\
+  &= \omega T_0\Bigl(\inner{B^*\psi}{\mathbf{u}_2} + \inner{B^*\phi}{\mathbf{u}_1} - \inner{\mathbf{f}}{\mathbf{u}_2}\Bigr)\\
+  &= \omega T_0\Bigl(\inner{\mathbf{f}-\mathcal{K}_{\mathrm{iso}}\mathbf{u}_1}{\mathbf{u}_2} + \inner{\mathcal{K}_{\mathrm{iso}}\mathbf{u}_2}{\mathbf{u}_1} - \inner{\mathbf{f}}{\mathbf{u}_2}\Bigr) = 0,
+\end{align*}
+where mechanical cross terms cancel by symmetry of $\mathcal{K}_{\mathrm{iso}}$ on real fields. Separating $\mathcal{K}_{\mathrm{iso}}\hat{\mathbf{u}}-B^*\hat\theta=\mathbf{f}$ and the weak heat equation confirms physical-flux membership in $W_q$ and exact attainment at $(\mathbf{u}_R,-\theta_R,\mathbf{q}_I,h\theta_I,G_K\jump{\theta_I})$ and $(-\mathbf{u}_I,-\theta_I,\mathbf{q}_R,h\theta_R,G_K\jump{\theta_R})$. For uniqueness, any other minimizer $(\mathbf{u}_1,\psi,\mathbf{q},g_R,g_K)$ attains equality in~\eqref{eq:green_young} against the exact maximizer, forcing $(\mathbf{q},g_R,g_K)=(\mathbf{q}_*,g_{R,*},g_{K,*})$. Setting $\delta\mathbf{u}:=\mathbf{u}_1-\mathbf{u}_{1,*}\in V_u^{\R,\perp}$ and $\delta\psi:=\psi-\psi_*$, the homogeneous constraints give $\mathcal{K}_{\mathrm{iso}}\delta\mathbf{u}=-B^*\delta\psi$ and $c_\eps\delta\psi = T_0 B\delta\mathbf{u}$; testing the mechanical equation with $\delta\mathbf{u}$ yields
+\[
+  \inner{\delta\mathbf{u}}{\mathcal{K}_{\mathrm{iso}}\delta\mathbf{u}} + \frac{1}{T_0}\int_\Omega c_\eps(\delta\psi)^2\dd x = 0.
+\]
+Korn coercivity on $V_u^{\R,\perp}$ and $c_\eps\ge c_{\min}>0$ force $\delta\mathbf{u}=\mathbf{0}$ and $\delta\psi=0$ (the lower constraints yield the identical identity for $(\delta\mathbf{u}_2,\delta\phi)$). Finally, for $(\mathbf{u}_{\mathrm{ad}},-\theta_{\mathrm{ad}}(\mathbf{u}_{\mathrm{ad}}),\mathbf{0},0,0)$, $\mathcal{K}_{\mathrm{iso}}\mathbf{u}_{\mathrm{ad}}-B^*\theta_{\mathrm{ad}}(\mathbf{u}_{\mathrm{ad}})=\mathcal{K}_{\mathrm{ad}}\mathbf{u}_{\mathrm{ad}}=\mathbf{f}$ and $c_\eps(-\theta_{\mathrm{ad}}(\mathbf{u}_{\mathrm{ad}}))-T_0 B\mathbf{u}_{\mathrm{ad}}=0$.
+\end{proof}
+
+\section{Law~3: Exact Complex-Eigenvalue Semicircle Enclosure and Universal 3D \texorpdfstring{$\Delta=8$}{Delta=8} Non-Overdamping Threshold}\label{sec:law3}
+
+\begin{theorem}[Law~3]\label{thm:law3}
+Under Standing Assumptions~\ref{assump:standing}, let $(s_n,\hat{\mathbf{u}}_n,\hat\theta_n)\in\C\times V_u\times V_\theta$ with $\hat{\mathbf{u}}_n\not\equiv\mathbf{0}$ be any \emph{oscillatory} complex eigenmode of Lemma~\ref{lem:schur}(3) ($\mathbf{f}=\mathbf{0}$):
+\[
+  \bigl(s_n^2\mathcal{M} + \mathcal{L}_{\mathrm{eff}}(s_n)\bigr)\hat{\mathbf{u}}_n = \mathbf{0}, \qquad s_n = -\gamma_n + i\omega_{r,n}, \qquad \omega_{r,n} \neq 0
+\]
+(without loss of generality $\omega_{r,n}>0$; rigid-body zero modes $s_n=0$ and purely real negative thermal-relaxation eigenvalues $s_n=-\gamma<0$ are excluded by $\omega_{r,n}\neq 0$). Define the Hermitian Rayleigh quotient and exact modal dissipative coupling strength
+\[
+  \omega_{0,n}^2 := \frac{\inner{\hat{\mathbf{u}}_n}{\mathcal{K}_{0^+}\hat{\mathbf{u}}_n}}{\inner{\hat{\mathbf{u}}_n}{\mathcal{M}\hat{\mathbf{u}}_n}}, \qquad
+  \Delta_n := \Delta_{\mathrm{diss}}(\hat{\mathbf{u}}_n) = \frac{\|(I-P_0)\mathcal{B}\hat{\mathbf{u}}_n\|_{L^2}^2}{\inner{\hat{\mathbf{u}}_n}{\mathcal{K}_{0^+}\hat{\mathbf{u}}_n}} \in [0,\Delta_{\mathrm{mat}}].
+\]
+Then:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{(Positivity and passivity)} Automatically $\omega_{0,n}>0$ and $\gamma_n\ge 0$, with $\gamma_n=0$ iff $\Delta_n=0$ (zero-TED invisibility, giving $\omega_{r,n}=\omega_{0,n}$).
+  \item \emph{(Exact complex-plane semicircle enclosure)} Every oscillatory coupled eigenvalue satisfies
+  \[
+    4\gamma_n^2\omega_{0,n}^2 \le \bigl(|s_n|^2 - \omega_{0,n}^2\bigr)\Bigl((1+\Delta_n)\omega_{0,n}^2 - |s_n|^2\Bigr),
+  \]
+  (an exact Euclidean semicircle in the coordinates $(|s_n|^2, 2\gamma_n\omega_{0,n})$ with $2\gamma_n\omega_{0,n}\ge 0$, defining an algebraic quartic enclosure in the complex $s_n$-plane that approaches a Euclidean semicircle as $\Delta_n\to 0$), with equality iff either $\Delta_n=0$ or $(I-P_0)\mathcal{B}\hat{\mathbf{u}}_n$ is a single eigenfunction of $\mathcal{T}_\kappa$.
+  \item \emph{(Modulus interlacing, decay-rate ceiling, and free-vs-driven $Q^{-1}$ separation)} Directly from Part~2:
+  \begin{enumerate}[label=(\alph*),nosep]
+    \item $\omega_{0,n}^2 \le |s_n|^2 \le (1+\Delta_n)\omega_{0,n}^2 \le (1+\Delta_{\mathrm{mat}})\omega_{0,n}^2$;
+    \item $\gamma_n \le \frac{1}{4}\Delta_n\omega_{0,n} \le \frac{1}{4}\Delta_{\mathrm{mat}}\omega_{0,n}$;
+    \item $\frac{2\gamma_n}{|s_n|} \le \sqrt{1+\Delta_n}-1 \le \sqrt{1+\Delta_{\mathrm{mat}}}-1$. Whenever $\Delta_n < 8$,
+    \[
+      Q_{\mathrm{eig},n}^{-1} := \frac{2\gamma_n}{\omega_{r,n}} \le \frac{2\bigl(\sqrt{1+\Delta_n}-1\bigr)}{\sqrt{4 - \bigl(\sqrt{1+\Delta_n}-1\bigr)^2}},
+    \]
+    which strictly exceeds the driven loss-tangent ceiling $\frac{\Delta_n}{2\sqrt{1+\Delta_n}}$ of Theorem~\ref{thm:law1} for every $\Delta_n\in(0,8)$, with small-coupling expansion $+\frac{1}{8}\Delta_n^2 + O(\Delta_n^3)$ as $\Delta_n\to 0^+$ (both ceilings vanish at $\Delta_n=0$, while the finite free-decay ceiling ceases at $\Delta_n=8$); if moreover $\Delta_{\mathrm{mat}} < 8$, then $Q_{\mathrm{eig},n}^{-1} \le \frac{2(\sqrt{1+\Delta_{\mathrm{mat}}}-1)}{\sqrt{4-(\sqrt{1+\Delta_{\mathrm{mat}}}-1)^2}}$.
+  \end{enumerate}
+  \item \emph{(Universal 3D $\Delta=8$ critical-damping threshold)} If $\Delta_{\mathrm{mat}} < 8$ (equivalently $\esssup(c_\sigma/c_\eps) < 9$), every oscillatory coupled eigenmode lies in the strict double sector $|\Real s_n|/|s_n| \le \frac{1}{2}(\sqrt{1+\Delta_{\mathrm{mat}}}-1) < 1$ with $|s_n|\ge\omega_{0,n}\ge\omega_{\min}>0$ (a lower bound that does not depend on $n$ or on the conductivity), uniformly separated from $\R_-\cup\{0\}$, where $\R_-$ is the negative real axis; under continuous variation $\mathbf{K}\mapsto\tau\mathbf{K}$ ($\tau>0$), no oscillatory mechanical branch can collide on $\R_-$ to become overdamped. Conversely, $\Delta=8$ is sharp within the standing 3D continuum class (realizing the exact critical point of Adhikari~\cite{Adhikari2005,Adhikari2008} for one degree of freedom with a Biot exponential kernel, at relaxation rate $\lambda=3\sqrt{3}\,\omega_0$ and slow-motion frequency $\omega_0$, with triple real root $s=-\sqrt{3}\,\omega_0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $\omega_{0,n}=0$, then $\eps(\hat{\mathbf{u}}_n)\equiv\mathbf{0}\implies\mathcal{B}\hat{\mathbf{u}}_n=0\implies s_n=0$, contradicting $\omega_{r,n}>0$. Taking the inner product of $(s_n^2\mathcal{M}+\mathcal{L}_{\mathrm{eff}}(s_n))\hat{\mathbf{u}}_n=\mathbf{0}$ with $\hat{\mathbf{u}}_n$ and dividing by $\inner{\hat{\mathbf{u}}_n}{\mathcal{M}\hat{\mathbf{u}}_n}>0$ yields
+\begin{equation}\label{eq:eig_disp}
+  s_n^2 + \omega_{0,n}^2\left(1 + \Delta_n\int_{[\lambda_+,\infty)}\frac{s_n}{s_n+\lambda}\dd\nu(\lambda)\right) = 0,
+\end{equation}
+where for $\Delta_n=0$ the integral term vanishes (giving $s_n^2+\omega_{0,n}^2=0$, hence $\gamma_n=0$ and $\omega_{r,n}=\omega_{0,n}$), and for $\Delta_n>0$, $d\nu := d\mu_{\hat{\mathbf{u}}_n}/\|(I-P_0)\mathcal{B}\hat{\mathbf{u}}_n\|_{L^2}^2$ is a probability measure on $[\lambda_+,\infty)$. Taking imaginary parts and dividing by $\omega_{r,n}>0$ gives $2\gamma_n = \Delta_n\omega_{0,n}^2\int_{[\lambda_+,\infty)}\frac{\lambda}{|s_n+\lambda|^2}\dd\nu(\lambda)\ge 0$, vanishing iff $\Delta_n=0$.
+
+(2) For $\Delta_n=0$, $0=0$ holds. Assume $\Delta_n>0$ and set $\tilde s := s_n/\omega_{0,n} = -\tilde\gamma + i\tilde\omega_r$ ($\tilde\gamma,\tilde\omega_r>0$). For $\lambda\in[0,\infty]$, the M\"obius image $z(\lambda) := \frac{\tilde s}{\tilde s+\lambda/\omega_{0,n}} = x(\lambda)+iy(\lambda)$ satisfies $\tilde s(1-z)\overline{z} = |z|^2(\lambda/\omega_{0,n})\in\R$; taking imaginary parts gives $(x-\frac{1}{2})^2 + (y-\frac{\tilde\gamma}{2\tilde\omega_r})^2 = \frac{|\tilde s|^2}{4\tilde\omega_r^2}$ with $y(\lambda)\ge 0$. Thus $z(\lambda)$ traces the upper circular arc of the closed convex disk $D_{\tilde s} := \{(x,y) : x^2+y^2-x-\frac{\tilde\gamma}{\tilde\omega_r}y \le 0\}$. Its probability barycenter $\bar z = \bar x+i\bar y := \int_{[\lambda_+,\infty)} z(\lambda)\dd\nu(\lambda)$ therefore lies in $D_{\tilde s}$, with equality iff $\nu=\delta_{\lambda_*}$ (every boundary point of a disk is an extreme point). Reading $\Delta_n\bar z = -\tilde s^2 - 1 = (|\tilde s|^2-2\tilde\gamma^2-1) + i(2\tilde\gamma\tilde\omega_r)$ from~\eqref{eq:eig_disp} and multiplying the disk inequality by $\Delta_n^2$:
+\begin{align*}
+  (\Delta_n\bar x)^2 + (\Delta_n\bar y)^2 &= (|\tilde s|^2-1)^2 + 4\tilde\gamma^2,\\
+  -\Delta_n(\Delta_n\bar x) - \Delta_n\frac{\tilde\gamma}{\tilde\omega_r}(\Delta_n\bar y) &= -\Delta_n(|\tilde s|^2-1) + 2\Delta_n\tilde\gamma^2 - 2\Delta_n\tilde\gamma^2 = -\Delta_n(|\tilde s|^2-1).
+\end{align*}
+Summing gives $(|\tilde s|^2-1)^2 + 4\tilde\gamma^2 - \Delta_n(|\tilde s|^2-1) \le 0 \iff 4\tilde\gamma^2 \le (|\tilde s|^2-1)(1+\Delta_n-|\tilde s|^2)$; multiplying by $\omega_{0,n}^4$ yields Part~2.
+
+(3) Nonnegativity of $4\gamma_n^2\omega_{0,n}^2$ forces $\omega_{0,n}^2\le |s_n|^2\le(1+\Delta_n)\omega_{0,n}^2$; AM--GM on the product gives $4\gamma_n^2\omega_{0,n}^2\le\frac{1}{4}\Delta_n^2\omega_{0,n}^4\implies\gamma_n\le\frac{1}{4}\Delta_n\omega_{0,n}$. Dividing Part~2 by $|s_n|^2\omega_{0,n}^2$ and applying AM--GM yields $\frac{4\gamma_n^2}{|s_n|^2} \le (2+\Delta_n)-2\sqrt{1+\Delta_n} = (\sqrt{1+\Delta_n}-1)^2$, so $\sin\phi_n:=\gamma_n/|s_n|\le\frac{1}{2}(\sqrt{1+\Delta_n}-1)<1$ for $\Delta_n<8$, whence $Q_{\mathrm{eig},n}^{-1}=2\tan\phi_n$ obeys Part~3(c). With $u:=\sqrt{1+\Delta}\in(1,3)$,
+\[
+  \left(\frac{2(u-1)}{\sqrt{4-(u-1)^2}}\right)^2 - \left(\frac{u^2-1}{2u}\right)^2 = \frac{(u-1)^2\bigl[(u-1)^2(u+1)^2 + 4(u-1)(3u+1)\bigr]}{4u^2\bigl(4-(u-1)^2\bigr)} > 0.
+\]
+
+(4) Testing $(s_n^2\mathcal{M}+\mathcal{L}_{\mathrm{eff}}(s_n))\hat{\mathbf{u}}_n=\mathbf{0}$ with any rigid motion $\mathbf{r}\in\mathcal{R}(\Omega)$ (for which $\eps(\mathbf{r})\equiv\mathbf{0}$, hence $\mathcal{L}_{\mathrm{eff}}(s_n)\mathbf{r}=\mathbf{0}$) gives $s_n^2\inner{\mathbf{r}}{\mathcal{M}\hat{\mathbf{u}}_n}=0$; since $s_n\neq 0$, $\hat{\mathbf{u}}_n\in V_u^\perp$. Korn's and Poincar\'{e}'s inequalities therefore yield a uniform lower bound $\omega_{0,n}^2\ge\omega_{\min}^2>0$ independent of $\tau>0$. If $\Delta_{\mathrm{mat}}<8$, every non-real eigenvalue under $\mathbf{K}_\tau=\tau\mathbf{K}$ ($\tau>0$) stays inside the uniform closed double cone $\gamma \le \frac{1}{2}(\sqrt{1+\Delta_{\mathrm{mat}}}-1)|s|$ with $|s|\ge\omega_{\min}>0$, uniformly disjoint from $(-\infty,0]$.
+
+For 3D continuum sharpness, take $\Omega=(0,\pi)^3$ with free mechanical boundary ($\Gamma_u=\emptyset$), isothermal faces $\Gamma_D=\{x_1=0\}\cup\{x_1=\pi\}$, insulated lateral faces $\Gamma_N=\partial\Omega\setminus\overline{\Gamma_D}$, $\mathbb{C}_{\mathrm{iso}}:\mathbf{E}=\mathbf{E}$, $\rho=c_\eps=T_0=1$, $\boldsymbol{\beta}=\sqrt{\Delta}\,\mathbf{e}_1\otimes\mathbf{e}_1$, and $\mathbf{K}=\lambda\mathbf{I}$ ($\lambda>0$), so $\Delta_{\mathrm{mat}}=\Delta$. The fields $\mathbf{u}=U\mathbf{e}_1\cos x_1\in V_u^\perp$ and $\theta=\Theta\sin x_1\in V_\theta$ satisfy all mechanical traction-free and thermal boundary conditions and form an exact invariant coupled subsystem with characteristic cubic $P_\lambda(s)=s^3+\lambda s^2+(1+\Delta)s+\lambda$ ($\omega_0=1$). Setting $y:=\lambda^2/\omega_0^2>0$ for general $\omega_0>0$, the $s$-discriminant satisfies $\operatorname{disc}_s(P_\lambda)/\omega_0^6 = -4y^2+(\Delta^2+20\Delta-8)y-4(1+\Delta)^3$, a strictly concave quadratic with stationary point $y_*(\Delta)=(\Delta^2+20\Delta-8)/8$: for $0\le\Delta\le 6\sqrt{3}-10$, $y_*(\Delta)\le 0$ and $\sup_{y>0}\operatorname{disc}_s(P_\lambda)=-4(1+\Delta)^3\omega_0^6<0$; for $\Delta>6\sqrt{3}-10$, $y_*(\Delta)>0$ attains $\max_{y>0}\operatorname{disc}_s(P_\lambda)=\frac{1}{16}\omega_0^6\Delta(\Delta-8)^3$, which vanishes at $\Delta=8, \lambda=3\sqrt{3}\,\omega_0$ with triple root $s=-\sqrt{3}\,\omega_0$ and turns strictly positive for all $\Delta>8$ (three distinct negative real roots, yielding genuine 3D overdamping).
+\end{proof}
+
+\section{Law~4: Exact High-Frequency Interfacial Dichotomy (Ideal Contact vs.\ Kapitza Resistance)}\label{sec:law4}
+
+\begin{theorem}[Law~4]\label{thm:law4}
+Under Standing Assumptions~\ref{assump:standing}, for any $\mathbf{u}\in V_u^{\R}$ define its adiabatic elastic energy $2U_{\mathrm{ad}}(\mathbf{u}):=\inner{\mathbf{u}}{\mathcal{K}_{\mathrm{ad}}\mathbf{u}}$, local adiabatic temperature, and dimensionless adiabatic strain-heating field
+\[
+  \theta_{\mathrm{ad}}(x) := -\frac{T_0\,\boldsymbol{\beta}(x):\eps(\mathbf{u})(x)}{c_\eps(x)}, \qquad
+  \vartheta_{\mathrm{ad}}(x) := \frac{\boldsymbol{\beta}(x):\eps(\mathbf{u})(x)}{c_\eps(x)} = -\frac{\theta_{\mathrm{ad}}(x)}{T_0}.
+\]
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{(Exact if-and-only-if finite-limit regularization)} On $(0,\infty)$, $\omega\mapsto W_{\mathrm{diss}}(\omega;\mathbf{u})$ is nondecreasing and
+  \[
+    \lim_{\omega\to\infty} W_{\mathrm{diss}}(\omega;\mathbf{u}) < \infty \quad\Longleftrightarrow\quad \theta_{\mathrm{ad}}\in V_\theta^{\R},
+  \]
+  i.e.\ $\theta_{\mathrm{ad}}\in H^1(\Omega\setminus\Gamma_{\mathrm{int}})$, $\theta_{\mathrm{ad}}|_{\Gamma_D}=0$, and $\jump{\theta_{\mathrm{ad}}}_{\Gamma_{\mathrm{int}}^{\mathrm{id}}}=0$. Whenever $\theta_{\mathrm{ad}}\in V_\theta^{\R}$ (in particular when all jump interfaces carry $R_K>0$, no nonzero-jump Dirichlet boundary $\Gamma_D$ occurs, and $\theta_{\mathrm{ad}}\in H^1(\Omega\setminus\Gamma_{\mathrm{int}})$), $W_{\mathrm{diss}}(\omega;\mathbf{u})$ increases monotonically to the exact finite ceiling
+  \begin{align*}
+    W_{\mathrm{diss}}(\omega;\mathbf{u}) \uparrow W_{\mathrm{ad},\infty}(\mathbf{u}) &:= \frac{1}{2T_0}\mathcal{E}_{\mathrm{primal}}(\theta_{\mathrm{ad}})\\
+    &= \frac{T_0}{2}\!\left(\sum_{r=1}^R\int_{\Omega_r}\nabla\vartheta_{\mathrm{ad}}\cdot\mathbf{K}\nabla\vartheta_{\mathrm{ad}}\dd x + \int_{\Gamma_R} h\vartheta_{\mathrm{ad}}^2\dd S + \int_{\Gamma_{\mathrm{int}}^K} G_K\jump{\vartheta_{\mathrm{ad}}}^2\dd S\right).
+  \end{align*}
+  Consequently, whenever $U_{0^+}(\mathbf{u})>0$ and $W_{\mathrm{ad},\infty}(\mathbf{u})>0$, $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\sim W_{\mathrm{ad},\infty}(\mathbf{u})/(\omega U_{\mathrm{ad}}(\mathbf{u})) = O(\omega^{-1})$ and fixed-field Levin noise $S_x^{\mathrm{TE,fix}}(f):=\frac{2k_B T_0}{\pi^2 f^2 F_0^2}W_{\mathrm{diss}}(2\pi f;\mathbf{u})$ obeys $S_x^{\mathrm{TE,fix}}(f)=O(f^{-2})$. Likewise, for the fully coupled force-driven problem of Theorem~\ref{thm:law2}(2), whenever $\theta_{\mathrm{ad}}(\mathbf{u}_{\mathrm{ad}})\in V_\theta^{\R}$, Theorem~\ref{thm:law2}(2) gives $W_{\mathrm{diss}}^{\mathrm{full}}(\omega;\mathbf{f})\le W_{\mathrm{ad},\infty}(\mathbf{u}_{\mathrm{ad}})$ for all $\omega>0$, hence $S_x^{\mathrm{TE}}(f)=O(f^{-2})$.
+  \item \emph{(Exact 3D ideal-contact $\omega^{+1/2}$ effusivity law and 3D cancellation)} Suppose $\Gamma_{\mathrm{jump}}:=\Gamma_{\mathrm{int}}^{\mathrm{id}}\cup\Gamma_D$ is a finite union of pairwise-disjoint open patches $\{S_m\}_{m=1}^M$ (up to $\mathcal{H}^2$-null sets) each contained in an embedded compact $C^{1,1}$ surface without boundary, whose compact relative boundary set $\mathcal{S}:=\bigcup_{m=1}^M(\overline{S_m}\setminus S_m)$ satisfies the tubular-volume hypothesis $|\{x\in\R^3:\mathrm{dist}(x,\mathcal{S})<\rho\}|\le C_{\mathcal{S}}\rho^2$ for all sufficiently small $\rho>0$ (holding, for example, whenever $\mathcal{S}$ is a finite union of $C^1$ curves of finite length and isolated vertices, i.e.\ finite 1D Minkowski content). Assume further that each patch $S_m$ admits compatible one-sided $C^{1,1}$ tubular neighborhoods inside the material partition $\{\Omega_r\}$ (disjoint from $\partial\Omega\setminus\Gamma_D$ and $\Gamma_{\mathrm{int}}\setminus\Gamma_{\mathrm{int}}^{\mathrm{id}}$ on every compact subset $K\Subset S_m$), and on each $\Omega_r$, $\mathbf{K}|_{\Omega_r}, c_\eps|_{\Omega_r}, \theta_{\mathrm{ad}}|_{\Omega_r}\in W^{1,\infty}(\Omega_r)$. Define the directional normal thermal effusivities $e_j(y):=\sqrt{(\mathbf{n}_{12}(y)\cdot\mathbf{K}_j(y)\mathbf{n}_{12}(y))c_{\eps,j}(y)}$ ($j=1,2$ on $\Gamma_{\mathrm{int}}^{\mathrm{id}}$) and $e_\perp(y):=\sqrt{(\mathbf{n}(y)\cdot\mathbf{K}(y)\mathbf{n}(y))c_\eps(y)}$ (on $\Gamma_D$), and the \emph{series effective effusivity} $\frac{e_1 e_2}{e_1+e_2}$. Then
+  \begin{align*}
+    \lim_{\omega\to\infty} \omega^{-1/2} W_{\mathrm{diss}}(\omega;\mathbf{u})
+    &= C(\mathbf{u})\\
+    &:= \frac{T_0}{2\sqrt{2}}\!\left(\int_{\Gamma_{\mathrm{int}}^{\mathrm{id}}}\frac{e_1 e_2}{e_1+e_2}\Bigl[\!\Bigl[\frac{\boldsymbol{\beta}:\eps(\mathbf{u})}{c_\eps}\Bigr]\!\Bigr]^2\dd S + \int_{\Gamma_D} e_\perp\left(\frac{\boldsymbol{\beta}:\eps(\mathbf{u})}{c_\eps}\right)^2\dd S\right).
+  \end{align*}
+  Whenever $C(\mathbf{u})>0$, $W_{\mathrm{diss}}(\omega;\mathbf{u})\sim C(\mathbf{u})\omega^{+1/2}$ (so $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\sim \frac{C(\mathbf{u})}{U_{\mathrm{ad}}(\mathbf{u})}\omega^{-1/2}$ whenever $U_{0^+}(\mathbf{u})>0$, and fixed-field Levin noise obeys $S_x^{\mathrm{TE,fix}}(f)\sim \frac{2\sqrt{2}\,k_B T_0 C(\mathbf{u})}{\pi^{3/2} F_0^2}f^{-3/2}$); this $\omega^{-1/2}$ leading coefficient $C(\mathbf{u})$ vanishes iff $\jump{\boldsymbol{\beta}:\eps(\mathbf{u})/c_\eps}=0$ $\mathcal{H}^2$-a.e.\ on $\Gamma_{\mathrm{int}}^{\mathrm{id}}$ and $\boldsymbol{\beta}:\eps(\mathbf{u})=0$ $\mathcal{H}^2$-a.e.\ on $\Gamma_D$.
+  \item \emph{(Planar semi-infinite Kapitza crossover and strict suppression)} In the frozen, spatially uniform half-space adiabatic source model---two semi-infinite half-spaces separated by a planar interface with directional effusivities $e_1,e_2>0$, piecewise-constant adiabatic strain heating $\vartheta_{\mathrm{ad}}$ having nonzero jump $\jump{\vartheta_{\mathrm{ad}}}\neq 0$, and Kapitza resistance $R_K=G_K^{-1}\ge 0$---the exact boundary-layer dissipation per unit area is
+  \[
+    w_{\mathrm{bl}}(\omega;R_K) = \frac{T_0}{2}\,\frac{R_K+a(\omega)}{(R_K+a(\omega))^2+a(\omega)^2}\jump{\vartheta_{\mathrm{ad}}}^2, \qquad a(\omega):=\frac{e_1^{-1}+e_2^{-1}}{\sqrt{2\omega}},
+  \]
+  which is strictly decreasing on $R_K\in[0,\infty)$ for every $\omega>0$ ($\partial_{R_K} w_{\mathrm{bl}}<0$ for all $R_K>0$, with $\partial_{R_K} w_{\mathrm{bl}}|_{R_K=0}=0$). For $R_K>0$, the asymptote-intersection crossover frequency where the ideal-contact and Kapitza ceilings meet is $\omega_K := 2R_K^{-2}(e_1^{-1}+e_2^{-1})^2$, at which $w_{\mathrm{bl}}(\omega_K;R_K)/w_{\mathrm{bl}}(\infty;R_K) = \frac{3}{5}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Prescribed-Displacement vs.\ Fully Coupled High-Frequency Noise and Finite-Thickness Coatings]\label{rem:law4_coupled}
+Theorem~\ref{thm:law4}(2) governs prescribed-displacement dissipation $W_{\mathrm{diss}}(\omega;\mathbf{u})$ (and fixed-field Levin estimates). In the fully coupled force-driven problem ($\mathbf{f}$ fixed, $\mathcal{M}=0$), eliminating $\hat{\mathbf{u}}(i\omega)$ first modifies the effective thermal capacity by the nonlocal coupling $I+\mathcal{B}\mathcal{K}_{\mathrm{iso}}^{-1}\mathcal{B}^*$ with adiabatic source $-\mathcal{B}\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f}$. Comparing $\mathbf{u}_{\mathrm{iso}}=\mathcal{K}_{\mathrm{iso}}^{-1}\mathbf{f}$ and $\mathbf{u}_{\mathrm{ad}}=\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f}$ in the weak-coupling regime ($\Delta_{\mathrm{mat}}\ll 1$, as in GW mirror materials with $\Delta_{\mathrm{mat}}<6.3\times 10^{-3}$ in Table~\ref{tab:gw}): the standing energy-space assumptions do not supply a uniform interfacial trace estimate for equilibrium strains, and weak coupling alone does not guarantee leading-order asymptotic agreement between fixed-field and fully coupled jumps when exact or near cancellation occurs. For example, in a two-layer insulated solid with unit elasticity, $c_\eps=\kappa=T_0=1$, $\beta_1=\eta$, $\beta_2=2\eta$, and an equilibrated load giving isothermal axial strains $1$ and $1/2$, the isothermal fixed-field adiabatic temperature is constant ($-\eta$, zero dissipation), whereas the coupled adiabatic temperatures $-\eta/(1+\eta^2)$ and $-\eta/(1+4\eta^2)$ retain a nonzero jump $-3\eta^3/((1+\eta^2)(1+4\eta^2))$ and produce a residual $\omega^{+1/2}$ high-frequency tail at arbitrarily small $\Delta_{\mathrm{mat}}=4\eta^2$; perturbing to $\beta_2=2\eta(1+\eta^2)$ leaves a nonzero isothermal jump $J_{\mathrm{iso}}=\eta^3\neq 0$ while giving a coupled jump $J_{\mathrm{ad}}=-2\eta^3+O(\eta^5)$, so $(J_{\mathrm{ad}}-J_{\mathrm{iso}})/J_{\mathrm{iso}}\to -3$ even as $\Delta_{\mathrm{mat}}=4\eta^2(1+\eta^2)^2\to 0$. Conversely, an adiabatically matched load $\mathbf{f}=\mathcal{K}_{\mathrm{ad}}\mathbf{u}_0$ can have zero fully coupled dissipation even when $\mathbf{u}_{\mathrm{iso}}$ has a nonzero interfacial jump. Similarly, all-frequency Kapitza suppression in Part~(3) is specific to the frozen uniform-source planar semi-infinite interface (extending earlier 1D laminated-composite analyses of thermally imperfect interfaces~\cite{BishopKinra1997}); on coatings of finite thickness $d$ (thermal diffusivity $D_{\mathrm{th}}$), increasing $R_K$ shifts the finite-layer relaxation spectrum and can enhance loss even above the semi-infinite crossover $\omega_K$ when $d$ is small. For any fixed displacement comparison in which the ideal-contact leading coefficient is strictly positive ($C_{\mathrm{ideal}}(\mathbf{u})>0$, Theorem~\ref{thm:law4}(2)) while the corresponding finite-resistance field satisfies $\theta_{\mathrm{ad}}\in V_\theta^{\R}(R_K>0)$ (Theorem~\ref{thm:law4}(1)), the finite-Kapitza $O(\omega^{-1})$ tail necessarily falls below the ideal-contact $O(\omega^{-1/2})$ tail for sufficiently large $\omega$. By contrast, at or near interfacial cancellation ($C_{\mathrm{ideal}}(\mathbf{u})=0$, e.g.\ a continuous piecewise-regular adiabatic field with zero interface jump), no uniform high-frequency suppression criterion based solely on $R_K$ and $d$ holds, and finite $R_K>0$ can slightly increase dissipation at arbitrarily high frequency: for instance, on two unit-thickness insulated layers $x\in(-1,1)$ with unit cross section, $T_0=c_\eps=\kappa=1$, $\boldsymbol{\beta}=\mathbf{e}_1\otimes\mathbf{e}_1$, and $u_1'(x)=-\theta_{\mathrm{ad}}(x)$ where $\theta_{\mathrm{ad}}(x)=1-\cos(\pi x)$ on $(-1,0)$ and $0$ on $(0,1)$ (continuous at $x=0$, so $C_{\mathrm{ideal}}(\mathbf{u})=0$ and $\theta_{\mathrm{ad}}\in V_\theta^{\R}$), exact solution gives $W_0-W_{R_K}=\frac{1}{2}\Real[j^2(Z^{-1}-(R_K+Z)^{-1})]\sim-\frac{\pi^4}{4\sqrt{2}}\omega^{-3/2}<0$ as $\omega\to\infty$ (with $j=\pi^2/(\pi^2+i\omega)$ and $Z=2\coth\sqrt{i\omega}/\sqrt{i\omega}$), so $W_{R_K}>W_0$ for every fixed $R_K>0$ at sufficiently high $\omega$.
+\end{remark}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:schur}(4), $W_{\mathrm{diss}}(\omega;\mathbf{u}) = \frac{1}{2}\int_{[\lambda_+,\infty)}\frac{\omega^2\lambda}{\omega^2+\lambda^2}\dd\mu_{\mathbf{u}}(\lambda)$. Since $\omega\mapsto\frac{\omega^2\lambda}{\omega^2+\lambda^2}$ increases monotonically to $\lambda$, the Monotone Convergence and Spectral Theorems give $\lim_{\omega\to\infty} W_{\mathrm{diss}}(\omega;\mathbf{u}) = \frac{1}{2}\mathfrak{a}_\kappa(\mathcal{B}\mathbf{u},\mathcal{B}\mathbf{u})$ if $\mathcal{B}\mathbf{u}\in\mathcal{D}(\mathcal{T}_\kappa^{1/2})=M_c(V_\theta)$ and $+\infty$ otherwise. Because $M_c^{-1}(\mathcal{B}\mathbf{u})=-\theta_{\mathrm{ad}}$, finiteness holds iff $\theta_{\mathrm{ad}}\in V_\theta^{\R}$, with limit $\frac{1}{2T_0}\mathcal{E}_{\mathrm{primal}}(\theta_{\mathrm{ad}}) = W_{\mathrm{ad},\infty}(\mathbf{u})$. Since $\inner{\mathbf{u}}{\mathcal{K}'(\omega)\mathbf{u}}\uparrow 2U_{\mathrm{ad}}(\mathbf{u})>0$, $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})=2W_{\mathrm{diss}}(\omega;\mathbf{u})/(\omega\inner{\mathbf{u}}{\mathcal{K}'(\omega)\mathbf{u}})\sim W_{\mathrm{ad},\infty}(\mathbf{u})/(\omega U_{\mathrm{ad}}(\mathbf{u}))$ whenever $W_{\mathrm{ad},\infty}(\mathbf{u})>0$; the fully coupled $O(f^{-2})$ bound follows directly from Theorem~\ref{thm:law2}(2).
+
+(2) \emph{Coercive resolvent boundary-layer proof.} Set $\ell:=\omega^{-1/2}>0$ and $b:=\theta_{\mathrm{ad}}\in\prod_{r=1}^R W^{1,\infty}(\Omega_r;\R)$. For any real $f\in L^2(\Omega;\R)$, let $\hat\theta[f]\in V_\theta$ uniquely solve the scaled weak heat equation
+\[
+  \mathcal{A}_\ell(v,\hat\theta[f]) := \ell^2\mathcal{E}_{\mathrm{primal}}(v,\hat\theta[f]) + i\inner{v}{\hat\theta[f]}_C = i\inner{v}{f}_C \qquad \forall v\in V_\theta,
+\]
+where $\inner{v}{w}_C:=\int_\Omega c_\eps\overline{v}w\dd x$ and $\|v\|_\ell^2:=\ell^2\mathcal{E}_{\mathrm{primal}}(v,v)+\|v\|_C^2$. Since $\Real[(1-i)\mathcal{A}_\ell(v,v)]=\|v\|_\ell^2$, uniform coercivity holds:
+\begin{equation}\label{eq:law4_coerc}
+  \|e\|_\ell \le \sqrt{2}\,\sup_{v\in V_\theta\setminus\{0\}}\frac{|\mathcal{A}_\ell(v,e)|}{\|v\|_\ell} \qquad \forall e\in V_\theta.
+\end{equation}
+Define the scaled dissipation quadratic form $2W_\ell(f) := \ell\,\mathcal{E}_{\mathrm{primal}}(\hat\theta[f],\hat\theta[f]) = \ell T_0\inner{M_c f}{\frac{\omega^2\mathcal{T}_\kappa}{\omega^2+\mathcal{T}_\kappa^2}M_c f}_{L^2}$, so $f\mapsto\sqrt{2W_\ell(f)}$ is a Hilbert seminorm satisfying the triangle inequality and $W_\ell(b)=\ell T_0 W_{\mathrm{diss}}(\omega;\mathbf{u})$. Writing $f=v+(f-v)$ for any $v\in V_\theta^{\R}$ and using the spectral bounds $\frac{\omega^2\lambda}{\omega^2+\lambda^2}\le\lambda$ on $M_c v$ and $\frac{\omega^2\lambda}{\omega^2+\lambda^2}\le\frac{\omega}{2}$ on $M_c(f-v)$ gives
+\begin{equation}\label{eq:law4_spec}
+  2W_\ell(f) \le 2\ell\,\mathcal{E}_{\mathrm{primal}}(v,v) + \ell^{-1}\|f-v\|_C^2 \qquad \forall v\in V_\theta^{\R}.
+\end{equation}
+
+\emph{Step~A (Localization and edge remainder).} Since $V_\theta^{\R}$ and $C(\mathbf{u})$ are invariant under $\mathcal{H}^2$-null modifications of $\Gamma_D$ and $\Gamma_{\mathrm{int}}^{\mathrm{id}}$, we replace $\Gamma_{\mathrm{jump}}$ by $\bigcup_{m=1}^M S_m$ without loss of generality. Fix $\eta>0$ and choose $\rho=\rho(\eta)>0$ so that $\Sigma_\eta:=\Gamma_{\mathrm{jump}}\cap\overline{\mathcal{N}_{2\rho}(\mathcal{S})}$ satisfies $\mathcal{H}^2(\Sigma_\eta)<\eta$, where $\mathcal{N}_r(\mathcal{S}):=\{x:\mathrm{dist}(x,\mathcal{S})<r\}$. Pick $\chi_\eta\in C^\infty(\R^3;[0,1])$ with $\chi_\eta\equiv 0$ on $\mathcal{N}_\rho(\mathcal{S})$ and $\chi_\eta\equiv 1$ outside $\mathcal{N}_{2\rho}(\mathcal{S})$, and split $b = b_{\mathrm{int},\eta} + b_{\mathrm{edge},\eta}$ with $b_{\mathrm{int},\eta}:=\chi_\eta b$ and $b_{\mathrm{edge},\eta}:=(1-\chi_\eta)b$. To bound $W_\ell(b_{\mathrm{edge},\eta})$, set $\phi_\ell(x):=\min(1,\mathrm{dist}(x,\Sigma_\eta)/\ell)$ and $v_{\mathrm{edge},\ell}:=\phi_\ell b_{\mathrm{edge},\eta}$. Since $\phi_\ell=0$ on $\Sigma_\eta$ and $b_{\mathrm{edge},\eta}=0$ on $\Gamma_{\mathrm{jump}}\setminus\Sigma_\eta$, $v_{\mathrm{edge},\ell}\in V_\theta^{\R}$ exactly. Because $\mathcal{S}$ is compact with $|\mathcal{N}_\rho(\mathcal{S})|\le C_{\mathcal{S}}\rho^2$, $\mathcal{H}^2(\mathcal{S})=0$, so $\mathcal{H}^2(\Sigma_\eta)\to 0$ as $\rho\to 0^+$. Moreover, each patch $S_m$ lies in a compact $C^{1,1}$ surface with uniformly bounded principal curvatures; partitioning $\Sigma_\eta$ into $\Sigma_\eta\cap\mathcal{N}_{3\ell}(\mathcal{S})$ (whose $\ell$-neighborhood lies inside $\mathcal{N}_{4\ell}(\mathcal{S})$, of volume $\le 16C_{\mathcal{S}}\ell^2$) and $\Sigma_\eta\setminus\mathcal{N}_{3\ell}(\mathcal{S})$ (whose $\ell$-neighborhood projects orthogonally inside $S_m\cap\overline{\mathcal{N}_{2\rho+2\ell}(\mathcal{S})}$, with $\mathcal{H}^2(\Gamma_{\mathrm{jump}}\cap\overline{\mathcal{N}_{2\rho+2\ell}(\mathcal{S})})\downarrow\mathcal{H}^2(\Sigma_\eta)<\eta$ as $\ell\to 0^+$) gives $|\mathcal{N}_\ell(\Sigma_\eta)|\le C_0\eta\ell + C_1\ell^2$ for all sufficiently small $\ell>0$. Plugging $v_{\mathrm{edge},\ell}$ into~\eqref{eq:law4_spec} (using $|\nabla\phi_\ell|\le\ell^{-1}$ on $\mathcal{N}_\ell(\Sigma_\eta)$ and $b_{\mathrm{edge},\eta}\in\prod_r W^{1,\infty}(\Omega_r)$) yields
+\begin{equation}\label{eq:law4_edge}
+  2W_\ell(b_{\mathrm{edge},\eta}) \le C\eta + O_\eta(\ell)
+\end{equation}
+with $C>0$ independent of $\eta$ and $\ell$.
+
+\emph{Step~B (Interior smooth-patch boundary layer and weak residual).} On each patch $S_m$, $K_m:=\mathrm{supp}(\chi_\eta)\cap S_m\Subset S_m$ is compact; choose a fixed $\delta=\delta(\eta)>0$ so the normal tubular neighborhoods $U_m^\pm$ ($0<|t|<\delta$, $t=d_\Gamma(x)$ signed distance to $S_m$ with $\nabla d_\Gamma=\mathbf{n}_{12}$ on $S_m$) are pairwise disjoint, lie in single subdomains $\Omega_{r_\pm(m)}$, and miss $\partial\Omega\setminus\Gamma_D$ and $\Gamma_{\mathrm{int}}\setminus\Gamma_{\mathrm{int}}^{\mathrm{id}}$. Fix $\zeta\in C_c^\infty(-\delta,\delta)$ with $\zeta\equiv 1$ on $[-\delta/2,\delta/2]$. Using the \emph{exact} $W^{1,\infty}(K_m)$ traces (no mollification), set
+\[
+  A_1:=-\frac{e_2}{e_1+e_2}\jump{b_{\mathrm{int},\eta}},\quad A_2:=+\frac{e_1}{e_1+e_2}\jump{b_{\mathrm{int},\eta}}\text{ on }\Gamma_{\mathrm{int}}^{\mathrm{id}}, \qquad A_D:=-b_{\mathrm{int},\eta}\text{ on }\Gamma_D,
+\]
+and $\alpha_j:=\sqrt{c_{\eps,j}/(2\kappa_{\perp,j})}$. Note $A_1-A_2=-\jump{b_{\mathrm{int},\eta}}$ and $e_1 A_1+e_2 A_2=0$ identically. Writing $\pi_\Gamma(x):=x-d_\Gamma(x)\nabla d_\Gamma(x)\in W^{1,\infty}(U_m^\pm)$ for the nearest-point projection onto $S_m$, define $u_{\mathrm{bl}}(x):=\zeta(d_\Gamma(x))A_j(\pi_\Gamma(x))e^{-(1+i)\alpha_j(\pi_\Gamma(x))|d_\Gamma(x)|/\ell}$ in each $U_m^\pm$ ($0$ elsewhere), and $\hat\theta_{\mathrm{bl}}:=b_{\mathrm{int},\eta}+u_{\mathrm{bl}}$. Then $\hat\theta_{\mathrm{bl}}\in V_\theta$ identically.
+
+For every $v\in V_\theta$, the weak residual is
+\[
+  \mathcal{R}_\ell(v) := \mathcal{A}_\ell(v,\hat\theta_{\mathrm{bl}}-\hat\theta[b_{\mathrm{int},\eta}])
+  = \ell^2\mathcal{E}_{\mathrm{primal}}(v,b_{\mathrm{int},\eta}) + \ell^2\sum_{r=1}^R\int_{\Omega_r}\nabla\overline{v}\cdot\mathbf{K}\nabla u_{\mathrm{bl}}\dd x + i\inner{v}{u_{\mathrm{bl}}}_C.
+\]
+The background term obeys $|\ell^2\mathcal{E}_{\mathrm{primal}}(v,b_{\mathrm{int},\eta})|\le \ell\|v\|_\ell\mathcal{E}_{\mathrm{primal}}(b_{\mathrm{int},\eta})^{1/2}=O_\eta(\ell)\|v\|_\ell$ with no second derivatives of $b_{\mathrm{int},\eta}$. Splitting $\nabla u_{\mathrm{bl}}=(\partial_t u_{\mathrm{bl}})\nabla d_\Gamma + \nabla_\Gamma u_{\mathrm{bl}}$, the tangential gradient satisfies $\|\nabla_\Gamma u_{\mathrm{bl}}\|_{L^2}=O_\eta(\ell^{1/2})$, contributing $O_\eta(\ell^{3/2})\|v\|_\ell$. For the leading normal-gradient term, the vector field $\mathbf{F}_{\mathrm{bl}}:=\mathbf{K}\nabla d_\Gamma\,(\partial_t u_{\mathrm{bl}})$ belongs to $W^{1,\infty}(U_m^\pm;\C^3)$ (requiring only $\mathbf{K}\in W^{1,\infty}$, $d_\Gamma\in W^{2,\infty}$, $\pi_\Gamma,A_j,\alpha_j\in W^{1,\infty}$). Integrating $\nabla\overline{v}\cdot\mathbf{F}_{\mathrm{bl}}$ by parts in Cartesian coordinates on each $U_m^\pm$:
+\begin{itemize}[leftmargin=*,nosep]
+  \item The boundary term on $S_m\subset\Gamma_D$ vanishes since $v|_{\Gamma_D}=0$, while on $S_m\subset\Gamma_{\mathrm{int}}^{\mathrm{id}}$ it equals $\ell^2\int_{S_m}\overline{v}\,\frac{1+i}{\sqrt{2}\,\ell}(e_1 A_1+e_2 A_2)\dd S = 0$ identically; all other faces of $\partial U_m^\pm$---both the outer normal faces $|d_\Gamma|=\delta$ (where $\zeta\equiv 0$) and the lateral artificial cutoff boundary $\partial\mathrm{supp}(\chi_\eta)$ (where $\chi_\eta$ and hence $A_j\circ\pi_\Gamma$ vanish identically)---carry $\mathbf{F}_{\mathrm{bl}}=\mathbf{0}$.
+  \item In $-\ell^2\divop\mathbf{F}_{\mathrm{bl}}$, the leading normal term $-\ell^2\kappa_\perp(x)\frac{2i\alpha_j(\pi_\Gamma)^2}{\ell^2}u_{\mathrm{bl}}$ cancels $+i c_\eps(x) u_{\mathrm{bl}}$ up to the Lipschitz-$O(t)$ mismatch $O_\eta(|t|e^{-\alpha|t|/\ell})$ (whose $L^2$-norm is $O_\eta(\ell^{3/2})$), while all remaining terms from $\divop(\mathbf{K}\nabla d_\Gamma)\in L^\infty$ and $\nabla(A_j\circ\pi_\Gamma),\nabla(\alpha_j\circ\pi_\Gamma)\in L^\infty$ have $L^2$-norm $O_\eta(\ell^{-1/2})$ and multiply $\ell^2$ to give $O_\eta(\ell^{3/2})\|v\|_C$.
+\end{itemize}
+Hence $|\mathcal{R}_\ell(v)|\le C_\eta \ell\|v\|_\ell$ for all $v\in V_\theta$. By~\eqref{eq:law4_coerc}, $\|\hat\theta_{\mathrm{bl}}-\hat\theta[b_{\mathrm{int},\eta}]\|_\ell \le \sqrt{2}C_\eta \ell$, so $\ell^{1/2}\mathcal{E}_{\mathrm{primal}}(\hat\theta_{\mathrm{bl}}-\hat\theta[b_{\mathrm{int},\eta}])^{1/2}\le\sqrt{2}C_\eta \ell^{1/2}\to 0$. Direct $t$-integration via $\ell\int_0^\infty \kappa_{\perp,j}|\partial_t(A_j e^{-(1+i)\alpha_j t/\ell})|^2\dd t = \frac{1}{\sqrt{2}}e_j|A_j|^2$ gives
+\[
+  \lim_{\ell\to 0^+} 2W_\ell(b_{\mathrm{int},\eta}) = \lim_{\ell\to 0^+} \ell\,\mathcal{E}_{\mathrm{primal}}(\hat\theta_{\mathrm{bl}},\hat\theta_{\mathrm{bl}})
+  = \frac{1}{\sqrt{2}}\!\left(\int_{\Gamma_{\mathrm{int}}^{\mathrm{id}}}\chi_\eta^2\frac{e_1 e_2}{e_1+e_2}\jump{b}^2\dd S + \int_{\Gamma_D}\chi_\eta^2 e_\perp b^2\dd S\right).
+\]
+Combining this with the triangle inequality $|\sqrt{2W_\ell(b)}-\sqrt{2W_\ell(b_{\mathrm{int},\eta})}|\le\sqrt{2W_\ell(b_{\mathrm{edge},\eta})}$,~\eqref{eq:law4_edge}, letting $\ell\to 0^+$ and then $\eta\to 0^+$ (by Dominated Convergence), and dividing by $2T_0$ yields Part~(2).
+
+(3) Solving $i\omega c_{\eps,j}(\hat\theta_j-\theta_{\mathrm{ad},j})-\kappa_{\perp,j}\hat\theta_j''=0$ on $(-\infty,0)$ and $(0,\infty)$ with $\hat q = G_K(\hat\theta_1(0^-)-\hat\theta_2(0^+))$ gives $\hat q = \jump{\theta_{\mathrm{ad}}}/(R_K+Z_1+Z_2)$, $Z_j = \frac{1-i}{e_j\sqrt{2\omega}}$, whence $w_{\mathrm{bl}}(\omega;R_K) = \frac{1}{2T_0}\Real(R_K+Z_1+Z_2)|\hat q|^2 = \frac{T_0}{2}\frac{R_K+a}{(R_K+a)^2+a^2}\jump{\vartheta_{\mathrm{ad}}}^2$. Differentiating yields $\partial_{R_K} w_{\mathrm{bl}} = -\frac{T_0}{2}\jump{\vartheta_{\mathrm{ad}}}^2\frac{R_K(R_K+2a)}{((R_K+a)^2+a^2)^2}$, which vanishes at $R_K=0$ and is strictly negative for all $R_K>0$ whenever $\jump{\vartheta_{\mathrm{ad}}}\neq 0$, so $w_{\mathrm{bl}}(\omega;\cdot)$ is strictly decreasing on $[0,\infty)$. For $R_K>0$, equating $\frac{1}{2a(\omega_K)}=\frac{1}{R_K}$ yields $\omega_K = 2R_K^{-2}(e_1^{-1}+e_2^{-1})^2$ and $w_{\mathrm{bl}}(\omega_K;R_K)/w_{\mathrm{bl}}(\infty;R_K)=\frac{2a\cdot 3a}{9a^2+a^2}=\frac{3}{5}$.
+\end{proof}
+
+\section{Law~5: Multi-Mode Matrix Sum Rules, Cross-Mode Coherence, and Isoperimetric Ceilings}\label{sec:law5}
+
+\begin{theorem}[Law~5]\label{thm:law5}
+Under Standing Assumptions~\ref{assump:standing}:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{(Exact $N\times N$ Loewner and non-commuting log-determinant matrix sum rules)} Let $\mathbf{u}_1,\dots,\mathbf{u}_N\in V_u$ have linearly independent strains $\{\eps(\mathbf{u}_j)\}_{j=1}^N$ in $L^2(\Omega;\C^{3\times 3})$. With $\succeq$ and $\succ$ for the order of Hermitian matrices, define $\mathbf{K}_{0^+}:=[\inner{\mathbf{u}_j}{\mathcal{K}_{0^+}\mathbf{u}_k}]\succ 0$, $\mathbf{K}_{\mathrm{ad}}:=[\inner{\mathbf{u}_j}{\mathcal{K}_{\mathrm{ad}}\mathbf{u}_k}]\succeq\mathbf{K}_{0^+}$, $\mathbf{K}_{\mathrm{eff}}(s):=[\inner{\mathbf{u}_j}{\mathcal{L}_{\mathrm{eff}}(s)\mathbf{u}_k}]$, $\mathbf{K}'(\omega):=\frac{1}{2}(\mathbf{K}_{\mathrm{eff}}(i\omega)+\mathbf{K}_{\mathrm{eff}}(i\omega)^*)\succeq\mathbf{K}_{0^+}$, $\mathbf{D}(\omega):=\frac{1}{2i}(\mathbf{K}_{\mathrm{eff}}(i\omega)-\mathbf{K}_{\mathrm{eff}}(i\omega)^*)\succeq 0$, and $\mathbf{Q}(\omega):=\mathbf{K}'(\omega)^{-1/2}\mathbf{D}(\omega)\mathbf{K}'(\omega)^{-1/2}\succeq 0$. Then:
+  \begin{enumerate}[label=(\alph*),nosep]
+    \item $\frac{2}{\pi}\int_0^\infty\mathbf{D}(\omega)\frac{\dd\omega}{\omega} = \mathbf{K}_{\mathrm{ad}}-\mathbf{K}_{0^+}$ and $\mathbf{0}\preceq\mathbf{D}(\omega)\preceq\frac{1}{2}(\mathbf{K}_{\mathrm{ad}}-\mathbf{K}_{0^+})$ for all $\omega>0$;
+    \item $\frac{2}{\pi}\int_0^\infty\Tr\arctan(\mathbf{Q}(\omega))\frac{\dd\omega}{\omega} = \ln\frac{\det\mathbf{K}_{\mathrm{ad}}}{\det\mathbf{K}_{0^+}}$;
+    \item For $N$ linearly independent real self-equilibrated force profiles $\mathbf{f}_1,\dots,\mathbf{f}_N\in(V_u^{\R,\perp})'$ under quasistatic mechanical equilibrium ($\mathcal{M}=0$, reference force scale $F_0 > 0$), the $N\times N$ Hermitian one-sided Levin cross-spectral thermal-noise matrix $\mathbf{S}_{\mathrm{TE}}(f):=\frac{2k_B T_0}{\pi F_0^2 f}\mathbf{Y}''(2\pi f)\succeq 0$ ($\mathbf{J}(s):=[\inner{\mathbf{f}_j}{\mathcal{L}_{\mathrm{eff}}(s)^{-1}\mathbf{f}_k}]$, $\mathbf{Y}''(\omega):=\frac{i}{2}(\mathbf{J}(i\omega)-\mathbf{J}(i\omega)^*)$) satisfies
+    \[
+      \int_0^\infty\mathbf{S}_{\mathrm{TE}}(f)\dd f = \frac{k_B T_0}{F_0^2}\bigl(\mathbf{C}_{0^+}-\mathbf{C}_{\mathrm{ad}}\bigr), \qquad
+      \bigl|S_{x_j x_k}^{\mathrm{TE}}(f)\bigr|^2 \le S_{x_j x_j}^{\mathrm{TE}}(f)\,S_{x_k x_k}^{\mathrm{TE}}(f)\quad\forall f>0,
+    \]
+    where $S_{x_jx_k}^{\mathrm{TE}}$ are the entries of $\mathbf{S}_{\mathrm{TE}}$, with $\mathbf{C}_{0^+}=[\inner{\mathbf{f}_j}{\mathcal{K}_{0^+}^{-1}\mathbf{f}_k}]$, $\mathbf{C}_{\mathrm{ad}}=[\inner{\mathbf{f}_j}{\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f}_k}]$. With $\mathbf{H}:=\mathbf{C}_{0^+}-\mathbf{C}_{\mathrm{ad}}\succeq 0$, exact broadband cancellation for an unrestricted nonzero real linear combination $\mathbf{f}_{\mathbf{c}}=\sum_{j=1}^N c_j\mathbf{f}_j$ is achievable iff $\Ker(\mathbf{H})\neq\{\mathbf{0}\}$ (equivalently $\det\mathbf{H}=0$), i.e.\ $(I-P_0)\mathcal{B}\mathcal{K}_{0^+}^{-1}\mathbf{f}_{\mathbf{c}}=0$. In particular, for two selected channels $\{\mathbf{f}_1,\mathbf{f}_2\}$, there exists $\alpha\in[0,\pi)$ canceling $\mathbf{f}_\alpha=\cos\alpha\,\mathbf{f}_1+\sin\alpha\,\mathbf{f}_2$ iff the $2\times 2$ principal minor vanishes: $\det(\mathbf{H}_{\{1,2\},\{1,2\}})=0$.
+  \end{enumerate}
+  \item \emph{(Spectral-gap and isoperimetric low-frequency ceilings)} For every $\mathbf{u}\in V_u$ with $U_{0^+}(\mathbf{u})>0$ and every $\omega>0$:
+  \begin{enumerate}[label=(\alph*),nosep]
+    \item \emph{General spectral-gap ceiling (under full Standing Assumptions~\ref{assump:standing}):}
+    \[
+      Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u}) \le \min\!\left(\frac{\Delta_{\mathrm{diss}}(\mathbf{u})}{2\sqrt{1+\Delta_{\mathrm{diss}}(\mathbf{u})}},\, \frac{\omega}{\lambda_+(\mathcal{T}_\kappa)}\Delta_{\mathrm{diss}}(\mathbf{u})\right).
+    \]
+    \item \emph{Convex thermally insulated (Neumann) Payne--Weinberger ceiling:} Suppose in addition that $\Omega$ is \emph{convex} of diameter $d:=\diam(\Omega)$, $\partial\Omega=\Gamma_N$, $\Gamma_{\mathrm{int}}^K=\Gamma_{\mathrm{int}}^0=\emptyset$, and $\mathbf{K}=\kappa_0\mathbf{I}$, $c_\eps=c_0$ are separately constant ($D_{\mathrm{th}}:=\kappa_0/c_0$). Then $\lambda_+(\mathcal{T}_\kappa)\ge\frac{\pi^2 D_{\mathrm{th}}}{d^2}$, yielding $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\le\frac{\omega d^2}{\pi^2 D_{\mathrm{th}}}\Delta_{\mathrm{diss}}(\mathbf{u})$.
+    \item \emph{Arbitrary-domain isothermal-boundary (Dirichlet) Faber--Krahn ceiling:} Suppose instead that $\Omega$ is \emph{any} bounded open Lipschitz domain (possibly non-convex or perforated) of volume $|\Omega|$, $\partial\Omega=\Gamma_D$, $\Gamma_{\mathrm{int}}^K=\Gamma_{\mathrm{int}}^0=\emptyset$, and $\mathbf{K}=\kappa_0\mathbf{I}$, $c_\eps=c_0$ are separately constant ($D_{\mathrm{th}}:=\kappa_0/c_0$). Then $\lambda_+(\mathcal{T}_\kappa)\ge\pi^2 D_{\mathrm{th}}(\frac{4\pi}{3|\Omega|})^{2/3}$, yielding $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\le\frac{\omega}{\pi^2 D_{\mathrm{th}}}(\frac{3|\Omega|}{4\pi})^{2/3}\Delta_{\mathrm{diss}}(\mathbf{u})$.
+  \end{enumerate}
+  The geometric constants in~(b)--(c) are sharp in the low-frequency limit $\omega\to 0^+$ (for thin convex rods and spherical domains, respectively, whenever $V_u$ admits a displacement $\mathbf{u}$ whose source $(I-P_0)\mathcal{B}\mathbf{u}$ is a nonzero multiple of the fundamental thermal eigenmode, as holds for a mechanically free body with spatially constant $\boldsymbol{\beta}\neq\mathbf{0}$ on these rod and ball exemplars). For heterogeneous media with $\Gamma_{\mathrm{int}}^K=\Gamma_{\mathrm{int}}^0=\emptyset$, the bounds in~(b)--(c) remain valid upon replacing $D_{\mathrm{th}}$ by $\kappa_{\min}/c_{\max}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1a) For any $\mathbf{c}\in\C^N$, setting $\mathbf{u}_{\mathbf{c}}=\sum_j c_j\mathbf{u}_j$ gives $\mathbf{c}^*\mathbf{D}(\omega)\mathbf{c} = \int_{[\lambda_+,\infty)}\frac{\omega\lambda}{\omega^2+\lambda^2}\dd\mu_{\mathbf{u}_{\mathbf{c}}}(\lambda)\in[0,\frac{1}{2}\mathbf{c}^*(\mathbf{K}_{\mathrm{ad}}-\mathbf{K}_{0^+})\mathbf{c}]$ since $\frac{\omega\lambda}{\omega^2+\lambda^2}\le\frac{1}{2}$; integrating via Tonelli and polarizing Hermitian forms yields Part~1(a).
+
+(1b) For every $s\in\overline{\C}_R$ and $\mathbf{c}\neq\mathbf{0}$, $\Real(\mathbf{c}^*\mathbf{K}_{\mathrm{eff}}(s)\mathbf{c})\ge\mathbf{c}^*\mathbf{K}_{0^+}\mathbf{c}>0$, so $D(s):=\det\mathbf{K}_{\mathrm{eff}}(s)$ is holomorphic and zero-free on a neighborhood of $\overline{\C}_R$. Factoring $\mathbf{K}_{\mathrm{eff}}(i\omega)=\mathbf{K}'(\omega)^{1/2}(\mathbf{I}_N+i\mathbf{Q}(\omega))\mathbf{K}'(\omega)^{1/2}$ shows that the continuous logarithm branch anchored along the positive real axis $s\in[0,\infty)$ (where $\mathbf{K}_{\mathrm{eff}}(s)\succeq\mathbf{K}_{0^+}\succ 0$ is Hermitian positive definite, so $D(s)>0$ is real positive and $\log D(s)=\ln D(s)\in\R$ fixes the holomorphic branch uniquely with no $2\pi i$ ambiguity at $s=0$ or $s\to+\infty$) satisfies $\Imag\log D(i\omega) = \sum_{m=1}^N\arctan\eta_m(\omega) = \Tr\arctan(\mathbf{Q}(\omega))$ ($\eta_m\ge 0$ eigenvalues of $\mathbf{Q}(\omega)$). Adjoint symmetry $\mathcal{L}_{\mathrm{eff}}(\bar s)^*=\mathcal{L}_{\mathrm{eff}}(s)$ gives $\mathbf{K}_{\mathrm{eff}}(-i\omega)=\mathbf{K}_{\mathrm{eff}}(i\omega)^*$, so $D(-i\omega)=\overline{D(i\omega)}$. Entrywise Dominated Convergence yields $\log D(s)\to\ln\det\mathbf{K}_{\mathrm{ad}}$ uniformly on $\overline{\C}_R\cap\{|s|=R\}$, and Cauchy's theorem on $\frac{\log D(s)-\ln\det\mathbf{K}_{0^+}}{s}$ around $\mathcal{C}_{\epsilon,R}$ proves Part~1(b).
+
+(1c) Polarizing Theorem~\ref{thm:law1}(2b) over $\mathbf{f}_{\mathbf{c}}=\sum_j c_j\mathbf{f}_j$ ($\mathbf{c}\in\R^N$) gives the matrix variance identity; positive semidefiniteness of $\mathbf{S}_{\mathrm{TE}}(f)$ gives the $2\times 2$ minor coherence bound; and $\mathbf{c}^T\mathbf{H}\mathbf{c}=\inner{\mathbf{f}_{\mathbf{c}}}{(\mathcal{K}_{0^+}^{-1}-\mathcal{K}_{\mathrm{ad}}^{-1})\mathbf{f}_{\mathbf{c}}}=0 \iff \mathcal{K}_{0^+}^{-1}\mathbf{f}_{\mathbf{c}}=\mathcal{K}_{\mathrm{ad}}^{-1}\mathbf{f}_{\mathbf{c}} \iff (\mathcal{K}_{\mathrm{ad}}-\mathcal{K}_{0^+})\mathcal{K}_{0^+}^{-1}\mathbf{f}_{\mathbf{c}}=0 \iff (I-P_0)\mathcal{B}\mathcal{K}_{0^+}^{-1}\mathbf{f}_{\mathbf{c}}=0$. Restricting to $\mathrm{span}\{\mathbf{f}_1,\mathbf{f}_2\}$ replaces $\mathbf{H}$ by its $2\times 2$ principal submatrix $\mathbf{H}_{\{1,2\},\{1,2\}}$.
+
+(2) Since $\frac{\omega\lambda}{\omega^2+\lambda^2}\le\frac{\omega}{\lambda_+}$ for $\lambda\ge\lambda_+$ and $\inner{\mathbf{u}}{\mathcal{K}'(\omega)\mathbf{u}}\ge 2U_{0^+}(\mathbf{u})$, $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})\le\frac{\omega}{\lambda_+}\Delta_{\mathrm{diss}}(\mathbf{u})$. Parts~2(b)--(c) follow directly from the Payne--Weinberger inequality~\cite{PayneWeinberger1960,Bebendorf2003} on convex Neumann domains and the 3D Faber--Krahn inequality~\cite{Krahn1925,Henrot2006} on arbitrary bounded Dirichlet domains; for heterogeneous $c_\eps(x)$ on convex Neumann domains, any $\theta\perp_{c_\eps} 1$ satisfies $\int_\Omega c_\eps|\theta|^2\dd x \le \int_\Omega c_\eps|\theta-\bar\theta|^2\dd x \le c_{\max}\int_\Omega|\theta-\bar\theta|^2\dd x$ (where $\bar\theta:=|\Omega|^{-1}\int_\Omega\theta\dd x$), yielding the Rayleigh-quotient replacement $D_{\mathrm{th}}\mapsto\kappa_{\min}/c_{\max}$ in both~(b) and~(c). For sharpness in~(b)--(c), whenever $(I-P_0)\mathcal{B}\mathbf{u}$ is a nonzero multiple of a $\lambda_+$-eigenfunction $\psi_1$ of $\mathcal{T}_\kappa$, $\mu_{\mathbf{u}}$ reduces to a single Dirac mass at $\lambda_+$, giving $Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})=\frac{\Delta_{\mathrm{diss}}(\mathbf{u})\omega\lambda_+}{\lambda_+^2+(1+\Delta_{\mathrm{diss}}(\mathbf{u}))\omega^2}$ and $\lim_{\omega\to 0^+}\frac{Q_{\mathrm{TED}}^{-1}(\omega;\mathbf{u})}{\omega\Delta_{\mathrm{diss}}(\mathbf{u})}=\frac{1}{\lambda_+}$. On a mechanically free body ($V_u=H^1(\Omega;\C^3)$) with constant $\boldsymbol{\beta}\neq\mathbf{0}$, choosing Cartesian axis $x_1$ along a principal unit eigenvector $\mathbf{e}_1$ of $\boldsymbol{\beta}$ with eigenvalue $\beta_1\neq 0$ and setting $\mathbf{u}(\mathbf{x}):=(\int_0^{x_1}\psi_1(t,x_2,x_3)\dd t)\mathbf{e}_1$ (smooth on the thin rod $(0,L)\times(-\epsilon,\epsilon)^2$ with $\psi_1=\cos(\pi x_1/L)$, and on the ball $B_R$ with $\psi_1=\sin(\pi|\mathbf{x}|/R)/|\mathbf{x}|\in C^\infty(\overline{B_R})$) yields $\boldsymbol{\beta}:\eps(\mathbf{u})=\beta_1\psi_1$ identically (off-diagonal shear strains drop out in the principal eigenbasis of $\boldsymbol{\beta}$) with $U_{0^+}(\mathbf{u})>0$, realizing the low-frequency limit on both exemplars ($\lambda_+=\pi^2 D_{\mathrm{th}}/L^2\to\pi^2 D_{\mathrm{th}}/d^2$ as $\epsilon/L\to 0$ on the rod, and $\lambda_+=\pi^2 D_{\mathrm{th}}/R^2$ exactly on $B_R$).
+\end{proof}
+
+\section{Direct 3D Coupled Finite-Element Tests and Experimental Benchmarks}\label{sec:numerics}
+
+This section illustrates Theorems~\ref{thm:law1}--\ref{thm:law5}; no proof depends on it. We solve the coupled linear equations with finite elements (FEM) and finite volumes on three-dimensional and axisymmetric bodies, and we compare the laws with published data for resonators and mirrors~\cite{Siskins2020,BermejilloSeco2025,Candler2006,Fejer2004,Zhou2023,LifshitzRoukes2000,Tao2014}. The computed operators have the correct null spaces: six rigid motions for a free solid, none for a clamped solid, and one constant temperature for an insulated body. In Tables~\ref{tab:3dfem}--\ref{tab:exp}, bounds (marked $\le$ or $\ge$) and intervals are rounded outward (upper ends upward, lower ends downward), while material parameters and ratios are rounded to the nearest digit shown.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_3d_amplification_and_feps3.pdf}
+  \caption{\textbf{Law~1 benchmarked on $\mathrm{FePS}_3$ resonator measurements and tested by 3D coupled FEM.} (a)~Temperature-dependent experimental resonance-linewidth inverse quality factor $Q_{\mathrm{exp}}^{-1}(T)$ of a suspended circular $\mathrm{FePS}_3$ nanomechanical membrane across its N\'{e}el transition ($T_N\approx 118\,\mathrm{K}$, $N=27$ measurements from~\cite{Siskins2020} as archived in~\cite{BermejilloSeco2025} under effective isotropic $E=103\,\mathrm{GPa}$, $\nu=0.304$, scalar $\alpha_{\mathrm{lin}}(T)$, and measured molar heat capacity used directly as $c_\eps$), benchmarked against the driven prescribed-field loss-tangent ceiling $g(\Delta):=\Delta/(2\sqrt{1+\Delta})$ (substituting Law~3's free-decay ceiling leaves all counts unchanged): $15/27$ readings exceed $g(\Delta_E)$, $8/27$ exceed the 1D cylindrical-bending plate ceiling $g(\frac{1+\nu}{1-\nu}\Delta_E)$, $1/27$ ($T=6.46\,\mathrm{K}$) exceeds the 2D equibiaxial plane-stress membrane ceiling $g(\frac{2}{1-\nu}\Delta_E)$ (a model-dependent excess loss $\ge 1.65\times 10^{-5}$ under additive-loss decomposition), and $27/27$ obey Law~1's 3D clamped and free ceilings. (b)~3D trilinear ($Q_1$) FEM test ($8\times 8\times 8$ mesh, $2{,}187$ displacement degrees of freedom, DOFs) of the clamped-versus-free relaxation-strength dichotomy across isotropic polycrystalline Si ($\nu=0.22$), cubic $\langle 100\rangle$ Si ($A=1.564$), and fused $\mathrm{SiO}_2$ ($\nu=0.17$), separating optimized FEM maxima ($99.37$--$99.46\%$ of $\Delta_{\mathrm{mat}}$) from analytical conformal trials ($99.35$--$99.44\%$).}
+  \label{fig:law1}
+\end{figure}
+
+\subsection{Law~1 and Law~3: 3D Anisotropic Solids, Conformal Amplification, Semicircle Enclosure, and \texorpdfstring{$\mathrm{FePS}_3$}{FePS3} Data}
+
+On an $8\times 8\times 8$ trilinear ($Q_1$) hexahedral 3D FEM cube ($729$ nodes, $2{,}187$ displacement DOFs, $729$ thermal DOFs; using standard literature constant-pressure heat capacities directly as $c_\eps$ in this dimensionless ratio test, unlike the exact $c_\sigma\to c_\eps$ conversions in Table~\ref{tab:exp} and Section~\ref{sec:slotted}), generalized Rayleigh-quotient maximization directly confirms Theorem~\ref{thm:law1}(4) (Table~\ref{tab:3dfem} and Figure~\ref{fig:law1}b). For isotropic polycrystalline silicon ($\nu=0.22$), the mechanically free FEM maximum attains $5.328\,\Delta_E$ ($99.46\%$ of the exact conformal ceiling $5.357\,\Delta_E$, outward upper bound $\le 5.358\,\Delta_E$, while the discrete conformal trial $\mathbf{u}_{\mathrm{conf}}$ itself attains $99.44\%$), whereas full-boundary clamping restricts the maximum to $2.678\,\Delta_E \le 2.794\,\Delta_E$ (exact $2.79304\,\Delta_E$). For cubic $\langle 100\rangle$ silicon ($C_{11}=165.7$, $C_{12}=63.9$, $C_{44}=79.6\,\mathrm{GPa}$, $A=1.564\ge 1$; nominal reference $E_{\mathrm{ref}}=130.18\,\mathrm{GPa}$, exact $E_{100}=130.132\,\mathrm{GPa}$), the free FEM maximum reaches $6.727\,\Delta_{E,\mathrm{ref}}$ ($99.45\%$ of exact $6.764\,\Delta_{E,\mathrm{ref}}$, conformal trial $99.43\%$; against exact $E_{100}$, the free ceiling is $6.766\,\Delta_{E,100}$, outward $\le 6.767\,\Delta_{E,100}$), while the clamped maximum $3.412\,\Delta_{E,\mathrm{ref}}$ strictly obeys the exact Christoffel cubic ceiling $\le 3.994\,\Delta_{E,\mathrm{ref}}$ ($\le 3.995\,\Delta_{E,100}$). Broadband log-frequency integration verifies both fixed-mode and fully coupled quasistatic compliance sum rules of Theorem~\ref{thm:law1}(2) to relative error $\le 4.9\times 10^{-7}$ (modal) and $\le 3.7\times 10^{-6}$ (compliance).
+
+\begin{table}[t]
+\centering
+\caption{Direct 3D coupled FEM tests of Laws~1, 3, and 5 (ratios and errors are rounded to nearest, bounds marked $\le$ or $\ge$ outward). The silicon and silica cubes use standard literature heat capacities at constant pressure directly as $c_\eps$ (whereas the Lifshitz--Roukes rows in Table~\ref{tab:exp} and the Section~\ref{sec:slotted} slotted beam apply exact $c_\sigma\to c_\eps$). For cubic $\langle 100\rangle$ Si, $\Delta_E$ uses nominal $E_{\mathrm{ref}}=130.18\,\mathrm{GPa}$ (exact $E_{100}=130.132\,\mathrm{GPa}$ shifts ratios by $+0.037\%$: exact $6.766\times$ free, $\le 3.995\times$ clamped).}
+\label{tab:3dfem}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+3D Material & Free $\Delta/\Delta_E$ & Exact & Opt.\ / Conf. & Clamp & Bound & Sum-Rule Err.\ (Mod / Cmp) \\
+\midrule
+Iso.\ poly-Si ($\nu=0.22$) & $5.328$ & $5.357$ & $99.46\% / 99.44\%$ & $2.678$ & $\le 2.794$ & $4.7\times 10^{-7}$ / $3.5\times 10^{-6}$ \\
+Cubic $\langle 100\rangle$ Si ($A=1.564$) & $6.727$ & $6.764$ & $99.45\% / 99.43\%$ & $3.412$ & $\le 3.994$ & $4.9\times 10^{-7}$ / $3.6\times 10^{-6}$ \\
+Fused $\mathrm{SiO}_2$ ($\nu=0.17$) & $4.517$ & $4.545$ & $99.37\% / 99.35\%$ & $2.046$ & $\le 2.136$ & $4.6\times 10^{-7}$ / $3.4\times 10^{-6}$ \\
+\midrule
+\multicolumn{7}{@{}p{0.96\textwidth}@{}}{\textbf{Law~3 (3D hetero.\ aniso.\ FEM, $5\times 4\times 4$):} $3{,}000$ oscillatory modes over $\Delta_{\mathrm{scale}}\in[10^{-3},10.5]$, \textbf{no violation} (for each mode, the left side of the enclosure is at most its positive right side times $1+10^{-7}$, and $\gamma_n\ge -10^{-10}|s_n|$); largest ratio of the two sides $0.9873$, $\max\frac{2\gamma/|s|}{\sqrt{1+\Delta}-1}=0.9906$; max excess real negative roots across $3.78$ decades of $\kappa$ ($\tau\in[0.05,300]$): \textbf{$0$ at $\Delta_{\mathrm{mat}}=7.76<8$} (sufficient exclusion regime) vs.\ \textbf{$4$ (two missing conjugate pairs) at $\Delta_{\mathrm{mat}}=25.86>8$}.}\\
+\multicolumn{7}{@{}p{0.96\textwidth}@{}}{\textbf{Law~5 (4-mode hetero.\ $200\times 185\times 15\,\mu\mathrm{m}$ cubic-Si plate, $8\times 8\times 3$ mesh, corner patch $1.15\times\mathbb{C}$, $1.7\times\boldsymbol{\beta}$; endpoint comm.\ $\|[\mathbf{K}_{0^+},\Delta\mathbf{K}]\|_F/(\|\mathbf{K}_{0^+}\|_F\|\Delta\mathbf{K}\|_F)=0.0446$, max storage--diss.\ comm.\ $0.1412$):} Loewner err.\ $6.04\times 10^{-8}$, non-commuting log-det err.\ $5.98\times 10^{-8}$, force-driven Levin compliance err.\ $6.04\times 10^{-8}$, max coherence $0.3090$ (both $\mathbf{D}$ and $\mathbf{Y}''$) $\le 1$.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Applied as a benchmark to temperature-dependent resonance-linewidth measurements of a circular suspended van der Waals $\mathrm{FePS}_3$ nanomechanical membrane ($a=5\,\mu\mathrm{m}$, $h=45\,\mathrm{nm}$, $N=27$ data points across $T\in[6.46,196.7]\,\mathrm{K}$, originally measured by \v{S}i\v{s}kins et al.~\cite{Siskins2020} and analyzed in Bermejillo-Seco et al.~\cite{BermejilloSeco2025}), Law~1 illustrates the gap between reduced-dimensional and 3D ceilings (Figure~\ref{fig:law1}a, Table~\ref{tab:exp}). Here experimental resonance-linewidth inverse quality factors $Q_{\mathrm{exp}}^{-1}$ are compared against the driven loss-tangent ceiling $g(\Delta):=\Delta/(2\sqrt{1+\Delta})$ (which differs from Law~3's free-decay ceiling $Q_{\mathrm{eig}}^{-1}$ only at $O(\Delta^2)$; across the $\mathrm{FePS}_3$ temperatures, where $\max\Delta_{\mathrm{mat}}\approx 0.0438$, substituting Law~3's free-decay ceiling leaves all five exceedance counts below unchanged). Adopting the primary study's effective isotropic parameters ($E=103\,\mathrm{GPa}$, $\nu=0.304$, scalar $\alpha_{\mathrm{lin}}(T)$ with flat endpoint extension at $196.69\,\mathrm{K}$ for $\alpha_{\mathrm{lin}}$ and at $6.46\,\mathrm{K}$ for $\kappa_{\mathrm{avg}}$, and measured molar specific heat used directly as $c_\eps$---converting $c_p\to c_\eps$ leaves all five exceedance counts below unchanged), $15/27$ readings exceed Zener's 1D ceiling $g(\Delta_E)$ (including the phase-transition peak $Q_{\mathrm{exp}}^{-1}=2.298\times 10^{-3} > 1.660\times 10^{-3}$ at $T=110.39\,\mathrm{K}$), and $8/27$ exceed the 1D cylindrical-bending plate ceiling $g(\frac{1+\nu}{1-\nu}\Delta_E)$, whereas only $1/27$ ($T=6.46\,\mathrm{K}$, $6.500\times 10^{-5} > 4.844\times 10^{-5}$) exceeds the 2D equibiaxial plane-stress ceiling $g(\frac{2}{1-\nu}\Delta_E)$---indicating a model-dependent cryogenic excess loss $\ge 1.65\times 10^{-5}$ under an assumed additive-loss decomposition---while $27/27$ ($100\%$) lie below Law~1's 3D clamped and free ceilings. Because the membrane is rim-clamped rather than fully 3D boundary-clamped, resonance-linewidth measurements include any non-thermoelastic dissipation channels, and full monoclinic tensors $C_{ij}(T),\alpha_{ij}(T)$ are not tabulated in~\cite{BermejilloSeco2025}, this comparison is a model-dependent benchmark rather than a parameter-free material certificate.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_law3_3d_semicircle_and_delta8.pdf}
+  \caption{\textbf{Law~3 free-vs-driven ceiling separation and 3D heterogeneous coupled FEM eigenproblem test.} (a)~Exact free-decay $Q_{\mathrm{eig}}^{-1}$ ceiling (Theorem~\ref{thm:law3}) versus driven prescribed-field loss-tangent ceiling $\Delta/(2\sqrt{1+\Delta})$ (Theorem~\ref{thm:law1}), diverging at the universal 3D non-overdamping threshold $\Delta_{\mathrm{diss}}=8$. (b)~Normalized Law~3 ratios across $3{,}000$ oscillatory complex eigenmodes of a 3D spatially heterogeneous anisotropic FEM block over $\Delta_{\mathrm{scale}}\in[10^{-3},10.5]$: no violation within the relative tolerance $10^{-7}$, bounds nearly reached (largest ratio of the two sides of the enclosure $0.9873$, $\max\frac{2\gamma/|s|}{\sqrt{1+\Delta}-1}=0.9906$), and contrast across $3.78$ decades of $\kappa$ between $0$ excess real negative roots in the sufficient exclusion regime ($\Delta_{\mathrm{mat}}=7.76 < 8$) and a peak of $4$ (two missing conjugate pairs) at $\Delta_{\mathrm{mat}}=25.86 > 8$.}
+  \label{fig:law3}
+\end{figure}
+
+For Theorem~\ref{thm:law3}, solving the full 3D coupled non-self-adjoint Biot--Fourier--Navier eigenproblem on a spatially heterogeneous anisotropic $5\times 4\times 4$ hexahedral block across $\Delta_{\mathrm{scale}}\in[10^{-3},10.5]$ yields $3{,}000$ oscillatory complex eigenmodes with \textbf{no violation} of passivity ($\gamma_n\ge -10^{-10}|s_n|$), the semicircle enclosure (checked for each mode as $4\gamma_n^2\omega_{0,n}^2\le R(1+10^{-7})$, where $R>0$ is the right side of the enclosure, down to $\Delta_{\mathrm{scale}}=10^{-3}$), modulus interlacing, decay-rate bound, or damping-angle ceiling, saturating the exact semicircle to $98.73\%$ and $\sqrt{1+\Delta_n}-1$ to $99.06\%$ (Figure~\ref{fig:law3}). Sweeping $\mathbf{K}\mapsto\tau\mathbf{K}$ across nearly four decades ($\tau\in[0.05,300]$, $3.78$ decades) confirms $0$ excess negative real roots at exact material coupling $\Delta_{\mathrm{mat}}=7.76 < 8$ (nominal scale $7.5$) versus a maximum of $4$ excess negative real roots (two missing oscillatory conjugate pairs, counts $\{0,0,0,0,0,4,2,0\}$) at $\Delta_{\mathrm{mat}}=25.86 > 8$ (nominal scale $25$).
+
+\subsection{Law~2 and Law~4: Axisymmetric Coated Gravitational-Wave Mirror with Interfacial Kapitza Resistance}\label{sec:mirror}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_gw_mirror_law2_and_law4_kapitza.pdf}
+  \caption{\textbf{Law~2 and Law~4 tested on an illustrative axisymmetric coated cylindrical GW mirror ($\mathrm{Ta}_2\mathrm{O}_5$ on fused $\mathrm{SiO}_2$).} (a)~Fully coupled quasistatic force-driven displacement thermoelastic noise, as amplitude spectral density (ASD) $\sqrt{S_x^{\mathrm{TE}}(f)}$, on the base $16\times 72$ mesh under an oscillating Gaussian laser beam across $f\in[1,10^8]\,\mathrm{Hz}$ (roller back face $u_z=0$, front-face Robin $h=6\,\mathrm{W\,m^{-2}\,K^{-1}}$) for ideal contact ($R_K=0$: ASD slope $-0.753$ in the last decade, that is, slope $-1.506$ of the power spectral density (PSD) $S_x^{\mathrm{TE}}$) and finite interfacial Kapitza resistance $R_K\in\{10^{-8},10^{-7},10^{-6}\}\,\mathrm{m^2\,K\,W^{-1}}$ (at $R_K=10^{-6}$ on $16\times 72$: ASD slope $-0.990$, PSD $S_x^{\mathrm{TE}}$ slope $-1.979$, $22.29\times$ dissipation / $4.72\times$ ASD suppression at $10^8\,\mathrm{Hz}$ in both coupled and fixed-field spectra; $R_K=10^{-8}$ planar crossover $1.96\,\mathrm{GHz}$ lies above the plotted window). (b)~Fixed-displacement scaled dissipation $T_0 W_{\mathrm{diss}}(\omega)/\sqrt{\omega}$ on the base $16\times 72$ mesh across $f\in[1,10^8]\,\mathrm{Hz}$ approaching Law~4's ideal-contact series-effusivity plateau while finite $R_K$ turns down sharply; shaded band shows the discrete finite-volume Law~2A 1-parameter enclosure for $R_K=10^{-6}\,\mathrm{m^2\,K\,W^{-1}}$ (a wide diagnostic bracket with $W_{\mathrm{lo}}/W_{\mathrm{diss}}\le 3.93\times 10^{-3}$ testing discrete admissibility rather than tightness; $324/324$ discrete points enclosed across all four $R_K$ values). Separate six-level common-base axial refinements ($16\times 72$ through $16\times 864$, detailed in Section~\ref{sec:mirror} and Table~\ref{tab:gw}) yield converged ideal-contact ratios $\approx 1.010$ ($10^7\,\mathrm{Hz}$), $\approx 1.003$ ($10^8\,\mathrm{Hz}$), and $\approx 1.001$ ($10^9\,\mathrm{Hz}$).}
+  \label{fig:law24}
+\end{figure}
+
+Using an axisymmetric coupled solver (axisymmetric elastic $Q_1$ FEM with axial roller support $u_z=0$, $u_r$ free on the back face $z=H_{\mathrm{tot}}$---lying inside the conjugation-invariant roller subspace of Standing Assumptions~\ref{assump:standing}(1) and avoiding any $90^\circ$ clamped/traction-free back-corner singularity---coupled to a graded finite-volume thermal discretization, base $16\times 72$ mesh) for an illustrative cylindrical coated mirror ($2\,\mathrm{mm}$ radius and depth, $5\,\mu\mathrm{m}$ $\mathrm{Ta}_2\mathrm{O}_5$ coating on fused $\mathrm{SiO}_2$ using primary LIGO parameters~\cite{Fejer2004,Evans2008}, $0.5\,\mathrm{mm}$ Gaussian beam waist; front-face radiative Robin BC $h=6\,\mathrm{W\,m^{-2}\,K^{-1}}$ removing the thermal zero mode so $\mathcal{K}_{0^+}=\mathcal{K}_{\mathrm{iso}}$, with thermally insulated side and back faces; outermost-to-innermost cell-average interfacial adiabatic jump ratio attenuated to $0.74\%$ at the outer ring $r\approx 4\,w_{\mathrm{beam}}$) across plotted spectra $f\in[1,10^8]\,\mathrm{Hz}$ and $R_K\in\{0,10^{-8},10^{-7},10^{-6}\}\,\mathrm{m^2\,K\,W^{-1}}$ ($324$ spectral evaluations, Figure~\ref{fig:law24} and Table~\ref{tab:gw}), we separate discrete FEM/FV graph verification from continuum regularity caveats:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \emph{Zero duality gap and discrete 1-parameter bracket width (Laws~2A and~2B):} Across $12$ discrete primal--dual consistency checks on the coupled operator ($4$ $R_K$ values $\times \{10,100,1000\}\,\mathrm{Hz}$, evaluating both functionals at the computed discrete solution rather than as independent continuum bounds), primal--dual gaps attain $\le 5.79\times 10^{-10}$ (Law~2A) and $\le 4.58\times 10^{-9}$ (Law~2B). A simple closed-form 1-parameter trial pair using multiples of the discrete cellwise adiabatic temperature strictly encloses all $324/324$ discrete spectral evaluations ($W_{\mathrm{lo}}\le W_{\mathrm{diss}}\le W_{\mathrm{up}}$), with genuine outward-rounded ratio enclosures $W_{\mathrm{lo}}/W_{\mathrm{diss}}\in[3.70\times 10^{-8},3.93\times 10^{-3}]$ and $W_{\mathrm{up}}/W_{\mathrm{diss}}\in[1.022,7.36\times 10^5]$ across all four $R_K$ values ($[8.24\times 10^{-7},3.93\times 10^{-3}]$ and $[1.022,4.87\times 10^3]$ at $R_K=10^{-6}\,\mathrm{m^2\,K\,W^{-1}}$). While this trial is strictly admissible on the discrete finite-volume graph (certifying the discrete operator without claiming sharpness of the 1-parameter ansatz), its piecewise-discontinuous continuum counterpart lies outside $V_\theta^{\R}$ across an ideal interface ($R_K=0$) with nonzero jump and therefore does not serve as a continuum $V_\theta^{\R}$ certificate at $R_K=0$.
+  \item \emph{Mirror variance conservation and radial convergence (Law~1.2b):} Computing the discrete compliance difference stably via the resolvent identity $J_0 - J_{\mathrm{ad}} = T_0(\mathbf{B}\mathbf{u}_{\mathrm{iso}})^T\mathbf{C}^{-1}(\mathbf{B}\mathbf{u}_{\mathrm{ad}})$ (eliminating a $6.87\times 10^4$ subtraction conditioning ratio), the $16\times 72$ discrete invariant is $\langle\delta x_{\mathrm{TE}}^2\rangle = 7.7637\times 10^{-34}\,\mathrm{m}^2$ (refining radially to $7.8566\times 10^{-34}$ on $32\times 72$, $+1.20\%$, and $7.8802\times 10^{-34}$ on $64\times 72$, $+1.50\%$; at $n_z=144$, $7.7718\to 7.8649\to 7.8885\times 10^{-34}\,\mathrm{m}^2$, $+1.20\%$, $+1.50\%$). Quadrature of $S_x^{\mathrm{TE}}(f)$ over $f\in[10^{-5},10^9]\,\mathrm{Hz}$ ($180$ log-spaced points) matches the $16\times 72$ discrete invariant to $0.164\%$ ($R_K=0$) and $0.104\%$ ($R_K=10^{-7}\,\mathrm{m^2\,K\,W^{-1}}$), both $\le 0.17\%$, confirming invariance under interfacial thermal resistance.
+  \item \emph{High-frequency dichotomy, six-level common-base axial + radial refinement, edge-regularity caveat, and mid-band enhancement (Law~4):} On any fixed finite mesh, the discrete thermal operator has a finite $\omega\to\infty$ limit, so continuum ideal-contact $\omega^{+1/2}$ scaling is observed across the resolved frequency window as the mesh is refined. Subdividing each cell of the common graded $16\times 72$ base mesh axially by factors $1, 2, 4, 6, 8, 12$ ($16\times 72$, $16\times 144$, $16\times 288$, $16\times 432$, $16\times 576$, $16\times 864$; with the discrete interface integral recomputed from each mesh's elastic solution as a numerical consistency check rather than an independent continuum plateau proof), the fixed-displacement ideal-contact ratio $(T_0 W_{\mathrm{diss}}/\sqrt{\omega})/I_{\mathrm{eff}}$ converges to:
+  \begin{itemize}[leftmargin=1.4em,nosep]
+    \item $10^7\,\mathrm{Hz}$: $0.9893\to 1.0047\to 1.0085\to 1.0092\to 1.0095\to 1.0097$ ($\approx 1.010$, $+1.0\%$ excess);
+    \item $10^8\,\mathrm{Hz}$: $0.9750\to 0.9944\to 1.0008\to 1.0021\to 1.0025\to 1.0029$ ($\approx 1.003$, $+0.3\%$ excess);
+    \item $10^9\,\mathrm{Hz}$: $0.9545\to 0.9955\to 0.9990\to 1.0000\to 1.0004\to 1.0007$ ($\approx 1.001$, $+0.1\%$ excess).
+  \end{itemize}
+  The residual excess across decades ($\approx 1.0\%$, $0.3\%$, $0.1\%$) is empirically consistent with an $O(\omega^{-1/2})$ finite-frequency correction approaching $1$ as $\omega\to\infty$. For these elastic constants, the outer bonded free edge where the $\mathrm{Ta}_2\mathrm{O}_5$/$\mathrm{SiO}_2$ interface meets $r=R$ has Dundurs parameters $\alpha_D\approx 0.332$, $\beta_D\approx 0.148$ (Bogy~\cite{Bogy1970}, yielding a weak singular displacement exponent $\approx 0.9898$), so strict continuum $W^{1,\infty}$ regularity of Theorem~\ref{thm:law4} may fail at $r=R$ (where the outermost-to-innermost cell-average adiabatic jump ratio is attenuated to $0.74\%$). At $R_K=10^{-6}\,\mathrm{m^2\,K\,W^{-1}}$, the static discrete adiabatic ceiling $W_{\mathrm{ad},\infty}^{\mathrm{disc}}$ converges monotonically across all six axial refinements ($4.7219\to 4.7288\to 4.7307\to 4.7312\to 4.7313\to 4.7315\times 10^{-9}\,\mathrm{W}$, with fixed-field finite-frequency saturation $0.9778\to 0.9791$ at $10^8\,\mathrm{Hz}$ and $0.9925\to 0.9934$ at $10^9\,\mathrm{Hz}$ across $16\times 72\to 16\times 864$) and shifts smoothly under $4\times$ radial refinement without visible edge divergence ($4.7288\to 4.7841\to 4.7981\times 10^{-9}\,\mathrm{W}$ across $16/32/64\times 144$, $+1.17\%$ and $+1.47\%$; identically $+1.47\%$ at $n_z=72$; radial refinement evaluates static $\langle\delta x_{\mathrm{TE}}^2\rangle$ and $W_{\mathrm{ad},\infty}^{\mathrm{disc}}$ only). At $10^8\,\mathrm{Hz}$, $R_K=10^{-6}$ suppresses dissipation by $22.29\times$ ($4.72\times$ in ASD) on the base $16\times 72$ mesh (both fixed-field and coupled) and by $22.88\times$ ($4.78\times$ in ASD, fixed-field) on the finest $16\times 864$ axial mesh. In the fully coupled quasistatic spectra of Figure~\ref{fig:law24}(a) (base $16\times 72$ mesh), final-decade ($10^7\to 10^8\,\mathrm{Hz}$) numerical log--log slopes are $-1.506$ in PSD $S_x^{\mathrm{TE}}$ ($-0.753$ in ASD $\sqrt{S_x^{\mathrm{TE}}}$) at $R_K=0$ and $-1.979$ in PSD $S_x^{\mathrm{TE}}$ ($-0.990$ in ASD $\sqrt{S_x^{\mathrm{TE}}}$) at $R_K=10^{-6}$ (matching Theorem~\ref{thm:law4}(1)'s proved $O(f^{-2})$ PSD tail), while at $f=3.98\,\mathrm{kHz}$ finite $R_K=10^{-6}$ produces a maximum relative mid-band dissipation enhancement of $+17.36\%$ in the fixed-field spectrum ($+17.35\%$ in the coupled spectrum, illustrating Remark~\ref{rem:law4_coupled}; $R_K=10^{-8}$ has planar crossover $f_K=1.96\,\mathrm{GHz}$ above the plotted window).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Material parameters of GW mirrors (relaxation ratios rounded to three digits and effusivities to integers, computed from the inputs in Fejer et al.~\cite{Fejer2004} and Zhou et al.~\cite{Zhou2023}) and axisymmetric coated-mirror Levin FDT tests of Laws~1, 2, and~4.}
+\label{tab:gw}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Material / Mirror System (Source) & $\Delta_E$ & $\Delta_{\mathrm{clamped}}$ & $\Delta_{\mathrm{mat}}$ (3D free) & Effusivity $e$ ($\mathrm{J\,m^{-2}\,K^{-1}\,s^{-1/2}}$) \\
+\midrule
+Fused $\mathrm{SiO}_2$ substrate~\cite{Fejer2004} & $3.43\times 10^{-6}$ & $7.32\times 10^{-6}$ & $1.56\times 10^{-5}$ & $1{,}504$ \\
+Sapphire substrate~\cite{Fejer2004} & $1.13\times 10^{-3}$ & $3.35\times 10^{-3}$ & $6.29\times 10^{-3}$ & $10{,}098$ \\
+$\mathrm{Ta}_2\mathrm{O}_5$ coating film~\cite{Fejer2004} & $2.59\times 10^{-4}$ & $7.67\times 10^{-4}$ & $1.44\times 10^{-3}$ & $8{,}325$ \\
+$\mathrm{Ti:Ta}_2\mathrm{O}_5$ film~\cite{Zhou2023} & $2.61\times 10^{-4}$ & $1.13\times 10^{-3}$ & $1.86\times 10^{-3}$ & $8{,}325$ \\
+Crystalline $\mathrm{GaAs}$ film~\cite{Zhou2023} & $4.87\times 10^{-4}$ & $2.44\times 10^{-3}$ & $3.85\times 10^{-3}$ & $8{,}947$ \\
+Crystalline $\mathrm{Al}_{0.92}\mathrm{Ga}_{0.08}\mathrm{As}$~\cite{Zhou2023} & $4.77\times 10^{-4}$ & $2.57\times 10^{-3}$ & $3.98\times 10^{-3}$ & $10{,}909$ \\
+\midrule
+\multicolumn{5}{@{}p{0.97\textwidth}@{}}{\textbf{Axisymmetric Coated Mirror Levin FDT ($\mathrm{Ta}_2\mathrm{O}_5$/$\mathrm{SiO}_2$, roller back face, front Robin $h=6\,\mathrm{W\,m^{-2}\,K^{-1}}$):} $12$ discrete duality checks ($16\times 72$): Law~2A gap $\le 5.79\times 10^{-10}$, Law~2B gap $\le 4.58\times 10^{-9}$; $324/324$ discrete Law~2A 1-param brackets ($0$ viol., outward ratios $W_{\mathrm{lo}}/W\in[3.70\times 10^{-8},3.93\times 10^{-3}]$, $W_{\mathrm{up}}/W\in[1.022,7.36\times 10^5]$); Law~1 resolvent $\langle\delta x_{\mathrm{TE}}^2\rangle$ err.\ $\le 0.17\%$ over $[10^{-5},10^9]\,\mathrm{Hz}$ ($16\times 72$; static radial shift $+1.50\%$ for $16\to 64$); Law~4 common-base axial ideal ratio ($16\times 72\to 16\times 864$) $\approx 1.010$ ($10^7\,\mathrm{Hz}$), $\approx 1.003$ ($10^8\,\mathrm{Hz}$), $\approx 1.001$ ($10^9\,\mathrm{Hz}$); Kapitza $R_K=10^{-6}$ static discrete ceiling $W_{\mathrm{ad},\infty}^{\mathrm{disc}}$ shifts $+1.47\%$ radially ($16\to 64\times 144$, identically at $n_z=72$); at $10^8\,\mathrm{Hz}$, finite-resistance saturation is $0.9778$ on $16\times 72$ ($22.29\times$ fixed-field and coupled suppression) and $0.9791$ on $16\times 864$ ($22.88\times$ fixed-field suppression); base-mesh ($16\times 72$) coupled PSD/ASD slopes $-1.506/{-0.753}$ ($R_K=0$) vs.\ $-1.979/{-0.990}$ ($R_K=10^{-6}$), max mid-band relative enhancement $+17.36\%$ fixed ($+17.35\%$ coupled) at $3.98\,\mathrm{kHz}$.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Law~5: Slotted Silicon MEMS Surrogate, Non-Convex Spectral Geometry, and Multi-Mode Matrix Laws}\label{sec:slotted}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_candler_3d_slotted_and_law5.pdf}
+  \caption{\textbf{Law~5 tested on a voxelized 3D slotted silicon beam surrogate and a non-commuting 4-mode heterogeneous anisotropic plate.} (a)~Direct 3D FEM ($40\times 6\times 3$ voxel surrogate: $400\times 12\times 20\,\mu\mathrm{m}$ clamped--clamped beam with $x=0,L$ clamped, isotropic effective $E=157\,\mathrm{GPa}$, $\nu=0.30$, exact constant-strain $c_\eps$, two $40\times 4\,\mu\mathrm{m}$ or four $60\times 4\,\mu\mathrm{m}$ slots with $10\,\mu\mathrm{m}$ end clearance, inspired by Candler et al.~\cite{Candler2006}) evaluating the \emph{thermally insulated (Neumann)} prescribed-field loss tangent $Q_{\mathrm{TED}}^{-1}$ of the isothermal elastic flexural eigenvector with Theorem~\ref{thm:law1}'s frequency-dependent storage energy gives unslotted $Q_{\mathrm{TED}}(f_{\mathrm{flex}})=10{,}194$ and $2.58\times$ enhancement at $328\,\mathrm{kHz}$ for the 4-slot surrogate ($Q_{\mathrm{TED}}=31{,}899$). (b)~Separate thermal eigenvalue checks confirming that the non-convex 4-slot domain violates convex Neumann Payne--Weinberger ($\lambda_+^N/\lambda_{\mathrm{PW}}=0.958<1$) while obeying arbitrary-domain Dirichlet Faber--Krahn across all $846$ exposed outer and slot-wall Dirichlet nodes ($852$ exposed voxel faces; $\lambda_+^D/\lambda_{\mathrm{FK}}=7.04\ge 1$). Inset summarizes 4-mode heterogeneous cubic-Si plate Law~5 discrete checks.}
+  \label{fig:law5}
+\end{figure}
+
+To test Theorem~\ref{thm:law5}(2) on non-convex microresonator geometries inspired by Candler et al.~\cite{Candler2006}, we simulate an illustrative $40\times 6\times 3$ voxelized 3D clamped--clamped silicon beam surrogate ($400\times 12\times 20\,\mu\mathrm{m}$ with both ends $x=0$ and $x=L$ clamped, effective isotropic $E=157\,\mathrm{GPa}$, $\nu=0.30$, exact constant-strain heat capacity $c_\eps = \rho c_p - \frac{3E\alpha^2 T_0}{1-2\nu}$, two $40\times 4\,\mu\mathrm{m}$ end slots or four $60\times 4\,\mu\mathrm{m}$ slots with $10\,\mu\mathrm{m}$ end clearance; Figure~\ref{fig:law5}, Table~\ref{tab:exp}). As documented in Candler et al.~\cite{Candler2006}, the primary paper reports three distinct studies---an approximate unslotted $12\,\mu\mathrm{m}$-wide TED minimum benchmark ($Q\approx 10{,}000$ near $1\,\mathrm{MHz}$, Design p.~5), a nominal $400\times 12\,\mu\mathrm{m}$ two-slot location study (Table~1 / p.~9, reporting $>40\%$ $Q$-modulation), and a variable-beam-length four-slot frequency sweep with $L/6$ slots achieving vacuum-verified $Q=41{,}000$ at $328\,\mathrm{kHz}$ (p.~10 / Fig.~11)---so our fixed-$400\,\mu\mathrm{m}$ voxel mesh serves as an illustrative geometric surrogate rather than a reconstruction of Fig.~11's variable-length device. We perform two separate thermal analyses on the same 3D meshes:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{Thermally insulated (Neumann) prescribed-field damping and Payne--Weinberger check:} Evaluating the insulated prescribed-field thermoelastic loss of the \emph{isothermal elastic flexural eigenvector} (rather than solving a fully coupled beam eigenproblem) with Theorem~\ref{thm:law1}'s exact frequency-dependent storage energy, the unslotted convex beam ($f_{\mathrm{flex}}=717.8\,\mathrm{kHz}$) gives $Q_{\mathrm{TED}}(f_{\mathrm{flex}})=10{,}194$ (comparable to the approximate $Q\approx 10{,}000$ unslotted TED minimum in~\cite{Candler2006}) and obeys Payne--Weinberger ($\lambda_+^N/\lambda_{\mathrm{PW}}=1.004\ge 1$). Etching four slots ($f_{\mathrm{flex}}=695.4\,\mathrm{kHz}$) renders the domain non-convex, violating the convex Payne--Weinberger lower bound ($\lambda_+^N/\lambda_{\mathrm{PW}}=0.958<1$) and raising $Q_{\mathrm{TED}}(328\,\mathrm{kHz})$ by $2.58\times$ to $31{,}899$. Neumann modal decomposition confirms this $Q$ enhancement arises from broad redistribution of the coupling-weighted relaxation spectrum rather than the single lowest Neumann eigenvalue $\lambda_+^N$ (which contributes $<3\times 10^{-27}$ of dissipation at $328\,\mathrm{kHz}$): the fraction of dissipation from modes with $\lambda_m \le \omega_{328}$ shifts from $\approx 0\%$ (unslotted) to $12.22\%$ (2-slot) and $34.10\%$ (4-slot), leaving $65.90\%$ from $\lambda_m > \omega_{328}$.
+  \item \emph{Separate isothermal (Dirichlet) Faber--Krahn spectral check:} Imposing $\theta=0$ on all exposed outer and slot-wall boundary nodes ($758$, $794$, and $846$ exposed Dirichlet nodes, corresponding to $756$, $796$, and $852$ exposed voxel faces for the unslotted, 2-slot, and 4-slot meshes, respectively) confirms strict compliance with Theorem~\ref{thm:law5}(2c) even on the non-convex 4-slot geometry ($\lambda_+^D/\lambda_{\mathrm{FK}}=7.04\ge 1$; unslotted $7.94$, 2-slot $7.59$). Because fully integrated $Q_1$ elements exhibit moderate shear locking ($f_{\mathrm{flex}}=717.8\,\mathrm{kHz}$ is $\approx 13\%$ above the Euler--Bernoulli value $633\,\mathrm{kHz}$, while 1D Zener damping at $717.8\,\mathrm{kHz}$ gives $Q\approx 10{,}390$ vs.\ $10{,}194$) and conforming FEM eigenvalues are Rayleigh--Ritz upper bounds, the non-convex Payne--Weinberger violation ($0.958<1$) is conservative whereas the Dirichlet Faber--Krahn ratios sit slightly above their exact continuum values (e.g.\ $\approx 7.63$ for the unslotted box).
+\end{enumerate}
+
+For Theorem~\ref{thm:law5}(1), we simulate a \emph{heterogeneous} rim-clamped $200\times 185\times 15\,\mu\mathrm{m}$ 3D cubic-Si plate ($8\times 8\times 3$ $Q_1$ hexahedral mesh) carrying an asymmetric top-corner patch ($x<L_x/2$, $y<L_y/2$, top voxel layer) with $1.15\times$ stiffness, $1.7\times\boldsymbol{\beta}$, $\rho=2{,}600\,\mathrm{kg\,m^{-3}}$, $\kappa=60\,\mathrm{W\,m^{-1}\,K^{-1}}$, and $c_\eps=2.1\times 10^6\,\mathrm{J\,m^{-3}\,K^{-1}}$ so that the 4-mode stiffness and coupling matrices genuinely fail to commute (endpoint relative commutator $\|\mathbf{K}_{0^+}\Delta\mathbf{K}-\Delta\mathbf{K}\mathbf{K}_{0^+}\|_F/(\|\mathbf{K}_{0^+}\|_F\|\Delta\mathbf{K}\|_F)=0.0446$ with $\Delta\mathbf{K}:=\mathbf{K}_{\mathrm{ad}}-\mathbf{K}_{0^+}$; maximum sampled storage--dissipation commutator $\|\mathbf{K}'(\omega)\mathbf{D}(\omega)-\mathbf{D}(\omega)\mathbf{K}'(\omega)\|_F/(\|\mathbf{K}'(\omega)\|_F\|\mathbf{D}(\omega)\|_F)=0.1412$). Theorem~\ref{thm:law5}(1) holds to $6.04\times 10^{-8}$ (Loewner sum rule), $5.98\times 10^{-8}$ (non-commuting log-determinant sum rule), and $6.04\times 10^{-8}$ (full-plate force-driven Levin compliance sum rule), with maximum cross-mode coherence $0.3090\le 1$ in both $\mathbf{D}(\omega)$ and $\mathbf{Y}''(\omega)$. Table~\ref{tab:exp} summarizes cross-material Law~1 ceilings for $\mathrm{GaAs}$/$\mathrm{Si}$ beams~\cite{LifshitzRoukes2000} (converting their constant-stress tabulated $d_\sigma=E\alpha^2 T/c_\sigma$ exactly to constant-strain $\Delta_E = d_\sigma/(1-\frac{3d_\sigma}{1-2\nu})$; note that literature $\Delta_E$ values vary across sources---e.g.\ GaAs $4.87\times 10^{-4}$ in Table~\ref{tab:gw}~\cite{Zhou2023} vs.\ $2.66\times 10^{-4}$ in~\cite{LifshitzRoukes2000}, and Si $1.99\times 10^{-4}$ in Table~\ref{tab:3dfem} vs.\ $7.95\times 10^{-5}$ in~\cite{LifshitzRoukes2000}---reflecting distinct $E,\alpha,c_p$ parameter sets) alongside reference experimental $Q$ benchmarks for single-crystal diamond and silicon cantilevers~\cite{Tao2014} and theoretical multilayer coating-loss estimates~\cite{Zhou2023}.
+
+\begin{table}[t]
+\centering
+\caption{Published experimental and theoretical data compared with Laws~1, 4 and~5 (different thicknesses, temperatures and regimes are kept apart; Lifshitz--Roukes ceilings converted from constant-stress $d_\sigma$ to exact constant-strain $\Delta_E$ and outward-rounded; $\mathrm{FePS}_3$ uses measured heat capacity directly as $c_\eps$).}
+\label{tab:exp}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.31\textwidth}cp{0.56\textwidth}@{}}
+\toprule
+Data and source & Values & Comparison with Laws~1, 4 and~5 \\
+\midrule
+$\mathrm{FePS}_3$ van der Waals membrane~\cite{Siskins2020,BermejilloSeco2025} ($6.46$--$196.7\,\mathrm{K}$, from resonance linewidths) & $27/27$ & Under effective isotropic inputs (measured $c$ as $c_\eps$; $c_p\to c_\eps$ leaves counts unchanged): $15/27 > g(\Delta_E)$; $8/27 > g(\frac{1+\nu}{1-\nu}\Delta_E)$; $1/27 > g(\frac{2}{1-\nu}\Delta_E)$ ($6.46\,\mathrm{K}$, excess $\ge 1.65\times 10^{-5}$); $27/27$ obey Law~1 3D ceilings. \\
+Candler Si benchmarks~\cite{Candler2006} \& illustrative voxel surrogate & $3/3$ & Published values (unslotted: minimum $Q\approx 10{,}000$; 2-slot $400\,\mu\mathrm{m}$ $>40\%$ $Q$-mod.; 4-slot variable-$L$ Fig.~11 $Q_{\mathrm{exp}}=41{,}000$ at $328\,\mathrm{kHz}$). Illustrative $400\times 12\times 20\,\mu\mathrm{m}$ surrogate (exact $c_\eps$, prescribed-field loss of isothermal flexural mode): insulated Neumann $Q_{\mathrm{FEM}}(f_{\mathrm{flex}})=10{,}194$ ($\lambda_+^N/\lambda_{\mathrm{PW}}=1.004$), 4-slot $Q_{\mathrm{FEM}}(328\,\mathrm{kHz})=31{,}899$ ($2.58\times$ boost), breaks PW ($0.958<1$); separate Dirichlet check ($846$ nodes / $852$ faces) obeys FK ($7.04$). \\
+Lifshitz--Roukes GaAs/Si~\cite{LifshitzRoukes2000} ($10$--$300\,\mathrm{K}$; $\nu_{\mathrm{Si}}=0.22$, $\nu_{\mathrm{GaAs}}=0.31$, $d_\sigma\to\Delta_E$) & $6/6$ & Si $300\,\mathrm{K}$: $Q_{\mathrm{1D}}^{-1}\le 3.98\times 10^{-5}$, clamped $\le 1.11\times 10^{-4}$, 3D $\le 2.13\times 10^{-4}$; GaAs $300\,\mathrm{K}$: $Q_{\mathrm{1D}}^{-1}\le 1.33\times 10^{-4}$, clamped $\le 6.64\times 10^{-4}$, 3D $\le 1.05\times 10^{-3}$. \\
+Tao diamond/Si cantilevers~\cite{Tao2014} ($100$--$660\,\mathrm{nm}$, exp.\ ref.) & $5/5$ & Published $Q$: electronic-grade diamond, $660\,\mathrm{nm}$ ($Q_{300\mathrm{K}}=4.12\times 10^5$, $Q_{3\mathrm{K}}=1.51\times 10^6$), Si $135\,\mathrm{nm}$ ($Q_{300\mathrm{K}}=1.15\times 10^4$, $Q_{3\mathrm{K}}=3.15\times 10^4$; $Q_{300\mathrm{K}}^{-1}=8.70\times 10^{-5} < 2.13\times 10^{-4}$ under~\cite{LifshitzRoukes2000} Si $300\,\mathrm{K}$ parameters). \\
+Zhou GW multilayer stacks~\cite{Zhou2023} ($0.1$--$10\,\mathrm{kHz}$, theor.\ est.) & $5/5$ & Theoretical coating-loss estimates: Adv.\ LIGO $\mathrm{Ti:Ta}_2\mathrm{O}_5/\mathrm{SiO}_2$ ($\phi=2.8\times 10^{-13}$ at $100\,\mathrm{Hz}$) to Voyager $\mathrm{a\text{-}Si}/\mathrm{SiO}_2$ on c-Si ($5.4\times 10^{-22}$ at $123\,\mathrm{K}$); Law~4 describes the high-$f$ tails. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope, Validity Boundaries, and Open Questions}\label{sec:scope}
+
+Theorems~\ref{thm:law1}--\ref{thm:law5} are exact mathematical theorems of continuum linear coupled Biot--Fourier--Navier thermoelasticity in global thermal equilibrium ($T_0=\text{const}$). Four physical regimes lie strictly outside their hypotheses and must be respected when applying these bounds to experiments:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{Ballistic / hyperbolic heat transport:} Fourier's law breaks down when the thermal diffusion length $\ell_{\mathrm{th}}(\omega)=\sqrt{2D_{\mathrm{th}}/\omega}$ approaches the phonon mean free path $\Lambda_{\mathrm{ph}}$~\cite{NorrisPhotiadis2005}; Law~4's $\omega\to\infty$ dichotomy physically governs the continuum window $d_{\mathrm{layer}}\gg\ell_{\mathrm{th}}(\omega)\gg\Lambda_{\mathrm{ph}}$.
+  \item \emph{Non-equilibrium steady temperature gradients ($\nabla T_0\neq\mathbf{0}$):} Equilibrium fluctuation--dissipation fails under absorbed laser heating gradients~\cite{Komori2018}, modifying the variance identity in Theorem~\ref{thm:law1}(2b).
+  \item \emph{Coherent thermo-optic interference in dielectric mirrors:} In optical coatings, thermoelastic surface motion ($\propto\alpha$) and thermorefractive phase shifts ($\propto dn/dT$) are driven by the same stochastic temperature field and can interfere destructively~\cite{Evans2008}. Theorems~\ref{thm:law1}, \ref{thm:law2}, and~\ref{thm:law4} bound the exact thermoelastic sector and do not assert a strictly positive lower bound on total thermo-optic noise.
+  \item \emph{Non-oscillatory spectrum and mechanical inertia in compliance integrals:} Theorem~\ref{thm:law3} applies strictly to oscillatory modes ($\omega_{r,n}\neq 0$), not to real negative thermal-relaxation poles ($s=-\gamma<0$) or rigid-body zero modes ($s=0$); similarly, the quasistatic compliance sum rules of Theorems~\ref{thm:law1}(2b) and~\ref{thm:law5}(1c) (and the quasistatic mirror-noise regimes of Theorems~\ref{thm:law2}(2) and~\ref{thm:law4}) exclude mechanical inertia $-\omega^2\mathcal{M}$, which introduces elastic resonance poles above the fundamental mechanical eigenfrequency.
+\end{enumerate}
+
+\begin{openquestion}[Hyperbolic Cattaneo--Vernotte / Ballistic Thermoelasticity]\label{oq:cattaneo}
+Does a sharp finite-coupling complex-eigenvalue semicircle enclosure and universal overdamping threshold persist when Fourier heat conduction is replaced by hyperbolic Cattaneo--Vernotte relaxation ($\tau_q\dot{\mathbf{q}}+\mathbf{q}=-\mathbf{K}\nabla\theta$) or Boltzmann phonon transport?
+\end{openquestion}
+
+\begin{openquestion}[Nonlinear Finite-Strain and Temperature-Dependent Thermoelasticity]\label{oq:nonlin}
+Can the complementary Dirichlet--Thomson dissipation principles of Theorem~\ref{thm:law2} be extended to nonlinear hyperelastic resonators with strain- or temperature-dependent $\mathbb{C}_{\mathrm{iso}}(T)$, $\boldsymbol{\beta}(T)$, and $\mathbf{K}(T)$ near structural or magnetic phase transitions (such as $\mathrm{FePS}_3$ near $T_N$)?
+\end{openquestion}
+
+\begin{openquestion}[Joint Coherent Thermo-Optic Variational Bounds]\label{oq:to}
+Can Law~2B's saddle-free duality be generalized to bound the coherent thermo-optic functional $|\Gamma_{\mathrm{TE}}(\omega)-\Gamma_{\mathrm{TR}}(\omega)|^2$~\cite{Evans2008} across arbitrary 3D multilayer dielectric/crystalline coatings with finite Kapitza thermal resistance?
+\end{openquestion}
+
+\begin{openquestion}[Sharp Shape Optimization for Multi-Mode Gyroscopes]\label{oq:aniso_opt}
+Among all 3D domains of fixed volume and fundamental eigenfrequency $\omega_1$, what shape minimizes $\max_n Q_{\mathrm{TED},n}^{-1}$ over a degenerate doublet while respecting the broadband log-determinant invariant of Theorem~\ref{thm:law5}(1b)?
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\FloatBarrier
+\begin{thebibliography}{56}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Zener(1937)]{Zener1937}
+C.~Zener.
+\newblock Internal friction in solids. {I}. {T}heory of internal friction in
+  reeds.
+\newblock \emph{Physical Review}, 52\penalty0 (3):\penalty0 230--235, 1937.
+\newblock \doi{10.1103/PhysRev.52.230}.
+
+\bibitem[Zener(1938)]{Zener1938}
+C.~Zener.
+\newblock Internal friction in solids. {II}. {G}eneral theory of thermoelastic
+  internal friction.
+\newblock \emph{Physical Review}, 53\penalty0 (1):\penalty0 90--99, 1938.
+\newblock \doi{10.1103/PhysRev.53.90}.
+
+\bibitem[Lifshitz and Roukes(2000)]{LifshitzRoukes2000}
+R.~Lifshitz and M.~L. Roukes.
+\newblock Thermoelastic damping in micro- and nanomechanical systems.
+\newblock \emph{Physical Review B}, 61\penalty0 (8):\penalty0 5600--5609, 2000.
+\newblock \doi{10.1103/PhysRevB.61.5600}.
+
+\bibitem[Candler et~al.(2006)Candler, Duwel, Varghese, Chandorkar, Hopcroft,
+  Park, Kim, Yama, Partridge, Lutz, and Kenny]{Candler2006}
+R.~N. Candler, A.~Duwel, M.~Varghese, S.~A. Chandorkar, M.~A. Hopcroft, W.-T.
+  Park, B.~Kim, G.~Yama, A.~Partridge, M.~Lutz, and T.~W. Kenny.
+\newblock Impact of geometry on thermoelastic dissipation in micromechanical
+  resonant beams.
+\newblock \emph{Journal of Microelectromechanical Systems}, 15\penalty0
+  (4):\penalty0 927--934, 2006.
+\newblock \doi{10.1109/JMEMS.2006.879374}.
+
+\bibitem[Yasumura et~al.(2000)Yasumura, Stowe, Chow, Pfafman, Kenny, Stipe, and
+  Rugar]{Yasumura2000}
+K.~Y. Yasumura, T.~D. Stowe, E.~M. Chow, T.~Pfafman, T.~W. Kenny, B.~C. Stipe,
+  and D.~Rugar.
+\newblock Quality factors in micron- and submicron-thick cantilevers.
+\newblock \emph{Journal of Microelectromechanical Systems}, 9\penalty0
+  (1):\penalty0 117--125, 2000.
+\newblock \doi{10.1109/84.825786}.
+
+\bibitem[Tao et~al.(2014)Tao, Boss, Moores, and Degen]{Tao2014}
+Y.~Tao, J.~M. Boss, B.~A. Moores, and C.~L. Degen.
+\newblock Single-crystal diamond nanomechanical resonators with quality factors
+  exceeding one million.
+\newblock \emph{Nature Communications}, 5:\penalty0 3638, 2014.
+\newblock \doi{10.1038/ncomms4638}.
+
+\bibitem[{\v{S}}i{\v{s}}kins et~al.(2020){\v{S}}i{\v{s}}kins, Lee,
+  Ma{\~n}as-Valero, Coronado, Blanter, van~der Zant, and
+  Steeneken]{Siskins2020}
+M.~{\v{S}}i{\v{s}}kins, M.~Lee, S.~Ma{\~n}as-Valero, E.~Coronado, Y.~M.
+  Blanter, H.~S.~J. van~der Zant, and P.~G. Steeneken.
+\newblock Magnetic and electronic phase transitions probed by nanomechanical
+  resonators.
+\newblock \emph{Nature Communications}, 11:\penalty0 2698, 2020.
+\newblock \doi{10.1038/s41467-020-16430-2}.
+
+\bibitem[Bermejillo-Seco et~al.(2025)Bermejillo-Seco, Zhang, Houmes,
+  {\v{S}}i{\v{s}}kins, van~der Zant, Steeneken, and
+  Blanter]{BermejilloSeco2025}
+A.~Bermejillo-Seco, X.~Zhang, M.~J.~A. Houmes, M.~{\v{S}}i{\v{s}}kins, H.~S.~J.
+  van~der Zant, P.~G. Steeneken, and Y.~M. Blanter.
+\newblock Thermoelastic damping across the phase transition in van der {W}aals
+  magnets.
+\newblock arXiv:2502.02987, 2025.
+\newblock Data repository: \url{https://doi.org/10.5281/zenodo.15481802}.
+
+\bibitem[Callen and Welton(1951)]{CallenWelton1951}
+H.~B. Callen and T.~A. Welton.
+\newblock Irreversibility and generalized noise.
+\newblock \emph{Physical Review}, 83\penalty0 (1):\penalty0 34--40, 1951.
+\newblock \doi{10.1103/PhysRev.83.34}.
+
+\bibitem[Kubo(1966)]{Kubo1966}
+R.~Kubo.
+\newblock The fluctuation-dissipation theorem.
+\newblock \emph{Reports on Progress in Physics}, 29\penalty0 (1):\penalty0
+  255--284, 1966.
+\newblock \doi{10.1088/0034-4885/29/1/306}.
+
+\bibitem[Levin(1998)]{Levin1998}
+Yu. Levin.
+\newblock Internal thermal noise in the {LIGO} test masses: A direct approach.
+\newblock \emph{Physical Review D}, 57\penalty0 (2):\penalty0 659--663, 1998.
+\newblock \doi{10.1103/PhysRevD.57.659}.
+
+\bibitem[Braginsky et~al.(1999)Braginsky, Gorodetsky, and
+  Vyatchanin]{Braginsky1999}
+V.~B. Braginsky, M.~L. Gorodetsky, and S.~P. Vyatchanin.
+\newblock Thermodynamical fluctuations and photo-thermal shot noise in
+  gravitational wave antennae.
+\newblock \emph{Physics Letters A}, 264\penalty0 (1):\penalty0 1--10, 1999.
+\newblock \doi{10.1016/S0375-9601(99)00785-9}.
+
+\bibitem[Liu and Thorne(2000)]{LiuThorne2000}
+Y.~T. Liu and K.~S. Thorne.
+\newblock Thermoelastic noise and homogeneous thermal noise in finite sized
+  gravitational-wave test masses.
+\newblock \emph{Physical Review D}, 62\penalty0 (12):\penalty0 122002, 2000.
+\newblock \doi{10.1103/PhysRevD.62.122002}.
+
+\bibitem[Braginsky and Vyatchanin(2003)]{BraginskyVyatchanin2003}
+V.~B. Braginsky and S.~P. Vyatchanin.
+\newblock Thermodynamical fluctuations in optical mirror coatings.
+\newblock \emph{Physics Letters A}, 312\penalty0 (3--4):\penalty0 244--255,
+  2003.
+\newblock \doi{10.1016/S0375-9601(03)00473-0}.
+
+\bibitem[Fejer et~al.(2004)Fejer, Rowan, Cagnoli, Crooks, Gretarsson, Harry,
+  Hough, Penn, Sneddon, and Vyatchanin]{Fejer2004}
+M.~M. Fejer, S.~Rowan, G.~Cagnoli, D.~R.~M. Crooks, A.~Gretarsson, G.~M. Harry,
+  J.~Hough, S.~D. Penn, P.~H. Sneddon, and S.~P. Vyatchanin.
+\newblock Thermoelastic dissipation in inhomogeneous media: loss measurements
+  and displacement noise in coated test masses for interferometric
+  gravitational wave detectors.
+\newblock \emph{Physical Review D}, 70\penalty0 (8):\penalty0 082003, 2004.
+\newblock \doi{10.1103/PhysRevD.70.082003}.
+
+\bibitem[Evans et~al.(2008)Evans, Ballmer, Fejer, Fritschel, Harry, and
+  Ogin]{Evans2008}
+M.~Evans, S.~Ballmer, M.~Fejer, P.~Fritschel, G.~Harry, and G.~Ogin.
+\newblock Thermo-optic noise in coated mirrors for high-precision optical
+  measurements.
+\newblock \emph{Physical Review D}, 78\penalty0 (10):\penalty0 102003, 2008.
+\newblock \doi{10.1103/PhysRevD.78.102003}.
+
+\bibitem[Somiya and Yamamoto(2009)]{SomiyaYamamoto2009}
+K.~Somiya and K.~Yamamoto.
+\newblock Coating thermal noise of a finite-size cylindrical mirror.
+\newblock \emph{Physical Review D}, 79\penalty0 (10):\penalty0 102004, 2009.
+\newblock \doi{10.1103/PhysRevD.79.102004}.
+
+\bibitem[Zhou et~al.(2023)Zhou, Molina-Ruiz, and Hellman]{Zhou2023}
+R.~Zhou, M.~Molina-Ruiz, and F.~Hellman.
+\newblock Strategies to reduce the thermoelastic loss of multimaterial coated
+  finite substrates.
+\newblock \emph{Classical and Quantum Gravity}, 40\penalty0 (14):\penalty0
+  144001, 2023.
+\newblock \doi{10.1088/1361-6382/acdd49}.
+
+\bibitem[Biot(1956)]{Biot1956}
+M.~A. Biot.
+\newblock Thermoelasticity and irreversible thermodynamics.
+\newblock \emph{Journal of Applied Physics}, 27\penalty0 (3):\penalty0
+  240--253, 1956.
+\newblock \doi{10.1063/1.1722351}.
+
+\bibitem[Norris and Photiadis(2005)]{NorrisPhotiadis2005}
+A.~N. Norris and D.~M. Photiadis.
+\newblock Thermoelastic relaxation in elastic structures, with applications to
+  thin plates.
+\newblock \emph{Quarterly Journal of Mechanics and Applied Mathematics},
+  58\penalty0 (1):\penalty0 143--163, 2005.
+\newblock \doi{10.1093/qjmamj/hbi002}.
+
+\bibitem[Nowick and Berry(1972)]{NowickBerry1972}
+A.~S. Nowick and B.~S. Berry.
+\newblock \emph{Anelastic Relaxation in Crystalline Solids}.
+\newblock Academic Press, New York, 1972.
+\newblock \doi{10.1016/B978-0-12-522650-9.X5001-0}.
+
+\bibitem[Booij and Thoone(1982)]{BooijThoone1982}
+H.~C. Booij and G.~P. J.~M. Thoone.
+\newblock Generalization of {K}ramers--{K}ronig transforms and some
+  approximations of relations between viscoelastic quantities.
+\newblock \emph{Rheologica Acta}, 21\penalty0 (1):\penalty0 15--24, 1982.
+\newblock \doi{10.1007/BF01520701}.
+
+\bibitem[Lakes and Katz(1979)]{LakesKatz1979}
+R.~S. Lakes and J.~L. Katz.
+\newblock Viscoelastic properties of wet cortical bone---{II}. {R}elaxation
+  mechanisms.
+\newblock \emph{Journal of Biomechanics}, 12:\penalty0 679--687, 1979.
+\newblock \doi{10.1016/0021-9290(79)90017-4}.
+
+\bibitem[Fratzl et~al.(1999)Fratzl, Penrose, and Lebowitz]{Fratzl1999}
+P.~Fratzl, O.~Penrose, and J.~L. Lebowitz.
+\newblock Modeling of phase separation in alloys with coherent elastic misfit.
+\newblock \emph{Journal of Statistical Physics}, 95\penalty0 (5--6):\penalty0
+  1429--1503, 1999.
+\newblock \doi{10.1023/A:1004587425006}.
+
+\bibitem[Cherkaev and Gibiansky(1994)]{CherkaevGibiansky1994}
+A.~V. Cherkaev and L.~V. Gibiansky.
+\newblock Variational principles for complex conductivity, viscoelasticity, and
+  similar problems in media with complex moduli.
+\newblock \emph{Journal of Mathematical Physics}, 35\penalty0 (1):\penalty0
+  127--145, 1994.
+\newblock \doi{10.1063/1.530782}.
+
+\bibitem[Milton(2002)]{Milton2002}
+G.~W. Milton.
+\newblock \emph{The Theory of Composites}.
+\newblock Cambridge University Press, Cambridge, 2002.
+\newblock \doi{10.1017/CBO9780511613357}.
+
+\bibitem[Milton et~al.(2009)Milton, Seppecher, and
+  Bouchitt\'{e}]{MiltonSeppecher2009}
+G.~W. Milton, P.~Seppecher, and G.~Bouchitt\'{e}.
+\newblock Minimization variational principles for acoustics, elastodynamics and
+  electromagnetism in lossy inhomogeneous bodies at fixed frequency.
+\newblock \emph{Proceedings of the Royal Society A}, 465\penalty0
+  (2102):\penalty0 367--396, 2009.
+\newblock \doi{10.1098/rspa.2008.0195}.
+
+\bibitem[Milton and Willis(2010)]{MiltonWillis2010}
+G.~W. Milton and J.~R. Willis.
+\newblock Minimum variational principles for time-harmonic waves in a
+  dissipative medium and associated variational principles of
+  {H}ashin--{S}htrikman type.
+\newblock \emph{Proceedings of the Royal Society A}, 466\penalty0
+  (2122):\penalty0 3013--3032, 2010.
+\newblock \doi{10.1098/rspa.2010.0006}.
+
+\bibitem[Milton(2017)]{Milton2017}
+G.~W. Milton.
+\newblock Bounds on complex polarizabilities and a new perspective on
+  scattering by a lossy inclusion.
+\newblock \emph{Physical Review B}, 96\penalty0 (10):\penalty0 104206, 2017.
+\newblock \doi{10.1103/PhysRevB.96.104206}.
+
+\bibitem[Lipton and Vernescu(1996)]{LiptonVernescu1996}
+R.~Lipton and B.~Vernescu.
+\newblock Composites with imperfect interface.
+\newblock \emph{Proceedings of the Royal Society of London A}, 452\penalty0
+  (1945):\penalty0 329--358, 1996.
+\newblock \doi{10.1098/rspa.1996.0018}.
+
+\bibitem[Lipton(1998)]{Lipton1998}
+R.~Lipton.
+\newblock Heat conduction in fine scale mixtures with interfacial contact
+  resistance.
+\newblock \emph{SIAM Journal on Applied Mathematics}, 58\penalty0 (1):\penalty0
+  55--72, 1998.
+\newblock \doi{10.1137/S0036139995295153}.
+
+\bibitem[Adhikari(2005)]{Adhikari2005}
+S.~Adhikari.
+\newblock Qualitative dynamic characteristics of a non-viscously damped
+  oscillator.
+\newblock \emph{Proceedings of the Royal Society A}, 461:\penalty0 2269--2288,
+  2005.
+\newblock \doi{10.1098/rspa.2005.1485}.
+
+\bibitem[Adhikari(2008)]{Adhikari2008}
+S.~Adhikari.
+\newblock Dynamic response characteristics of a nonviscously damped oscillator.
+\newblock \emph{Journal of Applied Mechanics}, 75\penalty0 (1):\penalty0
+  011003, 2008.
+\newblock \doi{10.1115/1.2755096}.
+
+\bibitem[L\'{a}zaro and Garc\'{i}a-Raffi(2022)]{Lazaro2022}
+M.~L\'{a}zaro and L.~M. Garc\'{i}a-Raffi.
+\newblock Boundaries of oscillatory motion in structures with nonviscous
+  dampers.
+\newblock \emph{Applied Sciences}, 12\penalty0 (5):\penalty0 2478, 2022.
+\newblock \doi{10.3390/app12052478}.
+
+\bibitem[Engstr\"{o}m(2021)]{Engstrom2021}
+C.~Engstr\"{o}m.
+\newblock Spectra of {G}urtin--{P}ipkin type of integro-differential equations
+  and applications to waves in graded viscoelastic structures.
+\newblock \emph{Journal of Mathematical Analysis and Applications},
+  499\penalty0 (2):\penalty0 125063, 2021.
+\newblock \doi{10.1016/j.jmaa.2021.125063}.
+
+\bibitem[Bishop and Kinra(1997)]{BishopKinra1997}
+J.~E. Bishop and V.~K. Kinra.
+\newblock Elastothermodynamic damping in laminated composites.
+\newblock \emph{International Journal of Solids and Structures}, 34\penalty0
+  (9):\penalty0 1075--1092, 1997.
+\newblock \doi{10.1016/S0020-7683(96)00085-6}.
+
+\bibitem[Gilkey and Kirsten(2003)]{GilkeyKirsten2003}
+P.~Gilkey and K.~Kirsten.
+\newblock Heat content asymptotics with transmittal and transmission boundary
+  conditions.
+\newblock \emph{Journal of the London Mathematical Society}, 68\penalty0
+  (2):\penalty0 431--443, 2003.
+\newblock \doi{10.1112/S0024610703004526}.
+
+\bibitem[Bardos et~al.(2016)Bardos, Grebenkov, and
+  Rozanova-Pierrat]{BardosGrebenkov2016}
+C.~Bardos, D.~Grebenkov, and A.~Rozanova-Pierrat.
+\newblock Short-time heat diffusion in compact domains with discontinuous
+  transmission boundary conditions.
+\newblock \emph{Mathematical Models and Methods in Applied Sciences},
+  26\penalty0 (1):\penalty0 59--110, 2016.
+\newblock \doi{10.1142/S0218202516500032}.
+
+\bibitem[Gesztesy and Tsekanovskii(2000)]{GesztesyTsekanovskii2000}
+F.~Gesztesy and E.~Tsekanovskii.
+\newblock On matrix-valued {H}erglotz functions.
+\newblock \emph{Mathematische Nachrichten}, 218\penalty0 (1):\penalty0 61--138,
+  2000.
+\newblock \doi{10.1002/1522-2616(200010)218:1<61::AID-MANA61>3.0.CO;2-D}.
+
+\bibitem[Cassier and Milton(2017)]{CassierMilton2017}
+M.~Cassier and G.~W. Milton.
+\newblock Bounds on {H}erglotz functions and fundamental limits of broadband
+  passive quasistatic cloaking.
+\newblock \emph{Journal of Mathematical Physics}, 58\penalty0 (7):\penalty0
+  071504, 2017.
+\newblock \doi{10.1063/1.4989990}.
+
+\bibitem[Payne and Weinberger(1960)]{PayneWeinberger1960}
+L.~E. Payne and H.~F. Weinberger.
+\newblock An optimal {P}oincar\'{e} inequality for convex domains.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 5\penalty0
+  (1):\penalty0 286--292, 1960.
+\newblock \doi{10.1007/BF00252910}.
+
+\bibitem[Bebendorf(2003)]{Bebendorf2003}
+M.~Bebendorf.
+\newblock A note on the {P}oincar\'{e} inequality for convex domains.
+\newblock \emph{Zeitschrift f\"{u}r Analysis und ihre Anwendungen}, 22\penalty0
+  (4):\penalty0 751--756, 2003.
+\newblock \doi{10.4171/ZAA/1170}.
+
+\bibitem[Krahn(1925)]{Krahn1925}
+E.~Krahn.
+\newblock \"{U}ber eine von {R}ayleigh formulierte {M}inimaleigenschaft des
+  {K}reises.
+\newblock \emph{Mathematische Annalen}, 94\penalty0 (1):\penalty0 97--100,
+  1925.
+\newblock \doi{10.1007/BF01208645}.
+
+\bibitem[Henrot(2006)]{Henrot2006}
+A.~Henrot.
+\newblock \emph{Extremum Problems for Eigenvalues of Elliptic Operators}.
+\newblock Birkh\"{a}user, Basel, 2006.
+\newblock \doi{10.1007/3-7643-7706-2}.
+
+\bibitem[Lebeau and Zuazua(1999)]{LebeauZuazua1999}
+G.~Lebeau and E.~Zuazua.
+\newblock Decay rates for the three-dimensional linear system of
+  thermoelasticity.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 148\penalty0
+  (3):\penalty0 179--231, 1999.
+\newblock \doi{10.1007/s002050050160}.
+
+\bibitem[Swartz and Pohl(1989)]{SwartzPohl1989}
+E.~T. Swartz and R.~O. Pohl.
+\newblock Thermal boundary resistance.
+\newblock \emph{Reviews of Modern Physics}, 61\penalty0 (3):\penalty0 605--668,
+  1989.
+\newblock \doi{10.1103/RevModPhys.61.605}.
+
+\bibitem[Girault and Raviart(1986)]{GiraultRaviart1986}
+V.~Girault and P.-A. Raviart.
+\newblock \emph{Finite Element Methods for {N}avier-{S}tokes Equations: Theory
+  and Algorithms}.
+\newblock Springer, Berlin, 1986.
+\newblock \doi{10.1007/978-3-642-61623-5}.
+
+\bibitem[Kato(1995)]{Kato1995}
+T.~Kato.
+\newblock \emph{Perturbation Theory for Linear Operators}.
+\newblock Springer, Berlin, 2nd edition, 1995.
+\newblock \doi{10.1007/978-3-642-66282-9}.
+
+\bibitem[Evans(2010)]{Evans2010}
+L.~C. Evans.
+\newblock \emph{Partial Differential Equations}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2010.
+
+\bibitem[Reed and Simon(1980)]{ReedSimon1980}
+M.~Reed and B.~Simon.
+\newblock \emph{Methods of Modern Mathematical Physics, {I}: Functional
+  Analysis}.
+\newblock Academic Press, San Diego, revised and enlarged edition, 1980.
+
+\bibitem[Nitsche(1981)]{Nitsche1981}
+J.~A. Nitsche.
+\newblock On {K}orn's second inequality.
+\newblock \emph{RAIRO Analyse Num\'{e}rique}, 15\penalty0 (3):\penalty0
+  237--248, 1981.
+\newblock \doi{10.1051/m2an/1981150302371}.
+
+\bibitem[Duvaut and Lions(1976)]{DuvautLions1976}
+G.~Duvaut and J.-L. Lions.
+\newblock \emph{Inequalities in Mechanics and Physics}.
+\newblock Springer, Berlin, 1976.
+\newblock \doi{10.1007/978-3-642-66165-5}.
+
+\bibitem[Ciarlet(1988)]{Ciarlet1988}
+P.~G. Ciarlet.
+\newblock \emph{Mathematical Elasticity, Volume {I}: Three-Dimensional
+  Elasticity}.
+\newblock North-Holland, Amsterdam, 1988.
+
+\bibitem[Ahlfors(1979)]{Ahlfors1979}
+L.~V. Ahlfors.
+\newblock \emph{Complex Analysis}.
+\newblock McGraw-Hill, New York, 3rd edition, 1979.
+
+\bibitem[Bogy(1970)]{Bogy1970}
+D.~B. Bogy.
+\newblock On the problem of edge-bonded elastic quarter-planes loaded at the
+  boundary.
+\newblock \emph{International Journal of Solids and Structures}, 6\penalty0
+  (9):\penalty0 1287--1313, 1970.
+\newblock \doi{10.1016/0020-7683(70)90104-6}.
+
+\bibitem[Komori et~al.(2018)Komori, Enomoto, Takeda, Michimura, Somiya, Ando,
+  and Ballmer]{Komori2018}
+K.~Komori, Y.~Enomoto, H.~Takeda, Y.~Michimura, K.~Somiya, M.~Ando, and S.~W.
+  Ballmer.
+\newblock Direct approach for the fluctuation-dissipation theorem under
+  nonequilibrium steady-state conditions.
+\newblock \emph{Physical Review D}, 97\penalty0 (10):\penalty0 102001, 2018.
+\newblock \doi{10.1103/PhysRevD.97.102001}.
+
+\end{thebibliography}
+
+\end{document}
