@@ -11,7 +11,7 @@ public import ThermoelasticDamping.Proofs.Law4HighFreq
 public import ThermoelasticDamping.Proofs.Law5MatrixAndGeom
 
 /-!
-# Paper Statements for Paper S110 (version 1)
+# Paper Statements (version 1)
 
 *Five Exact 3D Laws Break Zener's (1937) Thin-Body Barrier in Thermoelastic Damping* (version 1).
 
